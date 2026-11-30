@@ -1,0 +1,17 @@
+{
+  "name": "HaikX",
+  "description": "یوزربات فارسی‌محور تلگرام بر پایهٔ Telethon",
+  "keywords": ["telethon", "telegram", "userbot", "python", "haikx"],
+  "repository": "https://github.com/Ho3einX/HaikX",
+  "stack": "container",
+  "env": {
+    "API_ID": {"description": "شناسهٔ API از my.telegram.org", "required": true},
+    "API_HASH": {"description": "API_HASH از my.telegram.org", "required": true},
+    "SESSION": {"description": "رشتهٔ نشست Telethon یا Pyrogram حساب شما", "required": true},
+    "REDIS_URI": {"description": "نشانی Redis (اختیاری)", "required": false},
+    "REDIS_PASSWORD": {"description": "گذرواژهٔ Redis (اختیاری)", "required": false},
+    "HEROKU_API": {"description": "کلید API هروکو، فقط برای استقرار در هروکو", "required": false},
+    "HEROKU_APP_NAME": {"description": "نام برنامه در هروکو", "required": false}
+  },
+  "formation": {"worker": {"quantity": 1, "size": "eco"}}
+}

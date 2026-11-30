@@ -1,0 +1,23 @@
+# Optional features. A plugin whose dependency is missing is skipped with a clear log message.
+akipy>=1.2.4
+bs4
+google-api-python-client
+oauth2client
+htmlwebshot
+lottie
+lxml
+numpy>=1.21.2
+opencv-python-headless
+pillow>=9.0.0
+profanitydetector
+psutil
+pypdf2>=1.26.0
+pytz
+qrcode
+tabulate
+tgcrypto
+youtube-search-python
+yt-dlp
+twikit
+heroku3
+black

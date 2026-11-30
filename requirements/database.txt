@@ -1,0 +1,5 @@
+# Optional database drivers. SQLite needs nothing extra.
+redis
+hiredis
+pymongo[srv]
+psycopg2-binary

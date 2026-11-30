@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - run: ruff check .
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install dependencies
+        run: |
+          pip install -r requirements/development.txt
+          pip install -r requirements/optional.txt || true
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Feature checklist
+        run: python scripts/feature_checklist.py --strict
+      - name: Upstream name check
+        run: |
+          if grep -rIil "ult""roid" --exclude-dir=.git . | grep -vE '^\./(LICENSE|NOTICE)$'; then
+            echo "The former project name must appear only in LICENSE and NOTICE." >&2
+            exit 1
+          fi

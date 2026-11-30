@@ -1,0 +1,9 @@
+services:
+  haikx:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - haikx-data:/home/haikx/app/haikx-data
+volumes:
+  haikx-data:

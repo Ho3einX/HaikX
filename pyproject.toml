@@ -1,0 +1,29 @@
+[project]
+name = "haikx"
+version = "3.0.0"
+description = "Persian-first Telegram userbot built on Telethon"
+readme = "README.md"
+license = { text = "AGPL-3.0-only" }
+requires-python = ">=3.10"
+authors = [{ name = "Ho3einX" }]
+
+[project.urls]
+Repository = "https://github.com/Ho3einX/HaikX"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+extend-exclude = ["plugins", "haikx/services/assistant", "haikx/utilities", "haikx/networking", "haikx/integrations/google_drive.py", "haikx/media/ytdl.py", "haikx/extensions/compat_layer.py", "haikx/extensions/legacy_loader.py", "scripts/termux_setup.py", "scripts/local_setup.py", "scripts/session_generator.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "I"]
+ignore = ["E501", "F403", "F405", "UP007", "B008", "I001", "UP035", "UP006"]
+
+[tool.ruff.lint.per-file-ignores]
+"haikx/__init__.py" = ["E402", "F401"]
+"tests/*" = ["E402"]
