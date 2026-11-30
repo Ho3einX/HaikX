@@ -57,7 +57,11 @@ def main() -> None:
     except Exception as er:
         LOGS.warning("بارگذاری دوبارهٔ حافظهٔ موقت پایگاه‌داده انجام نشد: %s", er)
 
+    from haikx.rendering import register_companion_service
     from haikx.services.runtime import start_services
+
+    if register_companion_service():
+        LOGS.info("ربات همراه برای پیام غنی و ویجت فعال شد.")
 
     user_client.run_in_loop(start_services())
 

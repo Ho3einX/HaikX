@@ -2928,7 +2928,7 @@ s_session_1: Starting up VcClient.
 s_session_2: While creating Client for VC.
 s_decorators_21: 'Failed to send command log to log channel {p0}: {p1}'
 s_lifecycle_8: 'Error on autoupdate_local_database: {p0}'
-s_bootstrap_4: "Plugins: {p0} loaded, {p1} not loaded."
+s_bootstrap_4: 'Plugins: {p0} loaded, {p1} not loaded.'
 s_bootstrap_1: 'Error in {p0}: {p1}'
 s_bootstrap_2: '''pytgcalls'' not installed!
 
@@ -3187,3 +3187,42 @@ pmgr_update_changed: '`{p0}`: the source changed but the version number did not'
 pmgr_update_current: '`{p0}`: up to date'
 pmgr_update_error: '`{p0}`: could not check ({p1})'
 help_pluginmanager: "\n\n`{i}plugins`\n    List plugins by category and state.\n\n`{i}plugin <action> <name>`\n    info, enable, disable, load, unload, reload, install, approve, revoke, remove, config, updates, update, doc, health.\n"
+rnd_need_text: 'Write the text after the command or reply to a message. Example: `{p0}md **hello**`'
+rnd_empty: Nothing is left to show after sanitizing.
+rnd_stats: '**Rich message check** ({p0})
+
+  Characters: {p1}
+
+  Blocks: {p2}
+
+  Nesting depth: {p3}
+
+  Media: {p4}
+
+  Widest table: {p5}'
+rnd_removed: 'Removed while sanitizing: {p0}'
+rnd_problems: 'Problem: {p0}'
+rnd_valid: Within Telegram's limits.
+rnd_no_companion: Rich messages and widgets are Bot API only; a user account cannot send them. Create a companion bot with @BotFather, put its token in WIDGET_BOT_TOKEN, start it once in a private chat and restart.
+rnd_edit_usage: 'To edit: `{p0}rich edit <message id> <new text>`'
+rnd_rich_edited: Rich message {p0} edited.
+rnd_rich_sent: Rich message sent to your private chat with the companion bot (message id {p0}).
+rnd_invalid: 'Cannot send: {p0}'
+rnd_api_error: 'Telegram refused the request: {p0}'
+rnd_widget_usage: '**HTML widgets**
+
+  Widgets are sent by the companion bot to your private chat.
+
+  `{i}widget card title | text`
+
+  `{i}widget counter title`
+
+  `{i}widget poll question | option 1 | option 2`
+
+  `{i}widget checklist title | item 1 | item 2`'
+rnd_widget_card_args: Separate the title and the text with |.
+rnd_widget_poll_args: Separate the question and at least two options with |.
+rnd_widget_list_args: Separate the title and at least one item with |.
+rnd_counter_default: Counter
+rnd_widget_sent: Widget {p0} sent (message id {p1}).
+help_richtext: "\n\n`{i}md`, `{i}html`, `{i}fmt`\n    Render Markdown or HTML as Telegram formatting.\n\n`{i}richcheck`\n    Check text against rich message limits.\n\n`{i}rich`, `{i}rich edit`\n    Send or edit a rich message through the companion bot.\n\n`{i}widget`\n    Send an HTML widget through the companion bot.\n"
