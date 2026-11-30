@@ -58,7 +58,7 @@ async def _(e):
     remove("neo.txt")
 
 
-@haikx_cmd(pattern="bash", fullsudo=True, only_devs=True)
+@haikx_cmd(pattern="bash", code_execution=True)
 async def _(event):
     carb, rayso, yamlf = None, None, False
     try:
@@ -193,7 +193,7 @@ def _parse_eval(value=None):
     return str(value)
 
 
-@haikx_cmd(pattern="eval", fullsudo=True, only_devs=True)
+@haikx_cmd(pattern="eval", code_execution=True)
 async def _(event):
     try:
         cmd = event.text.split(maxsplit=1)[1]
@@ -361,7 +361,7 @@ int main(){
 """
 
 
-@haikx_cmd(pattern="cpp", only_devs=True)
+@haikx_cmd(pattern="cpp", code_execution=True)
 async def doie(e):
     match = e.text.split(" ", maxsplit=1)
     try:

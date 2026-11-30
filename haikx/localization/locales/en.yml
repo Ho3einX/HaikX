@@ -3226,3 +3226,18 @@ rnd_widget_list_args: Separate the title and at least one item with |.
 rnd_counter_default: Counter
 rnd_widget_sent: Widget {p0} sent (message id {p1}).
 help_richtext: "\n\n`{i}md`, `{i}html`, `{i}fmt`\n    Render Markdown or HTML as Telegram formatting.\n\n`{i}richcheck`\n    Check text against rich message limits.\n\n`{i}rich`, `{i}rich edit`\n    Send or edit a rich message through the companion bot.\n\n`{i}widget`\n    Send an HTML widget through the companion bot.\n"
+sec_code_owner_only: Code execution is allowed only from the owner's own account, never from sudo users.
+sec_code_disabled: '**Code execution is off.**
+
+  eval, bash and cpp can do anything on the server and your account, including reading the session or deleting files. Only if you know exactly what you are doing, set `ALLOW_CODE_EXECUTION=true` in .env and restart.'
+sec_confirm: '**This cannot be undone.**
+
+  {p0}
+
+  If you are sure, send the same command with `--yes`:
+
+  `{p1}`'
+sec_what_delchat: This group or channel will be deleted for good.
+sec_what_purgeall: Every message of this user in this chat will be deleted.
+sec_what_delpfp_all: All of your profile photos will be deleted.
+sec_what_deldb_many: 'Several database keys will be deleted: {p0}'

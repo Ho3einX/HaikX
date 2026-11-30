@@ -58,6 +58,7 @@ def haikx_cmd(
     admins_only = kwargs.get("admins_only", False)
     fullsudo = kwargs.get("fullsudo", False)
     only_devs = kwargs.get("only_devs", False)
+    code_execution = kwargs.get("code_execution", False)
     func = kwargs.get("func", lambda e: not e.via_bot_id)
 
     def decor(dec):
@@ -101,7 +102,14 @@ def haikx_cmd(
                 return await eod(ult, get_string("py_d3"))
             elif admins_only and not (chat.admin_rights or chat.creator):
                 return await eod(ult, get_string("py_d5"))
-            if only_devs and not kvdb.get_key("I_DEV"):
+            if code_execution:
+                from haikx.core.settings import get_settings
+
+                if not ult.out:
+                    return await eod(ult, tr("sec_code_owner_only"), time=15)
+                if not get_settings().allow_code_execution:
+                    return await eod(ult, tr("sec_code_disabled"), time=30)
+            elif only_devs and not kvdb.get_key("I_DEV"):
                 return await eod(
                     ult,
                     get_string("py_d4").format(HNDLR),

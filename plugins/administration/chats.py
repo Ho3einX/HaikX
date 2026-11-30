@@ -19,12 +19,13 @@ from .. import HNDLR, LOGS, asst, con, get_string, mediainfo, os, types, kvdb, h
     groups_only=True,
 )
 async def _(e):
+    from haikx.security.confirm import confirmed_or_warn, split_confirmation
+
+    if not await confirmed_or_warn(e, tr("sec_what_delchat"), f"{HNDLR}delchat --yes"):
+        return
     xx = await e.eor(get_string("com_1"))
-    try:
-        match = e.text.split(" ", maxsplit=1)[1]
-        chat = await e.client.parse_id(match)
-    except IndexError:
-        chat = e.chat_id
+    match, _ = split_confirmation(e.text.split(" ", maxsplit=1)[1] if " " in e.text else "")
+    chat = await e.client.parse_id(match) if match else e.chat_id
     try:
         await e.client(DeleteChannelRequest(chat))
     except TypeError:

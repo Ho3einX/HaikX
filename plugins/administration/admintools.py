@@ -377,14 +377,18 @@ async def fastpurgerme(purg):
 
 
 @haikx_cmd(
-    pattern="purgeall$",
+    pattern="purgeall( (.*)|$)",
 )
 async def _(e):
+    from haikx.security.confirm import confirmed_or_warn
+
     if not e.is_reply:
         return await eod(
             e,
             get_string("purgeall_1"),
         )
+    if not await confirmed_or_warn(e, tr("sec_what_purgeall"), f"{HNDLR}purgeall --yes"):
+        return
 
     msg = await e.get_reply_message()
     name = msg.sender

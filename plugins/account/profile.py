@@ -9,7 +9,7 @@ import os
 from telethon.tl.functions.account import UpdateProfileRequest
 from telethon.tl.functions.photos import DeletePhotosRequest, UploadProfilePhotoRequest
 
-from .. import eod, eor, get_string, mediainfo, haikx_cmd
+from .. import HNDLR, eod, eor, get_string, mediainfo, haikx_cmd
 
 TMP_DOWNLOAD_DIRECTORY = "assets/downloads/"
 
@@ -76,8 +76,12 @@ async def _(ult):
 
 @haikx_cmd(pattern="delpfp( (.*)|$)", fullsudo=True)
 async def remove_profilepic(delpfp):
+    from haikx.security.confirm import confirmed_or_warn, split_confirmation
+
+    group, _ = split_confirmation(delpfp.text[8:])
+    if group == "all" and not await confirmed_or_warn(delpfp, tr("sec_what_delpfp_all"), f"{HNDLR}delpfp all --yes"):
+        return
     ok = await eor(delpfp, "`...`")
-    group = delpfp.text[8:]
     if group == "all":
         lim = 0
     elif group.isdigit():

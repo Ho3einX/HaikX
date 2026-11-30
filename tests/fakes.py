@@ -66,7 +66,10 @@ class FakeClient:
 
     async def send_message(self, entity, message="", **kwargs):
         self.sent.append((entity, message, kwargs))
-        return types.SimpleNamespace(id=len(self.sent), text=message, media=None, message_link="https://t.me/c/1/1")
+        async def delete():
+            return None
+
+        return types.SimpleNamespace(id=len(self.sent), text=message, media=None, message_link="https://t.me/c/1/1", delete=delete)
 
     async def __call__(self, request, *args, **kwargs):
         self.requests.append(request)
@@ -121,6 +124,8 @@ class FakeMessageEvent:
     is_private: bool = True
     is_reply: bool = False
     via_bot_id: int | None = None
+    reply_to_msg_id: int | None = None
+    id: int = 1
     edits: list[str] = field(default_factory=list)
     replies: list[str] = field(default_factory=list)
     pattern_match: Any = None

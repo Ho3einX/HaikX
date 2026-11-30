@@ -103,6 +103,7 @@ class Settings:
     bot_api_base_url: str = "https://api.telegram.org"
     widget_bot_token: str | None = None
     twitter_bearer_token: str | None = None
+    allow_code_execution: bool = False
     extra: Mapping[str, str] = field(default_factory=dict)
 
     @classmethod
@@ -161,6 +162,7 @@ class Settings:
             bot_api_base_url=get("BOT_API_BASE_URL", default="https://api.telegram.org"),
             widget_bot_token=get("WIDGET_BOT_TOKEN"),
             twitter_bearer_token=get("TWITTER_BEARER_TOKEN"),
+            allow_code_execution=_as_bool(get("ALLOW_CODE_EXECUTION", default=False)),
             extra={k: v for k, v in source.items() if k.startswith("HAIKX_")},
         )
         settings.validate()

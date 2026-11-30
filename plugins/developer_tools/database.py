@@ -8,7 +8,7 @@ __doc__ = get_help("help_database")
 
 import re
 
-from .. import Redis, eor, get_string, kvdb, haikx_cmd
+from .. import HNDLR, Redis, eor, get_string, kvdb, haikx_cmd
 
 
 @haikx_cmd(pattern="setdb( (.*)|$)", fullsudo=True)
@@ -36,7 +36,16 @@ async def _(ult):
     key = ult.pattern_match.group(1).strip()
     if not key:
         return await ult.eor(tr("s_database_4"), time=5)
+    from haikx.security.confirm import confirmed_or_warn, split_confirmation
+
+    key, _confirmed = split_confirmation(key)
+    if not key:
+        return await ult.eor(tr("s_database_4"), time=5)
     _ = key.split(maxsplit=1)
+    if _[0] == "-m" and len(_) > 1 and not await confirmed_or_warn(
+        ult, tr("sec_what_deldb_many", p0=_[1]), f"{HNDLR}deldb -m {_[1]} --yes"
+    ):
+        return
     try:
         if _[0] == "-m":
             for key in _[1].split():

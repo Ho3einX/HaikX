@@ -8,10 +8,15 @@ python scripts/feature_checklist.py
 
 ## خلاصه
 
-- حفظ شده: 430
-- با نام تازه: 0
+- حفظ شده: 429
+- با نام تازه: 1
 - حذف آگاهانه (با دلیل): 4
 - پیدا نشده: 0
+
+## تغییرات مستند
+
+- دستورهای برگشت‌ناپذیر delchat، purgeall، delpfp all و deldb -m پیش از اجرا تأیید با --yes می‌خواهند؛ الگوی purgeall برای پذیرفتن این واژه باز شد.
+- دستورهای eval، bash و cpp فقط با ALLOW_CODE_EXECUTION=true و فقط از حساب مالک اجرا می‌شوند؛ پیش‌فرض خاموش است.
 
 ## پیکربندی‌ها و کلیدهای پایگاه‌داده
 
@@ -161,7 +166,7 @@ python scripts/feature_checklist.py
 | `plugins/administration/admintools.py` | haikx_cmd | `tpin( (.*)|$)` | حفظ شد | plugins/administration/admintools.py |
 | `plugins/administration/admintools.py` | haikx_cmd | `purge( (.*)|$)` | حفظ شد | plugins/administration/admintools.py |
 | `plugins/administration/admintools.py` | haikx_cmd | `purgeme( (.*)|$)` | حفظ شد | plugins/administration/admintools.py |
-| `plugins/administration/admintools.py` | haikx_cmd | `purgeall$` | حفظ شد | plugins/administration/admintools.py |
+| `plugins/administration/admintools.py` | haikx_cmd | `purgeall$` | تغییر نام | الگوی تازه: `purgeall( (.*)|$)` |
 | `plugins/administration/admintools.py` | haikx_cmd | `pinned` | حفظ شد | plugins/administration/admintools.py |
 | `plugins/administration/admintools.py` | haikx_cmd | `listpinned$` | حفظ شد | plugins/administration/admintools.py |
 | `plugins/administration/admintools.py` | haikx_cmd | `autodelete( (.*)|$)` | حفظ شد | plugins/administration/admintools.py |

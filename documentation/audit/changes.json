@@ -1,11 +1,16 @@
 {
- "removed_commands": {
-  "None::delayspam( (.*)|$)": "ارسال تکراری و زمان‌دار پیام (اسپم) است و با قوانین تلگرام و هدف امنیتی پروژه سازگار نیست.",
-  "None::stopspam$": "به همراه دستور ارسال تکراری حذف شد.",
-  "plugins/administration/globaltools.py::g(admin|)cast( (.*)|$)": "ارسال یک پیام به همهٔ گروه‌ها مصداق ارسال انبوه بدون درخواست است و حساب را در معرض محدودیت قرار می‌دهد.",
-  "plugins/administration/globaltools.py::gucast( (.*)|$)": "ارسال یک پیام به همهٔ گفتگوهای خصوصی مصداق ارسال انبوه است."
- },
- "renamed_commands": {},
- "moved_components": {},
- "notes": []
+  "removed_commands": {
+    "None::delayspam( (.*)|$)": "ارسال تکراری و زمان‌دار پیام (اسپم) است و با قوانین تلگرام و هدف امنیتی پروژه سازگار نیست.",
+    "None::stopspam$": "به همراه دستور ارسال تکراری حذف شد.",
+    "plugins/administration/globaltools.py::g(admin|)cast( (.*)|$)": "ارسال یک پیام به همهٔ گروه‌ها مصداق ارسال انبوه بدون درخواست است و حساب را در معرض محدودیت قرار می‌دهد.",
+    "plugins/administration/globaltools.py::gucast( (.*)|$)": "ارسال یک پیام به همهٔ گفتگوهای خصوصی مصداق ارسال انبوه است."
+  },
+  "renamed_commands": {
+    "plugins/administration/admintools.py::purgeall$": "purgeall( (.*)|$)"
+  },
+  "moved_components": {},
+  "notes": [
+    "دستورهای برگشت‌ناپذیر delchat، purgeall، delpfp all و deldb -m پیش از اجرا تأیید با --yes می‌خواهند؛ الگوی purgeall برای پذیرفتن این واژه باز شد.",
+    "دستورهای eval، bash و cpp فقط با ALLOW_CODE_EXECUTION=true و فقط از حساب مالک اجرا می‌شوند؛ پیش‌فرض خاموش است."
+  ]
 }
