@@ -2928,6 +2928,7 @@ s_session_1: Starting up VcClient.
 s_session_2: While creating Client for VC.
 s_decorators_21: 'Failed to send command log to log channel {p0}: {p1}'
 s_lifecycle_8: 'Error on autoupdate_local_database: {p0}'
+s_bootstrap_4: "Plugins: {p0} loaded, {p1} not loaded."
 s_bootstrap_1: 'Error in {p0}: {p1}'
 s_bootstrap_2: '''pytgcalls'' not installed!
 
@@ -3099,3 +3100,90 @@ s_resize_3: 'Give Some Size To Resize, Like `{p0}resize 720 1080` '
 ui_cancelled: Cancelled.
 ui_done: Done.
 ui_back: « Back
+pmgr_state_loaded: enabled and loaded
+pmgr_state_error: error
+pmgr_state_enabled: enabled, not loaded
+pmgr_state_disabled: disabled
+pmgr_list_title: '**Plugins ({p0})**'
+pmgr_discovery_errors: '**Files that could not be read:**'
+pmgr_info_title: '**{p0}** version {p1}'
+pmgr_info_category: 'Category: {p0}'
+pmgr_info_kind: 'Kind: {p0}'
+pmgr_info_state: 'State: {p0}'
+pmgr_info_handlers: 'Registered handlers: {p0}'
+pmgr_info_deps: 'Dependencies: {p0}'
+pmgr_info_perms: 'Requested permissions: {p0}
+
+  Granted permissions: {p1}'
+pmgr_info_problems: '**Why it does not load:**'
+pmgr_info_error: 'Last error: `{p0}`'
+pmgr_builtin: built-in
+pmgr_external: third-party
+pmgr_installed: Plugin **{p0}** version {p1} is installed and disabled for now.
+pmgr_perms_requested: 'It asks for these permissions:'
+pmgr_perms_undeclared: 'Warning: the code uses capabilities it does not declare, so it will not load: {p0}'
+pmgr_approve_hint: If you trust the author, grant the permissions and enable it with `{p0}plugin approve {p1}`.
+pmgr_usage: '**Plugin manager**
+
+  `{i}plugins` list
+
+  `{i}plugin info <name>`
+
+  `{i}plugin enable|disable <name>`
+
+  `{i}plugin load|unload|reload <name>`
+
+  `{i}plugin install` (reply to a .py file or give an https URL)
+
+  `{i}plugin approve <name>`
+
+  `{i}plugin revoke <name> [permission...]`
+
+  `{i}plugin remove <name> --yes [purge]`
+
+  `{i}plugin config <name> [key] [value]`
+
+  `{i}plugin updates`
+
+  `{i}plugin update <name>`
+
+  `{i}plugin doc <name>`
+
+  `{i}plugin health`'
+pmgr_failed: 'Failed: {p0}'
+pmgr_need_name: Give the plugin name too.
+pmgr_enabled: Plugin `{p0}` enabled and loaded.
+pmgr_disabled: Plugin `{p0}` disabled; it stays off after a restart.
+pmgr_loaded: Plugin `{p0}` loaded.
+pmgr_unloaded: Plugin `{p0}` unloaded.
+pmgr_reloaded: Plugin `{p0}` reloaded.
+pmgr_approved: Permissions for `{p0}` granted ({p1}); the plugin is enabled.
+pmgr_revoked: 'Permissions revoked. Remaining for `{p0}`: {p1}'
+pmgr_remove_confirm: 'Removing `{p0}` deletes its file and settings and cannot be undone. To confirm send:
+
+  `{p1}plugin remove {p0} --yes`
+
+  Add `purge` to delete its stored data too.'
+pmgr_removed: Plugin `{p0}` removed.
+pmgr_doc_caption: Documentation for {p0}
+pmgr_update_needs_approval: 'Version {p1} of `{p0}` is installed but asks for new permissions: {p2}
+
+  Send `{p3}plugin approve {p0}` to enable it.'
+pmgr_updated: Plugin `{p0}` updated to {p1}.
+pmgr_health: '**Plugin health**
+
+  Loaded: {p0} of {p1}'
+pmgr_failures: '{p0} failures'
+pmgr_downloading: Downloading the plugin...
+pmgr_install_usage: Reply to a .py file with `{p0}plugin install` or give an https URL.
+pmgr_no_config: Plugin `{p0}` has no settings.
+pmgr_config_title: '**Settings of {p0}**'
+pmgr_config_set: '`{p0}` set to `{p1}`.'
+pmgr_checking_updates: Checking for updates...
+pmgr_no_external: No third-party plugin with an update source is installed.
+pmgr_updates_title: '**Plugin updates**'
+pmgr_update_available: '`{p0}`: version {p2} is available (current {p1})'
+pmgr_update_changed: '`{p0}`: the source changed but the version number did not'
+pmgr_update_current: '`{p0}`: up to date'
+pmgr_update_error: '`{p0}`: could not check ({p1})'
+help_pluginmanager: "\n\n`{i}plugins`\n    List plugins by category and state.\n\n`{i}plugin <action> <name>`\n    info, enable, disable, load, unload, reload, install, approve, revoke, remove, config, updates, update, doc, health.\n"

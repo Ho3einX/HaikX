@@ -3010,6 +3010,7 @@ s_session_1: در حال راه‌اندازی کلاینت تماس صوتی...
 s_session_2: هنگام ساخت کلاینت تماس صوتی خطایی رخ داد.
 s_decorators_21: 'گزارش دستور به کانال ثبت {p0} فرستاده نشد: {p1}'
 s_lifecycle_8: 'به‌روزرسانی پایگاه‌دادهٔ محلی با خطا روبه‌رو شد: {p0}'
+s_bootstrap_4: "افزونه‌ها: {p0} بارگذاری شد، {p1} بارگذاری نشد."
 s_bootstrap_1: 'خطا در {p0}: {p1}'
 s_bootstrap_2: بستهٔ pytgcalls نصب نیست، پس ربات تماس صوتی بارگذاری نمی‌شود.
 s_bootstrap_3: '{p0} نصب ربات تماس صوتی انجام نشد.'
@@ -3194,3 +3195,90 @@ s_resize_3: اندازه را هم بنویسید، مثلا `{p0}resize 720 108
 ui_cancelled: لغو شد.
 ui_done: انجام شد.
 ui_back: « بازگشت
+pmgr_state_loaded: فعال و بارگذاری‌شده
+pmgr_state_error: خطا
+pmgr_state_enabled: فعال، بارگذاری‌نشده
+pmgr_state_disabled: غیرفعال
+pmgr_list_title: '**افزونه‌ها ({p0})**'
+pmgr_discovery_errors: '**فایل‌هایی که خوانده نشدند:**'
+pmgr_info_title: '**{p0}** نسخهٔ {p1}'
+pmgr_info_category: 'دسته: {p0}'
+pmgr_info_kind: 'نوع: {p0}'
+pmgr_info_state: 'وضعیت: {p0}'
+pmgr_info_handlers: 'تعداد کنترل‌گرهای ثبت‌شده: {p0}'
+pmgr_info_deps: 'وابستگی‌ها: {p0}'
+pmgr_info_perms: 'مجوزهای درخواستی: {p0}
+
+  مجوزهای تأییدشده: {p1}'
+pmgr_info_problems: '**چرا بارگذاری نمی‌شود:**'
+pmgr_info_error: 'آخرین خطا: `{p0}`'
+pmgr_builtin: داخلی
+pmgr_external: بیرونی
+pmgr_installed: افزونهٔ **{p0}** نسخهٔ {p1} نصب شد و فعلا غیرفعال است.
+pmgr_perms_requested: 'این افزونه این مجوزها را می‌خواهد:'
+pmgr_perms_undeclared: 'هشدار: کد افزونه از این قابلیت‌ها استفاده می‌کند ولی آن‌ها را اعلام نکرده است، پس بارگذاری نمی‌شود: {p0}'
+pmgr_approve_hint: اگر به نویسندهٔ افزونه اعتماد دارید، با `{p0}plugin approve {p1}` مجوزها را تأیید و افزونه را فعال کنید.
+pmgr_usage: '**مدیریت افزونه‌ها**
+
+  `{i}plugins` فهرست افزونه‌ها
+
+  `{i}plugin info <نام>` جزئیات
+
+  `{i}plugin enable|disable <نام>` فعال یا غیرفعال کردن
+
+  `{i}plugin load|unload|reload <نام>` بارگذاری در همین لحظه
+
+  `{i}plugin install` در پاسخ به فایل .py یا با نشانی https
+
+  `{i}plugin approve <نام>` تأیید مجوزها و فعال‌سازی
+
+  `{i}plugin revoke <نام> [مجوز...]` پس گرفتن مجوز
+
+  `{i}plugin remove <نام> --yes [purge]` حذف افزونهٔ بیرونی
+
+  `{i}plugin config <نام> [کلید] [مقدار]` تنظیمات
+
+  `{i}plugin updates` بررسی به‌روزرسانی
+
+  `{i}plugin update <نام>` به‌روزرسانی
+
+  `{i}plugin doc <نام>` راهنمای کامل
+
+  `{i}plugin health` سلامت افزونه‌ها'
+pmgr_failed: 'انجام نشد: {p0}'
+pmgr_need_name: نام افزونه را هم بنویسید.
+pmgr_enabled: افزونهٔ `{p0}` فعال و بارگذاری شد.
+pmgr_disabled: افزونهٔ `{p0}` غیرفعال شد و پس از راه‌اندازی دوباره هم بارگذاری نمی‌شود.
+pmgr_loaded: افزونهٔ `{p0}` بارگذاری شد.
+pmgr_unloaded: افزونهٔ `{p0}` خارج شد.
+pmgr_reloaded: افزونهٔ `{p0}` دوباره بارگذاری شد.
+pmgr_approved: مجوزهای `{p0}` تأیید شد ({p1}) و افزونه فعال است.
+pmgr_revoked: 'مجوزها پس گرفته شد. مجوزهای باقی‌مانده برای `{p0}`: {p1}'
+pmgr_remove_confirm: 'حذف `{p0}` فایل افزونه و تنظیماتش را پاک می‌کند و برگشت‌پذیر نیست. اگر مطمئن هستید بفرستید:
+
+  `{p1}plugin remove {p0} --yes`
+
+  برای پاک کردن داده‌های ذخیره‌شدهٔ افزونه هم `purge` را اضافه کنید.'
+pmgr_removed: افزونهٔ `{p0}` حذف شد.
+pmgr_doc_caption: راهنمای افزونهٔ {p0}
+pmgr_update_needs_approval: 'نسخهٔ {p1} از `{p0}` نصب شد ولی مجوز تازه می‌خواهد: {p2}
+
+  برای فعال‌سازی `{p3}plugin approve {p0}` را بفرستید.'
+pmgr_updated: افزونهٔ `{p0}` به نسخهٔ {p1} به‌روز شد.
+pmgr_health: '**سلامت افزونه‌ها**
+
+  بارگذاری‌شده: {p0} از {p1}'
+pmgr_failures: '{p0} بار خطا'
+pmgr_downloading: در حال دریافت افزونه...
+pmgr_install_usage: در پاسخ به یک فایل .py بفرستید `{p0}plugin install` یا نشانی https فایل را بنویسید.
+pmgr_no_config: افزونهٔ `{p0}` تنظیمی ندارد.
+pmgr_config_title: '**تنظیمات {p0}**'
+pmgr_config_set: '`{p0}` روی `{p1}` تنظیم شد.'
+pmgr_checking_updates: در حال بررسی به‌روزرسانی‌ها...
+pmgr_no_external: هیچ افزونهٔ بیرونی با نشانی به‌روزرسانی نصب نیست.
+pmgr_updates_title: '**به‌روزرسانی افزونه‌ها**'
+pmgr_update_available: '`{p0}`: نسخهٔ {p2} آماده است (نسخهٔ فعلی {p1})'
+pmgr_update_changed: '`{p0}`: فایل منبع تغییر کرده ولی شمارهٔ نسخه همان است'
+pmgr_update_current: '`{p0}`: به‌روز است'
+pmgr_update_error: '`{p0}`: بررسی نشد ({p1})'
+help_pluginmanager: "\n\n`{i}plugins`\n    فهرست همهٔ افزونه‌ها به تفکیک دسته و وضعیت.\n\n`{i}plugin info <نام>`\n    نسخه، وابستگی‌ها، مجوزها و دلیل بارگذاری نشدن.\n\n`{i}plugin enable <نام>` و `{i}plugin disable <نام>`\n    فعال یا غیرفعال کردن. وضعیت در پایگاه‌داده می‌ماند.\n\n`{i}plugin load|unload|reload <نام>`\n    بارگذاری یا خارج کردن بدون راه‌اندازی دوباره.\n\n`{i}plugin install`\n    نصب افزونهٔ بیرونی در پاسخ به فایل .py یا از نشانی https.\n\n`{i}plugin approve <نام>`\n    تأیید مجوزهای اعلام‌شده و فعال‌سازی.\n\n`{i}plugin revoke <نام> [مجوز...]`\n    پس گرفتن مجوز.\n\n`{i}plugin remove <نام> --yes [purge]`\n    حذف افزونهٔ بیرونی.\n\n`{i}plugin config <نام> [کلید] [مقدار]`\n    دیدن یا تغییر تنظیمات افزونه.\n\n`{i}plugin updates` و `{i}plugin update <نام>`\n    بررسی و نصب نسخهٔ تازه.\n\n`{i}plugin doc <نام>`\n    راهنمای فارسی کامل افزونه به صورت فایل.\n\n`{i}plugin health`\n    افزونه‌هایی که خطا داده‌اند.\n"

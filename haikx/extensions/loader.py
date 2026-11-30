@@ -51,6 +51,7 @@ class Loader:
             self._logger.info(
                 f"• Installing {self.key} Plugins || Count : {len(files)} •"
             )
+        files = [f for f in files if os.path.basename(f) != "__init__.py"]
         for plugin in sorted(files):
             if func == import_module:
                 plugin = plugin.replace(".py", "").replace("/", ".").replace("\\", ".")

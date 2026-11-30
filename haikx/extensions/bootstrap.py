@@ -15,6 +15,8 @@ from haikx.extensions.loader import Loader
 from haikx.core.environment import *
 from haikx.extensions.legacy_loader import load_addons
 
+ASSISTANT_DIR = "haikx/services/assistant"
+
 
 def _after_load(loader, module, plugin_name=""):
     if not module or plugin_name.startswith("_"):
@@ -41,23 +43,37 @@ def _after_load(loader, module, plugin_name=""):
                 loader._logger.exception(em)
 
 
-def load_other_plugins(addons=None, pmbot=None, manager=None, vcbot=None):
+def _load_official(exclude: list[str], include_only: list[str]) -> None:
+    from pathlib import Path
 
-    # for official
+    from haikx.extensions.manager import get_manager
+
+    manager = get_manager()
+    results = user_client.run_in_loop(manager.load_all(exclude=exclude, include_only=include_only))
+    failed = {name: err for name, err in results.items() if err}
+    LOGS.info(tr("s_bootstrap_4", p0=len(results) - len(failed), p1=len(failed)))
+    for name, err in failed.items():
+        LOGS.warning("%s: %s", name, err)
+    loader = Loader(key="Official")
+    for record in manager.records.values():
+        if record.loaded and record.manifest.builtin:
+            _after_load(loader, record.module, plugin_name=Path(record.manifest.path).stem)
+
+
+def load_other_plugins(addons=None, pmbot=None, manager=None, vcbot=None):
     _exclude = kvdb.get_key("EXCLUDE_OFFICIAL") or config("EXCLUDE_OFFICIAL", None)
     _exclude = _exclude.split() if _exclude else []
 
-    # "INCLUDE_ONLY" was added to reduce Big List in "EXCLUDE_OFFICIAL" Plugin
+    # INCLUDE_ONLY is the short form of a long EXCLUDE_OFFICIAL list; underscore plugins always load.
     _in_only = kvdb.get_key("INCLUDE_ONLY") or config("INCLUDE_ONLY", None)
     _in_only = _in_only.split() if _in_only else []
-    Loader().load(include=_in_only, exclude=_exclude, after_load=_after_load)
+    _load_official(_exclude, _in_only)
 
-    # for assistant
     if not USER_MODE and not kvdb.get_key("DISABLE_AST_PLUGINS"):
         _ast_exc = ["pmbot"]
         if _in_only and "games" not in _in_only:
             _ast_exc.append("games")
-        Loader(path="assistant").load(
+        Loader(path=ASSISTANT_DIR, key="Assistant").load(
             log=False, exclude=_ast_exc, after_load=_after_load
         )
 
@@ -110,11 +126,11 @@ def load_other_plugins(addons=None, pmbot=None, manager=None, vcbot=None):
     if not USER_MODE:
         # group manager
         if manager:
-            Loader(path="assistant/manager", key="Group Manager").load()
+            Loader(path=f"{ASSISTANT_DIR}/manager", key="Group Manager").load()
 
         # chat via assistant
         if pmbot:
-            Loader(path="assistant/pmbot.py").load(log=False)
+            Loader(path=f"{ASSISTANT_DIR}/pmbot.py").load(log=False)
 
     # vc bot
     if vcbot and (vcClient and not vcClient.me.bot):
