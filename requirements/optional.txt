@@ -21,3 +21,4 @@ yt-dlp
 twikit
 heroku3
 black
+python-socks[asyncio]

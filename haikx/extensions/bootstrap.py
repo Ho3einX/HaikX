@@ -7,7 +7,6 @@ import sys
 from shutil import rmtree
 
 from decouple import config
-from git import Repo
 
 from haikx import *
 from haikx.database.stores.registry import HELP
@@ -78,27 +77,17 @@ def load_other_plugins(addons=None, pmbot=None, manager=None, vcbot=None):
         )
 
     if addons:
-        if url := kvdb.get_key("ADDONS_URL"):
-            subprocess.run(f"git clone -q {url} addons", shell=True)
+        from haikx.core.settings import get_settings
+
+        url = kvdb.get_key("ADDONS_URL") or get_settings().addons_repo
         if os.path.exists("addons") and not os.path.exists("addons/.git"):
             rmtree("addons")
-        if not os.path.exists("addons"):
-            try:
-                branch = str(Repo().active_branch)
-            except Exception:
-                branch = "main"
-            subprocess.run(
-                f"git clone -q -b {branch} https://github.com/Ho3einX/HaikX addons",
-                shell=True,
-            )
+        if os.path.exists("addons"):
+            subprocess.run(["git", "-C", "addons", "pull", "-q"])
+        elif url and url.startswith("https://"):
+            subprocess.run(["git", "clone", "-q", url, "addons"])
         else:
-            subprocess.run("cd addons && git pull -q && cd ..", shell=True)
-
-        if not os.path.exists("addons"):
-            subprocess.run(
-                "git clone -q https://github.com/Ho3einX/HaikX addons",
-                shell=True,
-            )
+            LOGS.error(tr("s_bootstrap_no_repo", p0="ADDONS_REPO"))
         if os.path.exists("addons/addons.txt"):
             # generally addons req already there so it won't take much time
             subprocess.run(
@@ -111,13 +100,14 @@ def load_other_plugins(addons=None, pmbot=None, manager=None, vcbot=None):
         _in_only = kvdb.get_key("INCLUDE_ADDONS")
         _in_only = _in_only.split() if _in_only else []
 
-        Loader(path="addons", key="Addons").load(
-            func=load_addons,
-            include=_in_only,
-            exclude=_exclude,
-            after_load=_after_load,
-            load_all=True,
-        )
+        if os.path.isdir("addons"):
+            Loader(path="addons", key="Addons").load(
+                func=load_addons,
+                include=_in_only,
+                exclude=_exclude,
+                after_load=_after_load,
+                load_all=True,
+            )
 
     if not USER_MODE:
         if manager:
@@ -130,20 +120,20 @@ def load_other_plugins(addons=None, pmbot=None, manager=None, vcbot=None):
         try:
             import pytgcalls  # noqa: F401
 
+            from haikx.core.settings import get_settings
+
+            vc_repo = get_settings().vcbot_repo
+            if os.path.exists("vcbot") and not os.path.exists("vcbot/.git"):
+                rmtree("vcbot")
             if os.path.exists("vcbot"):
-                if os.path.exists("vcbot/.git"):
-                    subprocess.run("cd vcbot && git pull", shell=True)
-                else:
-                    rmtree("vcbot")
-            if not os.path.exists("vcbot"):
-                subprocess.run(
-                    "git clone https://github.com/Ho3einX/HaikX vcbot", shell=True
-                )
-            try:
+                subprocess.run(["git", "-C", "vcbot", "pull", "-q"])
+            elif vc_repo and vc_repo.startswith("https://"):
+                subprocess.run(["git", "clone", "-q", vc_repo, "vcbot"])
+            else:
+                LOGS.error(tr("s_bootstrap_no_repo", p0="VCBOT_REPO"))
+            if os.path.isdir("vcbot"):
                 if not os.path.exists("vcbot/downloads"):
                     os.mkdir("vcbot/downloads")
                 Loader(path="vcbot", key="VCBot").load(after_load=_after_load)
-            except FileNotFoundError as e:
-                LOGS.error(tr("s_bootstrap_3", p0=e))
         except ModuleNotFoundError:
             LOGS.error(tr("s_bootstrap_2"))

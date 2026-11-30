@@ -6,11 +6,17 @@
     "plugins/administration/globaltools.py::gucast( (.*)|$)": "ارسال یک پیام به همهٔ گفتگوهای خصوصی مصداق ارسال انبوه است."
   },
   "renamed_commands": {
-    "plugins/administration/admintools.py::purgeall$": "purgeall( (.*)|$)"
+    "plugins/administration/admintools.py::purgeall$": "purgeall( (.*)|$)",
+    "plugins/developer_tools/core.py::install": "install( (.*)|$)",
+    "plugins/messaging/broadcast.py::addblacklist( (.*)|$)": "addchblacklist( (.*)|$)",
+    "plugins/messaging/broadcast.py::remblacklist( (.*)|$)": "remchblacklist( (.*)|$)",
+    "plugins/messaging/broadcast.py::listblacklist$": "listchblacklist$"
   },
   "moved_components": {},
   "notes": [
     "دستورهای برگشت‌ناپذیر delchat، purgeall، delpfp all و deldb -m پیش از اجرا تأیید با --yes می‌خواهند؛ الگوی purgeall برای پذیرفتن این واژه باز شد.",
-    "دستورهای eval، bash و cpp فقط با ALLOW_CODE_EXECUTION=true و فقط از حساب مالک اجرا می‌شوند؛ پیش‌فرض خاموش است."
+    "دستورهای eval، bash و cpp فقط با ALLOW_CODE_EXECUTION=true و فقط از حساب مالک اجرا می‌شوند؛ پیش‌فرض خاموش است.",
+    "دستورهای install، getaddons، load، unload و uninstall حالا از مدیر افزونه می‌گذرند: افزونهٔ بیرونی غیرفعال نصب می‌شود و تا تأیید مجوزهایش اجرا نمی‌شود. نصب اجباری بدون بررسی (install f) و دریافت از نشانی غیر https حذف شد.",
+    "دستورهای فهرست مستثنای انتشار در broadcast به addchblacklist، remchblacklist و listchblacklist تغییر نام دادند، چون remblacklist و listblacklist هم‌نام دستورهای افزونهٔ blacklist بودند و هر دو با هم اجرا می‌شدند."
   ]
 }

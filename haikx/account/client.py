@@ -38,6 +38,13 @@ class HaikXClient(TelegramClient):
         kwargs["api_id"] = api_id or Var.API_ID
         kwargs["api_hash"] = api_hash or Var.API_HASH
         kwargs["base_logger"] = TelethonLogger
+        if "proxy" not in kwargs:
+            from haikx.account.proxy import parse_proxy
+            from haikx.core.settings import get_settings
+
+            if proxy := parse_proxy(get_settings().tg_proxy):
+                kwargs.update(proxy.telethon_kwargs())
+                logger.info(tr("s_client_proxy", p0=proxy.describe()))
         super().__init__(session, **kwargs)
         self.run_in_loop(self.start_client(bot_token=bot_token))
         self.dc_id = self.session.dc_id

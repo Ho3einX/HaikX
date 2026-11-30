@@ -19,7 +19,7 @@ BlackM = KeyManager("BROADCAST_BLACKLIST", cast=list)
 
 
 @haikx_cmd(
-    pattern=r"addblacklist( (.*)|$)",
+    pattern=r"addchblacklist( (.*)|$)",
     allow_sudo=False,
 )
 async def broadcast_blacklist_add(event):
@@ -32,7 +32,7 @@ async def broadcast_blacklist_add(event):
 
 
 @haikx_cmd(
-    pattern=r"remblacklist( (.*)|$)",
+    pattern=r"remchblacklist( (.*)|$)",
     allow_sudo=False,
 )
 async def broadcast_blacklist_rem(event):
@@ -45,7 +45,7 @@ async def broadcast_blacklist_rem(event):
 
 
 @haikx_cmd(
-    pattern="listblacklist$",
+    pattern="listchblacklist$",
     allow_sudo=False,
 )
 async def broadcast_blacklist_list(event):

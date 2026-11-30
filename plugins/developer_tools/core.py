@@ -1,119 +1,83 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
+"""Short forms of the plugin manager commands, kept for users of the original command names.
 
-from haikx.localization import tr
-from .. import get_help
+Every path goes through haikx.extensions.manager, so a third-party plugin is
+never imported before its manifest, permissions and checksum are checked.
+"""
 
-__doc__ = get_help("help_core")
+from haikx.extensions.manager import PluginError, get_manager
+from haikx.localization import get_help, tr
+from haikx.security.confirm import confirmed_or_warn
+
+from .. import HNDLR, get_string, haikx_cmd
+from .pluginmanager import _install, _install_report
+
+__doc__ = get_help("core")
 
 
-import os
+def _manager():
+    manager = get_manager()
+    if not manager.records:
+        manager.discover()
+    return manager
 
-from haikx.extensions.bootstrap import load_addons
 
-from .. import LOGS, async_searcher, eod, get_string, safeinstall, haikx_cmd, un_plug
-
-
-@haikx_cmd(pattern="install", fullsudo=True)
+@haikx_cmd(pattern="install( (.*)|$)", owner_only=True)
 async def install(event):
-    await safeinstall(event)
+    try:
+        await _install(event, _manager(), (event.pattern_match.group(1) or "").split())
+    except PluginError as exc:
+        await event.eor(tr("pmgr_failed", p0=exc))
 
 
-@haikx_cmd(
-    pattern=r"unload( (.*)|$)",
-)
-async def unload(event):
-    shortname = event.pattern_match.group(1).strip()
-    if not shortname:
-        await event.eor(get_string("core_9"))
-        return
-    lsd = os.listdir("addons")
-    zym = f"{shortname}.py"
-    if zym in lsd:
-        try:
-            un_plug(shortname)
-            await event.eor(tr("s_core_3", p0=shortname), time=3)
-        except Exception as ex:
-            LOGS.exception(ex)
-            return await event.eor(str(ex))
-    elif zym in os.listdir("plugins"):
-        return await event.eor(get_string("core_11"), time=3)
-    else:
-        await event.eor(tr("s_core_4", p0=shortname), time=3)
+@haikx_cmd(pattern="getaddons( (.*)|$)", owner_only=True)
+async def get_addon(event):
+    url = (event.pattern_match.group(1) or "").strip()
+    if not url.startswith("https://") or not url.split("?")[0].endswith(".py"):
+        return await event.eor(get_string("gas_1"), time=10)
+    msg = await event.eor(tr("pmgr_downloading"))
+    try:
+        manifest, caps = await _manager().install_from_url(url)
+    except PluginError as exc:
+        return await msg.edit(tr("pmgr_failed", p0=exc))
+    await msg.edit(_install_report(manifest, caps))
 
 
-@haikx_cmd(
-    pattern=r"uninstall( (.*)|$)",
-)
-async def uninstall(event):
-    shortname = event.pattern_match.group(1).strip()
-    if not shortname:
-        await event.eor(get_string("core_13"))
-        return
-    lsd = os.listdir("addons")
-    zym = f"{shortname}.py"
-    if zym in lsd:
-        try:
-            un_plug(shortname)
-            await event.eor(tr("s_core_5", p0=shortname), time=3)
-            os.remove(f"addons/{shortname}.py")
-        except Exception as ex:
-            return await event.eor(str(ex))
-    elif zym in os.listdir("plugins"):
-        return await event.eor(get_string("core_15"), time=3)
-    else:
-        return await event.eor(tr("s_core_4", p0=shortname), time=3)
-
-
-@haikx_cmd(
-    pattern=r"load( (.*)|$)",
-    fullsudo=True,
-)
+@haikx_cmd(pattern=r"load( (.*)|$)", owner_only=True)
 async def load(event):
-    shortname = event.pattern_match.group(1).strip()
-    if not shortname:
-        await event.eor(get_string("core_16"))
+    name = (event.pattern_match.group(1) or "").strip()
+    if not name:
+        return await event.eor(get_string("core_16"))
+    try:
+        await _manager().load(name, force=True)
+    except PluginError as exc:
+        return await event.eor(tr("pmgr_failed", p0=exc))
+    await event.eor(tr("pmgr_loaded", p0=name), time=3)
+
+
+@haikx_cmd(pattern=r"unload( (.*)|$)", owner_only=True)
+async def unload(event):
+    name = (event.pattern_match.group(1) or "").strip()
+    if not name:
+        return await event.eor(get_string("core_9"))
+    try:
+        await _manager().unload(name)
+    except PluginError as exc:
+        return await event.eor(tr("pmgr_failed", p0=exc))
+    await event.eor(tr("s_core_3", p0=name), time=3)
+
+
+@haikx_cmd(pattern=r"uninstall( (.*)|$)", owner_only=True)
+async def uninstall(event):
+    from haikx.security.confirm import split_confirmation
+
+    name, _ = split_confirmation((event.pattern_match.group(1) or "").strip())
+    if not name:
+        return await event.eor(get_string("core_13"))
+    if not await confirmed_or_warn(event, tr("sec_what_uninstall", p0=name), f"{HNDLR}uninstall {name} --yes"):
         return
     try:
-        try:
-            un_plug(shortname)
-        except BaseException:
-            pass
-        load_addons(f"addons/{shortname}.py")
-        await event.eor(get_string("core_17").format(shortname), time=3)
-    except Exception as e:
-        LOGS.exception(e)
-        await eod(
-            event,
-            get_string("core_18").format(shortname, e),
-            time=3,
-        )
-
-
-@haikx_cmd(pattern="getaddons( (.*)|$)", fullsudo=True)
-async def get_the_addons_lol(event):
-    thelink = event.pattern_match.group(1).strip()
-    xx = await event.eor(get_string("com_1"))
-    fool = get_string("gas_1")
-    if thelink is None:
-        return await xx.eor(fool, time=10)
-    split_thelink = thelink.split("/")
-    if not ("raw" in thelink and thelink.endswith(".py")):
-        return await xx.eor(fool, time=10)
-    name_of_it = split_thelink[-1]
-    plug = await async_searcher(thelink)
-    fil = f"addons/{name_of_it}"
-    await xx.edit(tr("s_core_1"))
-    with open(fil, "w", encoding="utf-8") as uult:
-        uult.write(plug)
-    await xx.edit(tr("s_core_2"))
-    shortname = name_of_it.split(".")[0]
-    try:
-        load_addons(fil)
-        await xx.eor(get_string("core_17").format(shortname), time=15)
-    except Exception as e:
-        LOGS.exception(e)
-        await eod(
-            xx,
-            get_string("core_18").format(shortname, e),
-            time=3,
-        )
+        await _manager().remove(name)
+    except PluginError as exc:
+        return await event.eor(tr("pmgr_failed", p0=exc))
+    await event.eor(tr("s_core_5", p0=name), time=3)

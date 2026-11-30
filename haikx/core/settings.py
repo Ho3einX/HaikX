@@ -31,6 +31,7 @@ SECRET_FIELDS = frozenset(
         "widget_bot_token",
         "twitter_bearer_token",
         "redis_uri",
+        "tg_proxy",
     }
 )
 
@@ -104,6 +105,7 @@ class Settings:
     widget_bot_token: str | None = None
     twitter_bearer_token: str | None = None
     allow_code_execution: bool = False
+    tg_proxy: str | None = None
     extra: Mapping[str, str] = field(default_factory=dict)
 
     @classmethod
@@ -163,6 +165,7 @@ class Settings:
             widget_bot_token=get("WIDGET_BOT_TOKEN"),
             twitter_bearer_token=get("TWITTER_BEARER_TOKEN"),
             allow_code_execution=_as_bool(get("ALLOW_CODE_EXECUTION", default=False)),
+            tg_proxy=get("TG_PROXY"),
             extra={k: v for k, v in source.items() if k.startswith("HAIKX_")},
         )
         settings.validate()
@@ -184,6 +187,10 @@ class Settings:
             raise ConfigurationError("LOG_FORMAT", "مقدار text یا json را وارد کنید.")
         if self.log_level not in ("DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"):
             raise ConfigurationError("LOG_LEVEL", "سطح ثبت رویداد معتبر نیست.")
+        if self.tg_proxy:
+            from haikx.account.proxy import parse_proxy
+
+            parse_proxy(self.tg_proxy)
         if require_credentials:
             if not self.api_id:
                 raise ConfigurationError("API_ID", "این مقدار الزامی است. آن را از my.telegram.org بگیرید.")

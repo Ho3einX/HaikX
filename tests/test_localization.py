@@ -62,3 +62,10 @@ def test_persian_is_default_and_formats():
 
 def test_missing_placeholder_stays_visible():
     assert "{p1}" in localization.tr("s_loader_2", p0="x")
+
+
+def test_get_help_accepts_both_key_forms():
+    from haikx.localization import get_help
+
+    assert get_help("afk") and get_help("help_afk") == get_help("afk")
+    assert get_help("compressor") and "compress" in get_help("compressor")

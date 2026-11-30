@@ -8,8 +8,8 @@ python scripts/feature_checklist.py
 
 ## خلاصه
 
-- حفظ شده: 429
-- با نام تازه: 1
+- حفظ شده: 425
+- با نام تازه: 5
 - حذف آگاهانه (با دلیل): 4
 - پیدا نشده: 0
 
@@ -17,6 +17,8 @@ python scripts/feature_checklist.py
 
 - دستورهای برگشت‌ناپذیر delchat، purgeall، delpfp all و deldb -m پیش از اجرا تأیید با --yes می‌خواهند؛ الگوی purgeall برای پذیرفتن این واژه باز شد.
 - دستورهای eval، bash و cpp فقط با ALLOW_CODE_EXECUTION=true و فقط از حساب مالک اجرا می‌شوند؛ پیش‌فرض خاموش است.
+- دستورهای install، getaddons، load، unload و uninstall حالا از مدیر افزونه می‌گذرند: افزونهٔ بیرونی غیرفعال نصب می‌شود و تا تأیید مجوزهایش اجرا نمی‌شود. نصب اجباری بدون بررسی (install f) و دریافت از نشانی غیر https حذف شد.
+- دستورهای فهرست مستثنای انتشار در broadcast به addchblacklist، remchblacklist و listchblacklist تغییر نام دادند، چون remblacklist و listblacklist هم‌نام دستورهای افزونهٔ blacklist بودند و هر دو با هم اجرا می‌شدند.
 
 ## پیکربندی‌ها و کلیدهای پایگاه‌داده
 
@@ -204,9 +206,9 @@ python scripts/feature_checklist.py
 | `plugins/developer_tools/bot.py` | in_pattern | `alive` | حفظ شد | plugins/developer_tools/bot.py |
 | `plugins/developer_tools/bot.py` | haikx_cmd | `update( (.*)|$)` | حفظ شد | plugins/developer_tools/bot.py |
 | `plugins/developer_tools/bot.py` | callback | `updtavail` | حفظ شد | plugins/developer_tools/bot.py |
-| `plugins/messaging/broadcast.py` | haikx_cmd | `addblacklist( (.*)|$)` | حفظ شد | plugins/messaging/broadcast.py |
-| `plugins/messaging/broadcast.py` | haikx_cmd | `remblacklist( (.*)|$)` | حفظ شد | plugins/messaging/broadcast.py |
-| `plugins/messaging/broadcast.py` | haikx_cmd | `listblacklist$` | حفظ شد | plugins/messaging/broadcast.py |
+| `plugins/messaging/broadcast.py` | haikx_cmd | `addblacklist( (.*)|$)` | تغییر نام | الگوی تازه: `addchblacklist( (.*)|$)` |
+| `plugins/messaging/broadcast.py` | haikx_cmd | `remblacklist( (.*)|$)` | تغییر نام | الگوی تازه: `remchblacklist( (.*)|$)` |
+| `plugins/messaging/broadcast.py` | haikx_cmd | `listblacklist$` | تغییر نام | الگوی تازه: `listchblacklist$` |
 | `plugins/messaging/broadcast.py` | haikx_cmd | `addch( (.*)|$)` | حفظ شد | plugins/messaging/broadcast.py |
 | `plugins/messaging/broadcast.py` | haikx_cmd | `remch( (.*)|$)` | حفظ شد | plugins/messaging/broadcast.py |
 | `plugins/messaging/broadcast.py` | haikx_cmd | `listchannels$` | حفظ شد | plugins/messaging/broadcast.py |
@@ -244,7 +246,7 @@ python scripts/feature_checklist.py
 | `plugins/multimedia/converter.py` | haikx_cmd | `convert( (.*)|$)` | حفظ شد | plugins/multimedia/converter.py |
 | `plugins/multimedia/converter.py` | haikx_cmd | `doc( (.*)|$)` | حفظ شد | plugins/multimedia/converter.py |
 | `plugins/multimedia/converter.py` | haikx_cmd | `open( (.*)|$)` | حفظ شد | plugins/multimedia/converter.py |
-| `plugins/developer_tools/core.py` | haikx_cmd | `install` | حفظ شد | plugins/developer_tools/core.py |
+| `plugins/developer_tools/core.py` | haikx_cmd | `install` | تغییر نام | الگوی تازه: `install( (.*)|$)` |
 | `plugins/developer_tools/core.py` | haikx_cmd | `unload( (.*)|$)` | حفظ شد | plugins/developer_tools/core.py |
 | `plugins/developer_tools/core.py` | haikx_cmd | `uninstall( (.*)|$)` | حفظ شد | plugins/developer_tools/core.py |
 | `plugins/developer_tools/core.py` | haikx_cmd | `load( (.*)|$)` | حفظ شد | plugins/developer_tools/core.py |

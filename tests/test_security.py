@@ -72,3 +72,33 @@ async def test_destructive_command_needs_confirmation(runtime):
     event = FakeMessageEvent(text=".delpfp all", client=FakeClient())
     await profile.remove_profilepic(event)
     assert "--yes" in event.edits[-1]
+
+
+def test_db_tool_backup_and_restore(tmp_path, monkeypatch):
+    import json
+    import sys
+
+    from haikx.core.settings import Settings, set_settings
+
+    sys.path.insert(0, "scripts")
+    import db_tool
+
+    db_path = tmp_path / "x.sqlite3"
+    previous = get_settings()
+    set_settings(Settings(database_backend="sqlite", sqlite_path=str(db_path), backup_dir=str(tmp_path / "b")))
+    try:
+        from haikx.database.backends import SQLiteDB
+
+        db = SQLiteDB(db_path)
+        db.set_key("HNDLR", ".")
+        db.set_key("BOT_TOKEN", "secret")
+        assert db_tool.main(["backup"]) == 0
+        files = list((tmp_path / "b").glob("*.json"))
+        doc = json.loads(files[0].read_text())
+        assert "HNDLR" in doc["payload"]["keys"] and "BOT_TOKEN" not in doc["payload"]["keys"]
+        db.set_key("HNDLR", "!")
+        assert db_tool.main(["restore", str(files[0])]) == 2
+        assert db_tool.main(["restore", str(files[0]), "--yes"]) == 0
+        assert SQLiteDB(db_path).get_key("HNDLR") == "."
+    finally:
+        set_settings(previous)

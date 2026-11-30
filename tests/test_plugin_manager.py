@@ -318,3 +318,21 @@ async def test_plugin_command(env, monkeypatch):
     event.pattern_match = re.match(r"\.plugin(?: (.*)|$)", event.text)
     await pluginmanager.plugin_command(event)
     assert "nothing_here" in event.edits[-1]
+
+
+async def test_documented_example_plugin(env):
+    from pathlib import Path
+
+    mgr, _, _, rt = env
+    source = (Path(__file__).resolve().parent.parent / "documentation" / "examples" / "greeting.py").read_bytes()
+    manifest, caps = await mgr.install(source, "greeting.py")
+    assert manifest.name == "greeting" and caps == {}
+    record = await mgr.approve("greeting")
+    event = FakeMessageEvent(text=".greet علی", client=FakeClient())
+    event.pattern_match = re.match(r"\.greet( (.*)|$)", event.text)
+    await record.module.greet(event)
+    assert event.edits[-1] == "سلام علی! این سلام شمارهٔ 1 است."
+    mgr.set_config("greeting", "text", "درود")
+    await record.module.greet(event)
+    assert event.edits[-1] == "درود علی! این سلام شمارهٔ 2 است."
+    await mgr.unload("greeting")

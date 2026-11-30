@@ -15,10 +15,8 @@ from telethon.tl.types import ChatAdminRights, User
 from haikx.database.stores import DEVLIST
 from haikx.database.stores.base import KeyManager
 from haikx.database.stores.gban_mute_db import gban, gmute, is_gbanned, is_gmuted, list_gbanned, ungban, ungmute
-from haikx.utilities.tools import create_tl_btn, format_btn, get_msg_button
 
-from .. import HNDLR, LOGS, NOSPAM_CHAT, OWNER_NAME, eod, eor, get_string, inline_mention, user_client, haikx_cmd
-from plugins.developer_tools._inline import something
+from .. import HNDLR, LOGS, OWNER_NAME, eod, eor, get_string, inline_mention, user_client, haikx_cmd
 
 _gpromote_rights = ChatAdminRights(
     add_admins=False,
@@ -377,141 +375,6 @@ async def _(e):
     if reason:
         gb_msg += f"\n**Reason** : {reason}"
     await xx.edit(gb_msg)
-
-
-@haikx_cmd(pattern="g(admin|)cast( (.*)|$)", fullsudo=True)
-async def gcast(event):
-    text, btn, reply = "", None, None
-    if xx := event.pattern_match.group(2):
-        msg, btn = get_msg_button(event.text.split(maxsplit=1)[1])
-    elif event.is_reply:
-        reply = await event.get_reply_message()
-        msg = reply.text
-        if reply.buttons:
-            btn = format_btn(reply.buttons)
-        else:
-            msg, btn = get_msg_button(msg)
-    else:
-        return await eor(
-            event, tr("s_globaltools_10")
-        )
-
-    kk = await event.eor(tr("s_globaltools_27"))
-    er = 0
-    done = 0
-    err = ""
-    if event.client._dialogs:
-        dialog = event.client._dialogs
-    else:
-        dialog = await event.client.get_dialogs()
-        event.client._dialogs.extend(dialog)
-    for x in dialog:
-        if x.is_group:
-            chat = x.entity.id
-            if (
-                not keym.contains(chat)
-                and int(f"-100{str(chat)}") not in NOSPAM_CHAT
-                and (
-                    (
-                        event.text[2:7] != "admin"
-                        or (x.entity.admin_rights or x.entity.creator)
-                    )
-                )
-            ):
-                try:
-                    if btn:
-                        bt = create_tl_btn(btn)
-                        await something(
-                            event,
-                            msg,
-                            reply.media if reply else None,
-                            bt,
-                            chat=chat,
-                            reply=False,
-                        )
-                    else:
-                        await event.client.send_message(
-                            chat, msg, file=reply.media if reply else None
-                        )
-                    done += 1
-                except FloodWaitError as fw:
-                    await asyncio.sleep(fw.seconds + 10)
-                    try:
-                        if btn:
-                            bt = create_tl_btn(btn)
-                            await something(
-                                event,
-                                msg,
-                                reply.media if reply else None,
-                                bt,
-                                chat=chat,
-                                reply=False,
-                            )
-                        else:
-                            await event.client.send_message(
-                                chat, msg, file=reply.media if reply else None
-                            )
-                        done += 1
-                    except Exception as rr:
-                        err += f"• {rr}\n"
-                        er += 1
-                except BaseException as h:
-                    err += f"• {str(h)}" + "\n"
-                    er += 1
-    text += tr("s_globaltools_11", p0=done, p1=er)
-    if err != "":
-        open("gcast-error.log", "w+").write(err)
-        text += tr("s_globaltools_41", p0=HNDLR)
-    await kk.edit(text)
-
-
-@haikx_cmd(pattern="gucast( (.*)|$)", fullsudo=True)
-async def gucast(event):
-    msg, btn, reply = "", None, None
-    if xx := event.pattern_match.group(1).strip():
-        msg, btn = get_msg_button(event.text.split(maxsplit=1)[1])
-    elif event.is_reply:
-        reply = await event.get_reply_message()
-        msg = reply.text
-        if reply.buttons:
-            btn = format_btn(reply.buttons)
-        else:
-            msg, btn = get_msg_button(msg)
-    else:
-        return await eor(
-            event, tr("s_globaltools_10")
-        )
-    kk = await event.eor(tr("s_globaltools_27"))
-    er = 0
-    done = 0
-    if event.client._dialogs:
-        dialog = event.client._dialogs
-    else:
-        dialog = await event.client.get_dialogs()
-        event.client._dialogs.extend(dialog)
-    for x in dialog:
-        if x.is_user and not x.entity.bot:
-            chat = x.id
-            if not keym.contains(chat):
-                try:
-                    if btn:
-                        bt = create_tl_btn(btn)
-                        await something(
-                            event,
-                            msg,
-                            reply.media if reply else None,
-                            bt,
-                            chat=chat,
-                            reply=False,
-                        )
-                    else:
-                        await event.client.send_message(
-                            chat, msg, file=reply.media if reply else None
-                        )
-                    done += 1
-                except BaseException:
-                    er += 1
-    await kk.edit(tr("s_globaltools_11", p0=done, p1=er))
 
 
 @haikx_cmd(pattern="gkick( (.*)|$)", fullsudo=True)

@@ -28,7 +28,7 @@ async def settt(event):
     lang = event.data_match.group(1).decode("UTF-8")
     languages = get_languages()
     HaikXConfig.lang = lang
-    kvdb.del_key("language") if lang == "en" else kvdb.set_key("language", lang)
+    kvdb.set_key("language", lang)
     await event.edit(
         tr("s_localization_2", p0=languages[lang]['natively'], p1=lang),
         buttons=get_back_button("lang"),

@@ -99,7 +99,8 @@ def tr(key: str, **kwargs: Any) -> str:
 
 
 def get_help(key: str) -> str | None:
-    doc = get_string(f"help_{key}", _res=False)
+    """Help text of a plugin; accepts the plugin name with or without the ``help_`` prefix."""
+    doc = get_string(f"help_{key.removeprefix('help_')}", _res=False)
     if doc:
         return get_string("cmda") + doc
     return None
@@ -135,6 +136,12 @@ def get_languages() -> dict[str, dict[str, Any]]:
 
 def _initial_language() -> str:
     lang = os.environ.get("LANGUAGE") or DEFAULT_LANGUAGE
+    try:
+        from haikx.core.settings import get_settings
+
+        lang = get_settings().language or lang
+    except Exception:
+        pass
     try:
         from haikx import kvdb
 

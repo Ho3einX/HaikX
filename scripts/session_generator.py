@@ -10,6 +10,7 @@ from __future__ import annotations
 import asyncio
 import os
 import sys
+from pathlib import Path
 
 BANNER = "HaikX - ساخت رشتهٔ نشست"
 
@@ -29,6 +30,24 @@ def ask_credentials() -> tuple[int, str]:
     return int(raw_id), api_hash
 
 
+def proxy_kwargs() -> dict:
+    """Telethon proxy arguments from TG_PROXY in the environment or .env, so login works behind a proxy too."""
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from haikx.account.proxy import parse_proxy
+    from haikx.core.exceptions import ConfigurationError
+    from haikx.core.settings import _load_dotenv
+
+    value = os.environ.get("TG_PROXY") or _load_dotenv(Path(".env")).get("TG_PROXY")
+    try:
+        proxy = parse_proxy(value)
+    except ConfigurationError as exc:
+        sys.exit(str(exc))
+    if proxy:
+        print(f"اتصال از طریق پراکسی {proxy.describe()}\n")
+        return proxy.telethon_kwargs()
+    return {}
+
+
 def telethon_session() -> None:
     try:
         from telethon.errors.rpcerrorlist import ApiIdInvalidError, PhoneNumberInvalidError, UserIsBotError
@@ -40,7 +59,7 @@ def telethon_session() -> None:
     api_id, api_hash = ask_credentials()
     print("\nشماره تلفن را با کد کشور وارد کنید، مثلا +98912xxxxxxx. سپس کدی را که تلگرام فرستاد بنویسید.\n")
     try:
-        with TelegramClient(StringSession(), api_id, api_hash) as client:
+        with TelegramClient(StringSession(), api_id, api_hash, **proxy_kwargs()) as client:
             session = client.session.save()
             try:
                 client.send_message(
