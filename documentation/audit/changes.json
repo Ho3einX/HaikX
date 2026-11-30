@@ -1,0 +1,11 @@
+{
+ "removed_commands": {
+  "None::delayspam( (.*)|$)": "ارسال تکراری و زمان‌دار پیام (اسپم) است و با قوانین تلگرام و هدف امنیتی پروژه سازگار نیست.",
+  "None::stopspam$": "به همراه دستور ارسال تکراری حذف شد.",
+  "plugins/administration/globaltools.py::g(admin|)cast( (.*)|$)": "ارسال یک پیام به همهٔ گروه‌ها مصداق ارسال انبوه بدون درخواست است و حساب را در معرض محدودیت قرار می‌دهد.",
+  "plugins/administration/globaltools.py::gucast( (.*)|$)": "ارسال یک پیام به همهٔ گفتگوهای خصوصی مصداق ارسال انبوه است."
+ },
+ "renamed_commands": {},
+ "moved_components": {},
+ "notes": []
+}

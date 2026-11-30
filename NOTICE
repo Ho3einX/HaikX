@@ -1,0 +1,64 @@
+HaikX: notice of upstream origin and license obligations
+========================================================
+
+HaikX is derived from the Ultroid Telegram userbot.
+
+  Upstream project : Ultroid
+  Repository       : https://github.com/TeamUltroid/Ultroid
+  Copyright        : Copyright (C) 2021-2026 TeamUltroid and the Ultroid contributors
+                     (https://github.com/TeamUltroid/Ultroid/graphs/contributors)
+  License          : GNU Affero General Public License v3.0
+  Upstream commit  : e3f8493c1e5e0330b1f45080602d768e8a97b1e7 (main, 2026-11-29)
+
+HaikX as a whole remains licensed under the GNU Affero General Public License v3.0
+(see LICENSE). If you run a modified version of HaikX as a network service, the
+AGPL requires you to offer its complete corresponding source to its users.
+
+This file and LICENSE are intentionally the only places in this repository that
+name the upstream project. Everywhere else the code, identifiers, user interface
+and documentation use the HaikX name, as requested by the HaikX maintainer. That
+renaming does not remove or alter the upstream copyright, which is preserved here.
+
+Derived components
+------------------
+
+The following parts of HaikX are modified versions of upstream files. They were
+moved, renamed and changed; the mapping below records where each one came from.
+
+  haikx/                          upstream core package (startup, client, decorators,
+                                  database stores, helper functions)
+    haikx/account/client.py       upstream startup client class
+    haikx/account/session.py      upstream session validation and voice-chat connection
+    haikx/commands/decorators.py  upstream command decorator
+    haikx/commands/assistant.py   upstream assistant decorators
+    haikx/core/config.py          upstream configuration class (credentials defaults removed)
+    haikx/core/environment.py     upstream logging and host detection
+    haikx/core/lifecycle.py       upstream startup routines
+    haikx/core/compat.py          upstream startup helpers
+    haikx/database/backends.py    upstream database backends (Mongo, SQL, Redis, local)
+    haikx/database/stores/        upstream per-feature database helpers
+    haikx/extensions/loader.py    upstream plugin loader
+    haikx/extensions/bootstrap.py upstream loader for official plugins, assistant and addons
+    haikx/extensions/legacy_loader.py, compat_layer.py
+                                  upstream addon loading and third-party plugin support
+    haikx/integrations/google_drive.py, haikx/media/ytdl.py,
+    haikx/networking/fast_transfer.py, haikx/utilities/
+                                  upstream helper modules
+    haikx/security/access.py      upstream owner and sudo management
+    haikx/services/assistant/     upstream assistant bot handlers
+    haikx/localization/locales/   upstream translation files (rewritten Persian default)
+  plugins/<category>/*.py         upstream plugins, regrouped by category
+  scripts/session_generator.py, scripts/local_setup.py, scripts/termux_setup.py,
+  scripts/multi_account.py        upstream helper scripts
+  assets/fonts/                   fonts shipped with upstream (each keeps its own license)
+  assets/colorlist.txt            upstream data file
+
+New HaikX components (not derived from upstream) are listed in
+documentation/architecture.md. They are released under the same license.
+
+Third-party code
+----------------
+
+haikx/networking/fast_transfer.py carries code that upstream itself adapted from
+the mautrix-telegram project (AGPL-3.0, Copyright (C) Tulir Asokan). Fonts in
+assets/fonts/ are redistributed under their respective licenses.

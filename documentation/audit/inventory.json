@@ -1,0 +1,4439 @@
+{
+ "upstream_commit": "e3f8493c1e5e0330b1f45080602d768e8a97b1e7",
+ "components": [
+  {
+   "new_path": "haikx/services/assistant/__init__.py",
+   "origin_kind": "assistant",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 34,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/services/assistant/callbackstuffs.py",
+   "origin_kind": "assistant",
+   "commands": [
+    {
+     "kind": "callback",
+     "pattern": "re.compile('sndplug_(.*)')",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "updatenow",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile('changes(.*)')",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile('pasta-(.*)')",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile('cbs_(.*)')",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile('abs_(.*)')",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "authorise",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "folderid",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "gdrive",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "dmof",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "dmhn",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "emoj",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "plg",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "hhndlr",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "shndlr",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "taglog",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "deltag",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "eaddon",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "edon",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "edof",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "sudo",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "onsudo",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "ofsudo",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "sfgrp",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "alvmed",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "delmed",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "inpm_in",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "inpm_no",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "pmtxt",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "swarn",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile(b'wrns_(.*)')",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "pmmed",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "delpmmed",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "apon",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "apof",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "pml",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "pmlog",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "pmlogof",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "pmon",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "pmoff",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "botmew",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "botinfe",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "pmfs",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "bwel",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "onchbot",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "ofchbot",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "inli_pic",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile('fd(.*)')",
+     "flags": {
+      "owner": "True"
+     }
+    }
+   ],
+   "handlers": 1,
+   "background_tasks": [],
+   "lines": 1314,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/services/assistant/games.py",
+   "origin_kind": "assistant",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "akinator",
+     "flags": {}
+    },
+    {
+     "kind": "asst_cmd",
+     "pattern": "akinator",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile('aki_(.*)')",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile('aka_(.*)')",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "in_pattern",
+     "pattern": "re.compile('aki_?(.*)')",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "asst_cmd",
+     "pattern": "startgame",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "delit",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile('ctdown(.*)')",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile('trzia(.*)')",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "asst_cmd",
+     "pattern": "cancel",
+     "flags": {
+      "owner": "True"
+     }
+    }
+   ],
+   "handlers": 1,
+   "background_tasks": [],
+   "lines": 332,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/services/assistant/initial.py",
+   "origin_kind": "assistant",
+   "commands": [
+    {
+     "kind": "callback",
+     "pattern": "re.compile('initft_(\\\\d+)')",
+     "flags": {}
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile('initbk_(\\\\d+)')",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 84,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/services/assistant/inlinestuff.py",
+   "origin_kind": "assistant",
+   "commands": [
+    {
+     "kind": "in_pattern",
+     "pattern": "ofox",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "in_pattern",
+     "pattern": "fl2lnk ?(.*)",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "re_compile('fl(.*)')",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "in_pattern",
+     "pattern": "repo",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "in_pattern",
+     "pattern": "go",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "in_pattern",
+     "pattern": "mods",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "in_pattern",
+     "pattern": "app",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "in_pattern",
+     "pattern": "run",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "in_pattern",
+     "pattern": "fdroid",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "in_pattern",
+     "pattern": "twitter",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "in_pattern",
+     "pattern": "saavn",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "in_pattern",
+     "pattern": "tl",
+     "flags": {
+      "owner": "True"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 623,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/services/assistant/localization.py",
+   "origin_kind": "assistant",
+   "commands": [
+    {
+     "kind": "callback",
+     "pattern": "lang",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile(b'set_(.*)')",
+     "flags": {
+      "owner": "True"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 47,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/services/assistant/manager/__init__.py",
+   "origin_kind": "assistant",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 11,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/services/assistant/manager/_help.py",
+   "origin_kind": "assistant",
+   "commands": [
+    {
+     "kind": "asst_cmd",
+     "pattern": "help",
+     "flags": {}
+    },
+    {
+     "kind": "callback",
+     "pattern": "mngbtn",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "mnghome",
+     "flags": {}
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile('hlp_(.*)')",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 134,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/services/assistant/manager/_on_adds.py",
+   "origin_kind": "assistant",
+   "commands": [],
+   "handlers": 1,
+   "background_tasks": [],
+   "lines": 23,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/services/assistant/manager/admins.py",
+   "origin_kind": "assistant",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "d(kick|ban)",
+     "flags": {
+      "manager": "True",
+      "require": "ban_users"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile('cc_(.*)')",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 50,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/services/assistant/manager/afk.py",
+   "origin_kind": "assistant",
+   "commands": [
+    {
+     "kind": "asst_cmd",
+     "pattern": "afk",
+     "flags": {}
+    }
+   ],
+   "handlers": 1,
+   "background_tasks": [],
+   "lines": 110,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/services/assistant/manager/misc.py",
+   "origin_kind": "assistant",
+   "commands": [
+    {
+     "kind": "asst_cmd",
+     "pattern": "decide",
+     "flags": {}
+    },
+    {
+     "kind": "asst_cmd",
+     "pattern": "echo( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "asst_cmd",
+     "pattern": "kickme$",
+     "flags": {}
+    },
+    {
+     "kind": "asst_cmd",
+     "pattern": "joke$",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 64,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/services/assistant/manager/stickermanager.py",
+   "origin_kind": "assistant",
+   "commands": [
+    {
+     "kind": "asst_cmd",
+     "pattern": "kang",
+     "flags": {}
+    },
+    {
+     "kind": "asst_cmd",
+     "pattern": "listpack",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 180,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/services/assistant/pmbot.py",
+   "origin_kind": "assistant",
+   "commands": [
+    {
+     "kind": "asst_cmd",
+     "pattern": null,
+     "flags": {
+      "load": "AST_PLUGINS",
+      "incoming": "True"
+     }
+    },
+    {
+     "kind": "asst_cmd",
+     "pattern": null,
+     "flags": {
+      "load": "AST_PLUGINS",
+      "from_users": "[OWNER_ID]",
+      "incoming": "True"
+     }
+    },
+    {
+     "kind": "asst_cmd",
+     "pattern": "ban",
+     "flags": {
+      "load": "AST_PLUGINS",
+      "from_users": "[OWNER_ID]"
+     }
+    },
+    {
+     "kind": "asst_cmd",
+     "pattern": "unban",
+     "flags": {
+      "load": "AST_PLUGINS",
+      "from_users": "[OWNER_ID]"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 150,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/services/assistant/start.py",
+   "origin_kind": "assistant",
+   "commands": [
+    {
+     "kind": "callback",
+     "pattern": "ownerinfo",
+     "flags": {}
+    },
+    {
+     "kind": "callback",
+     "pattern": "closeit",
+     "flags": {}
+    },
+    {
+     "kind": "asst_cmd",
+     "pattern": "start( (.*)|$)",
+     "flags": {
+      "forwards": "False"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "itkkstyo",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "mainmenu",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "stat",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "bcast",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "setter",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "tz",
+     "flags": {
+      "owner": "True"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 248,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/services/assistant/ytdl.py",
+   "origin_kind": "assistant",
+   "commands": [
+    {
+     "kind": "in_pattern",
+     "pattern": "yt",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile('ytdl:(.*)')",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile('ytdownload:(.*)')",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile('ytdl_back:(.*)')",
+     "flags": {
+      "owner": "True"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 294,
+   "removed": false
+  },
+  {
+   "new_path": "scripts/multi_account.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 29,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/__init__.py",
+   "origin_kind": "plugins",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 105,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/account/_chatactions.py",
+   "origin_kind": "plugins",
+   "commands": [],
+   "handlers": 3,
+   "background_tasks": [],
+   "lines": 254,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/developer_tools/_help.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "help( (.*)|$)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 136,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/developer_tools/_inline.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "in_pattern",
+     "pattern": null,
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "in_pattern",
+     "pattern": "ultd",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "in_pattern",
+     "pattern": "pasta",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "ownr",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile('uh_(.*)')",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile('uplugin_(.*)')",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": null,
+     "flags": {
+      "data": "doupdate",
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": null,
+     "flags": {
+      "data": "pkng",
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": null,
+     "flags": {
+      "data": "upp",
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": null,
+     "flags": {
+      "data": "inlone",
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": null,
+     "flags": {
+      "data": "open",
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": null,
+     "flags": {
+      "data": "close",
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "in_pattern",
+     "pattern": "stf(.*)",
+     "flags": {
+      "owner": "True"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 455,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/developer_tools/_about.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "repo$",
+     "flags": {
+      "manager": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "haikx$",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 66,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/account/_userlogs.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "callback",
+     "pattern": "re.compile('leave_ch_(.*)')",
+     "flags": {
+      "from_users": "[haikx_bot.uid]"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "do_nothing",
+     "flags": {}
+    }
+   ],
+   "handlers": 5,
+   "background_tasks": [],
+   "lines": 299,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/messaging/_wspr.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "wspr( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "in_pattern",
+     "pattern": "wspr",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "in_pattern",
+     "pattern": "msg",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile('dd_(.*)')",
+     "flags": {}
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile('del_(.*)')",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 204,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/administration/admintools.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "promote( (.*)|$)",
+     "flags": {
+      "admins_only": "True",
+      "manager": "True",
+      "require": "add_admins",
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "demote( (.*)|$)",
+     "flags": {
+      "admins_only": "True",
+      "manager": "True",
+      "require": "add_admins",
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "ban( (.*)|$)",
+     "flags": {
+      "admins_only": "True",
+      "manager": "True",
+      "require": "ban_users",
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "unban( (.*)|$)",
+     "flags": {
+      "admins_only": "True",
+      "manager": "True",
+      "require": "ban_users",
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "kick( (.*)|$)",
+     "flags": {
+      "manager": "True",
+      "require": "ban_users",
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "tban( (.*)|$)",
+     "flags": {
+      "admins_only": "True",
+      "manager": "True",
+      "require": "ban_users",
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "pin$",
+     "flags": {
+      "manager": "True",
+      "require": "pin_messages",
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "unpin($| (.*))",
+     "flags": {
+      "manager": "True",
+      "require": "pin_messages",
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "tpin( (.*)|$)",
+     "flags": {
+      "admins_only": "True",
+      "manager": "True",
+      "require": "pin_messages",
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "purge( (.*)|$)",
+     "flags": {
+      "manager": "True",
+      "require": "delete_messages"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "purgeme( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "purgeall$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "pinned",
+     "flags": {
+      "manager": "True",
+      "groups_only": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "listpinned$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "autodelete( (.*)|$)",
+     "flags": {
+      "admins_only": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "kickall( (.*)|$)",
+     "flags": {
+      "admins_only": "True",
+      "fullsudo": "True",
+      "require": "ban_users"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 505,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/messaging/afk.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "afk( (.*)|$)",
+     "flags": {
+      "owner_only": "True"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 165,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/artificial_intelligence/aiwrapper.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "gemini( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "antr( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "gpt( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "deepseek( (.*)|$)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 451,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/administration/antiflood.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "callback",
+     "pattern": "re.compile('anti_(.*)')",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "setflood ?(\\d+)",
+     "flags": {
+      "admins_only": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "remflood$",
+     "flags": {
+      "admins_only": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "getflood$",
+     "flags": {
+      "admins_only": "True"
+     }
+    }
+   ],
+   "handlers": 1,
+   "background_tasks": [],
+   "lines": 121,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/messaging/asstcmd.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "addcmd( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "remcmd( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "listcmd$",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 100,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/multimedia/audiotools.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "makevoice$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "atrim( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "extractaudio$",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 163,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/administration/autoban.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "autokick (on|off)$",
+     "flags": {
+      "admins_only": "True",
+      "manager": "True",
+      "require": "ban_users",
+      "fullsudo": "True"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 59,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/account/autopic.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "autopic( (.*)|$)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [
+    "schedule.add_job(autopic_func, 'interval', seconds=sleep)"
+   ],
+   "lines": 156,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/multimedia/beautify.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "(rc|c)arbon",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "ccarbon( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "rayso",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 198,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/administration/blacklist.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "blacklist( (.*)|$)",
+     "flags": {
+      "admins_only": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "remblacklist( (.*)|$)",
+     "flags": {
+      "admins_only": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "listblacklist$",
+     "flags": {
+      "admins_only": "True"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 69,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/developer_tools/bot.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "callback",
+     "pattern": "alive",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "alive( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "ping$",
+     "flags": {
+      "chats": "[]",
+      "type": "['official', 'assistant']"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "cmds$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "restart$",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "shutdown$",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "logs( (.*)|$)",
+     "flags": {
+      "chats": "[]"
+     }
+    },
+    {
+     "kind": "in_pattern",
+     "pattern": "alive",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "update( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "callback",
+     "pattern": "updtavail",
+     "flags": {
+      "owner": "True"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 373,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/messaging/broadcast.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "addblacklist( (.*)|$)",
+     "flags": {
+      "allow_sudo": "False"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "remblacklist( (.*)|$)",
+     "flags": {
+      "allow_sudo": "False"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "listblacklist$",
+     "flags": {
+      "allow_sudo": "False"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "addch( (.*)|$)",
+     "flags": {
+      "allow_sudo": "False"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "remch( (.*)|$)",
+     "flags": {
+      "allow_sudo": "False"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "listchannels$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "forward$",
+     "flags": {
+      "allow_sudo": "False"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "broadcast( (.*)|$)",
+     "flags": {
+      "allow_sudo": "False"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 261,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/messaging/button.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "button",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 54,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/developer_tools/calculator.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "calc",
+     "flags": {}
+    },
+    {
+     "kind": "in_pattern",
+     "pattern": "calc",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile('calc(.*)')",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "recalc",
+     "flags": {
+      "owner": "True"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 153,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/messaging/channelhacks.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "shift (.*)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "asource (.*)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "dsource( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "listsource",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "adest (.*)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "ddest( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "listdest",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 235,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/artificial_intelligence/chatbot.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "repai",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "addai",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "remai",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "listai",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 111,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/administration/chats.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "delchat",
+     "flags": {
+      "groups_only": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "getlink( (.*)|$)",
+     "flags": {
+      "groups_only": "True",
+      "manager": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "create (b|g|c)(?: |$)(.*)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "setgpic( (.*)|$)",
+     "flags": {
+      "admins_only": "True",
+      "manager": "True",
+      "require": "change_info"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "delgpic( (.*)|$)",
+     "flags": {
+      "admins_only": "True",
+      "manager": "True",
+      "require": "change_info"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "unbanall$",
+     "flags": {
+      "manager": "True",
+      "admins_only": "True",
+      "require": "ban_users"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "rmusers( (.*)|$)",
+     "flags": {
+      "groups_only": "True",
+      "admins_only": "True",
+      "fullsudo": "True"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 367,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/administration/cleanaction.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "addclean$",
+     "flags": {
+      "admins_only": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "remclean$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "listclean$",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 48,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/multimedia/compressor.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "compress( (.*)|$)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 177,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/multimedia/converter.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "thumbnail$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "rename( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "convert( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "doc( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "open( (.*)|$)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 196,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/developer_tools/core.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "install",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "unload( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "uninstall( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "load( (.*)|$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "getaddons( (.*)|$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 124,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/developer_tools/database.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "setdb( (.*)|$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "deldb( (.*)|$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "rendb( (.*)|$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 77,
+   "removed": false
+  },
+  {
+   "new_path": null,
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "delayspam( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "stopspam$",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 95,
+   "removed": true
+  },
+  {
+   "new_path": "plugins/developer_tools/devtools.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "sysinfo$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "bash",
+     "flags": {
+      "fullsudo": "True",
+      "only_devs": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "eval",
+     "flags": {
+      "fullsudo": "True",
+      "only_devs": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "cpp",
+     "flags": {
+      "only_devs": "True"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 404,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/multimedia/downloadupload.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "download( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "dl( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "ul( (.*)|$)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 222,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/messaging/echo.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "addecho( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "remecho( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "listecho$",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 76,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/messaging/extra.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "del$",
+     "flags": {
+      "manager": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "copy$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "edit",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "reply$",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 85,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/messaging/fakeaction.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "f(typing|audio|contact|document|game|location|sticker|photo|round|video)( (.*)|$)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 36,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/messaging/fileshare.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "store$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "delstored ?(.*)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "liststored$",
+     "flags": {}
+    },
+    {
+     "kind": "in_pattern",
+     "pattern": "filestore",
+     "flags": {
+      "owner": "True"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 95,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/messaging/filter.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "addfilter( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "remfilter( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "listfilter$",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 100,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/multimedia/fontgen.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "font( (.*)|$)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 60,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/administration/forcesubscribe.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "fsub( (.*)|$)",
+     "flags": {
+      "admins_only": "True",
+      "groups_only": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "remfsub$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "checkfsub$",
+     "flags": {}
+    },
+    {
+     "kind": "in_pattern",
+     "pattern": "fsub( (.*)|$)",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile('unm_(.*)')",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 179,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/multimedia/gdrive.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "gdown( (.*)|$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "gdlist$",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "gdul( (.*)|$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "gdsearch( (.*)|$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "gdfolder$",
+     "flags": {
+      "fullsudo": "True"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 232,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/multimedia/giftools.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "(bw|invert)gif$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "rvgif$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "gif( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "vtog$",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 128,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/multimedia/glitch.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "glitch$",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 42,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/administration/globaltools.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "gpromote( (.*)|$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "gdemote( (.*)|$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "ungban( (.*)|$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "gban( (.*)|$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "g(admin|)cast( (.*)|$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "gucast( (.*)|$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "gkick( (.*)|$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "gmute( (.*)|$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "ungmute( (.*)|$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "listgban$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "gstat( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "gblacklist$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "ungblacklist$",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 753,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/messaging/greetings.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "setwelcome",
+     "flags": {
+      "groups_only": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "clearwelcome$",
+     "flags": {
+      "groups_only": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "getwelcome$",
+     "flags": {
+      "groups_only": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "setgoodbye",
+     "flags": {
+      "groups_only": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "cleargoodbye$",
+     "flags": {
+      "groups_only": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "getgoodbye$",
+     "flags": {
+      "groups_only": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "thankmembers (on|off)",
+     "flags": {
+      "groups_only": "True"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 201,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/multimedia/imagetools.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "color$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "(grey|blur|negative|danger|mirror|quad|sketch|flip|toon)$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "csample (.*)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "blue$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "border( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "pixelator( (.*)|$)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 292,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/administration/locks.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "(un|)lock( (.*)|$)",
+     "flags": {
+      "admins_only": "True",
+      "manager": "True",
+      "require": "change_info"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 39,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/multimedia/logo.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "logo( (.*)|$)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 101,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/multimedia/mediatools.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "mediainfo( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "rotate( (.*)|$)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 147,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/entertainment/misc.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "eod$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "pntrst( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "gadget( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "randomuser",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "ascii( (.*)|$)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 140,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/administration/mute.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "dmute( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "undmute( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "tmute",
+     "flags": {
+      "groups_only": "True",
+      "manager": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "unmute( (.*)|$)",
+     "flags": {
+      "admins_only": "True",
+      "manager": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "mute( (.*)|$)",
+     "flags": {
+      "admins_only": "True",
+      "manager": "True",
+      "require": "ban_users"
+     }
+    }
+   ],
+   "handlers": 1,
+   "background_tasks": [],
+   "lines": 210,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/administration/nightmode.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "nmtime( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "addnm( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "remnm( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "listnm$",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [
+    "sch.add_job(close_grp, trigger='cron', hour=h1, minute=m1)",
+    "sch.add_job(open_grp, trigger='cron', hour=h2, minute=m2)"
+   ],
+   "lines": 157,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/messaging/notes.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "addnote( (.*)|$)",
+     "flags": {
+      "admins_only": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "remnote( (.*)|$)",
+     "flags": {
+      "admins_only": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "listnote$",
+     "flags": {
+      "admins_only": "True"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 110,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/administration/nsfwfilter.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "addnsfw( (.*)|$)",
+     "flags": {
+      "admins_only": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "remnsfw",
+     "flags": {
+      "admins_only": "True"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 149,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/messaging/other.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "(send|dm)( (.*)|$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "fwdreply( (.*)|$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "(f|)save$",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 75,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/multimedia/pdftools.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "pdf( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "pdtext( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "pdscan( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "pdsave( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "pdsend( (.*)|$)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 357,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/messaging/pmpermit.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "pmpermit( (.*)|$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "(start|stop|clear)archive$",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "(a|approve)(?: |$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "(da|disapprove)(?: |$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "block( (.*)|$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "unblock( (.*)|$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "listapproved$",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile(b'approve_(.*)')",
+     "flags": {
+      "from_users": "[haikx_bot.uid]"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile(b'disapprove_(.*)')",
+     "flags": {
+      "from_users": "[haikx_bot.uid]"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile(b'block_(.*)')",
+     "flags": {
+      "from_users": "[haikx_bot.uid]"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile(b'unblock_(.*)')",
+     "flags": {
+      "from_users": "[haikx_bot.uid]"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "deletedissht",
+     "flags": {}
+    },
+    {
+     "kind": "in_pattern",
+     "pattern": "re.compile('ip_(.*)')",
+     "flags": {
+      "owner": "True"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile('admin_only(.*)')",
+     "flags": {
+      "from_users": "[haikx_bot.uid]"
+     }
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile('don_(.*)')",
+     "flags": {}
+    },
+    {
+     "kind": "callback",
+     "pattern": "re.compile('pmbk_(.*)')",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "logpm$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "nologpm$",
+     "flags": {}
+    }
+   ],
+   "handlers": 3,
+   "background_tasks": [],
+   "lines": 849,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/messaging/polls.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "poll( (.*)|$)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 67,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/administration/profanityfilter.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "(add|rem)profanity$",
+     "flags": {
+      "admins_only": "True"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 32,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/account/profile.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "setbio( (.*)|$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "setname ?((.|//)*)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "setpic$",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "delpfp( (.*)|$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "poto( (.*)|$)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 168,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/multimedia/qrcode.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "qrcode( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "addqr( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "qrdecode$",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 109,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/multimedia/resize.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "size$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "resize( (.*)|$)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 64,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/messaging/schedulemsg.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "schedule( (.*)|$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 53,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/entertainment/search.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "github (.*)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "google( (.*)|$)",
+     "flags": {
+      "manager": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "img( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "reverse$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "saavn( (.*)|$)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 213,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/messaging/snips.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "addsnip( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "remsnip( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "listsnip",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 116,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/multimedia/specialtools.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "getaudio$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "addaudio$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "dob( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "sticker( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "wall( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "q( (.*)|$)",
+     "flags": {
+      "manager": "True",
+      "allow_pm": "True"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 391,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/multimedia/stickertools.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "packkang",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "kang",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "round$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "destroy$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "tiny$",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 531,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/account/stories.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "setstory",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "storydl",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 149,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/administration/sudo.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "addsudo( (.*)|$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "delsudo( (.*)|$)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "listsudo$",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 124,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/messaging/tag.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "tag(on|off|all|bots|rec|admins|owner)( (.*)|$)",
+     "flags": {
+      "groups_only": "True"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 76,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/developer_tools/tools.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "tr( (.*)|$)",
+     "flags": {
+      "manager": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "id( (.*)|$)",
+     "flags": {
+      "manager": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "bots( (.*)|$)",
+     "flags": {
+      "groups_only": "True",
+      "manager": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "hl( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "circle$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "ls( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "sg(|u)(?:\\s|$)([\\s\\S]*)",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "webshot( (.*)|$)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 471,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/entertainment/twitter.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "tw( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "twdetail( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "twuser( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "twl( (.*)|$)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 220,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/entertainment/unsplash.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "unsplash( (.*)|$)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 36,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/developer_tools/usage.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "usage",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 188,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/developer_tools/utilities.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "kickme$",
+     "flags": {
+      "fullsudo": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "date$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "listreserved$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "stats$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "paste( (.*)|$)",
+     "flags": {
+      "manager": "True",
+      "allow_all": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "info( (.*)|$)",
+     "flags": {
+      "manager": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "invite( (.*)|$)",
+     "flags": {
+      "groups_only": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "rmbg($| (.*))",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "telegraph( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "json( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "suggest( (.*)|$)",
+     "flags": {
+      "manager": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "ipinfo( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "cpy$",
+     "flags": {}
+    },
+    {
+     "kind": "asst_cmd",
+     "pattern": "pst$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "pst$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "thumb$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "getmsg( ?(.*)|$)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 840,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/developer_tools/variables.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "get($| (.*))",
+     "flags": {
+      "fullsudo": "True"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 94,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/administration/vctools.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "stopvc$",
+     "flags": {
+      "admins_only": "True",
+      "groups_only": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "vcinvite$",
+     "flags": {
+      "groups_only": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "startvc$",
+     "flags": {
+      "admins_only": "True",
+      "groups_only": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "vctitle(?: |$)(.*)",
+     "flags": {
+      "admins_only": "True",
+      "groups_only": "True"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 105,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/multimedia/videotools.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "sample( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "vshots( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "vtrim( (.*)|$)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 139,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/administration/warn.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "warn( (.*)|$)",
+     "flags": {
+      "manager": "True",
+      "groups_only": "True",
+      "admins_only": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "resetwarn( (.*)|$)",
+     "flags": {
+      "manager": "True",
+      "groups_only": "True",
+      "admins_only": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "warns( (.*)|$)",
+     "flags": {
+      "manager": "True",
+      "groups_only": "True",
+      "admins_only": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "setwarn( (.*)|$)",
+     "flags": {
+      "manager": "True"
+     }
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 186,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/entertainment/weather.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "weather ?(.*)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "air ?(.*)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 176,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/multimedia/webupload.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "webupload( (.*)|$)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 67,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/messaging/words.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "meaning( (.*)|$)",
+     "flags": {
+      "manager": "True"
+     }
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "(syno|anto)nym",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "ud (.*)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 115,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/messaging/writer.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "gethtml( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "image( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "write( (.*)|$)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 86,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/multimedia/youtube.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "yt(a|v|sa|sv) ?(.*)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 85,
+   "removed": false
+  },
+  {
+   "new_path": "plugins/multimedia/ziptools.py",
+   "origin_kind": "plugins",
+   "commands": [
+    {
+     "kind": "haikx_cmd",
+     "pattern": "zip( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "unzip( (.*)|$)",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "addzip$",
+     "flags": {}
+    },
+    {
+     "kind": "haikx_cmd",
+     "pattern": "dozip( (.*)|$)",
+     "flags": {}
+    }
+   ],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 173,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/__init__.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 113,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/__main__.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 107,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/security/access/__init__.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 74,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/commands/assistant.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 3,
+   "background_tasks": [],
+   "lines": 152,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/commands/decorators.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 5,
+   "background_tasks": [],
+   "lines": 346,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/extensions/compat_layer.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 126,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/utilities/messages.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 65,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/core/config.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 57,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/database/stores/__init__.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 65,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/database/stores/registry.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 13,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/database/stores/afk_db.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 33,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/database/stores/antiflood_db.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 32,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/database/stores/asstcmd_db.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 39,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/database/stores/base.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 44,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/database/stores/blacklist_chat_db.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 15,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/database/stores/blacklist_db.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 44,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/database/stores/botchat_db.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 41,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/database/stores/echo_db.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 43,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/database/stores/filestore_db.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 35,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/database/stores/filter_db.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 47,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/database/stores/forcesub_db.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 35,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/database/stores/gban_mute_db.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 52,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/database/stores/greetings_db.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 66,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/database/stores/mute_db.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 34,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/database/stores/notes_db.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 47,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/database/stores/nsfw_db.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 51,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/database/stores/snips_db.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 36,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/database/stores/vc_sudos.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 29,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/database/stores/warn_db.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 39,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/core/exceptions.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 22,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/networking/fast_transfer.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 404,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/utilities/__init__.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 23,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/utilities/admins.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 166,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/utilities/executor.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 76,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/integrations/google_drive.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 238,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/utilities/helper.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 647,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/utilities/info.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 182,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/utilities/misc.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 452,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/utilities/tools.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 1182,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/media/ytdl.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 272,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/extensions/loader.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 77,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/account/client.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 1,
+   "background_tasks": [],
+   "lines": 252,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/core/environment/__init__.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 99,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/database/backends.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 358,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/core/compat.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 28,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/account/session.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 95,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/core/lifecycle.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 563,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/extensions/bootstrap.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 144,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/extensions/legacy_loader.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 99,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/core/version.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 2,
+   "removed": false
+  },
+  {
+   "new_path": "scripts/session_generator.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 176,
+   "removed": false
+  },
+  {
+   "new_path": "scripts/termux_setup.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 264,
+   "removed": false
+  },
+  {
+   "new_path": "scripts/local_setup.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 135,
+   "removed": false
+  },
+  {
+   "new_path": "haikx/localization/__init__.py",
+   "origin_kind": "core",
+   "commands": [],
+   "handlers": 0,
+   "background_tasks": [],
+   "lines": 82,
+   "removed": false
+  }
+ ],
+ "config_keys": [
+  "ADDONS",
+  "ADDONS_URL",
+  "AFK_DB",
+  "ALIVE_EMOJI",
+  "ALIVE_PIC",
+  "ALIVE_TEXT",
+  "ANTHROPIC_KEY",
+  "ANTHROPIC_MODEL",
+  "ANTIFLOOD",
+  "ASST_CMDS",
+  "AUTH_TOKEN",
+  "AUTOAPPROVE",
+  "AUTOPIC",
+  "AUTOPOST",
+  "BLACKLIST_CHATS",
+  "BLACKLIST_DB",
+  "BOTCHAT",
+  "BOTMODE",
+  "BOT_INFO_START",
+  "BOT_TOKEN",
+  "BOT_USERS",
+  "BROADCAST",
+  "CARBON_ON_BASH",
+  "CHATBOT_PERSONAS",
+  "CHATBOT_PROVIDER",
+  "CHATBOT_SLEEP",
+  "CHATBOT_USERS",
+  "CH_DESTINATION",
+  "CH_SOURCE",
+  "CLEANCHAT",
+  "COMMAND_LOGGER",
+  "CUSTOM_THUMBNAIL",
+  "DEEPSEEK_API_KEY",
+  "DEEP_API",
+  "DISABLE_AST_PLUGINS",
+  "DISABLE_PMDEL",
+  "DUAL_HNDLR",
+  "DUAL_MODE",
+  "ECHO",
+  "EMOJI_IN_HELP",
+  "EXCLUDE_ADDONS",
+  "EXCLUDE_OFFICIAL",
+  "FILE_STORE",
+  "FILTERS",
+  "FORCESUB",
+  "GBAN",
+  "GDRIVE_AUTH_TOKEN",
+  "GDRIVE_CLIENT_ID",
+  "GDRIVE_CLIENT_SECRET",
+  "GDRIVE_FOLDER_ID",
+  "GEMINI_API_KEY",
+  "GEMINI_MODEL",
+  "GLOBAL_BAN_FEED",
+  "GMUTE",
+  "GOODBYE",
+  "GRAPH_DOMAIN",
+  "HELP_COLUMNS",
+  "HELP_ROWS",
+  "HNDLR",
+  "INCLUDE_ADDONS",
+  "INCLUDE_ONLY",
+  "INIT_DEPLOY",
+  "INLINE_PIC",
+  "I_DEV",
+  "LAST_UPDATE_LOG_SPAM",
+  "LITE_DEPLOY",
+  "LOG_CHANNEL",
+  "LOG_OFF",
+  "MANAGER",
+  "MANAGER_LOG",
+  "MEGA_MAIL",
+  "MEGA_PASS",
+  "MNGR_EMOJI",
+  "MOVE_ARCHIVE",
+  "MUTE",
+  "NIGHT_TIME",
+  "NOTE",
+  "NSFW",
+  "OFF_START_LOG",
+  "ON_MNGR_ADD",
+  "OPENAI_API_KEY",
+  "OPENWEATHER_API",
+  "OQAPI",
+  "OWNER_ID",
+  "PLUGIN_CHANNEL",
+  "PMBOT",
+  "PMBOT_FSUB",
+  "PMLOG",
+  "PMLOGGROUP",
+  "PMPERMIT",
+  "PMPIC",
+  "PMSETTING",
+  "PMWARNS",
+  "PM_TEXT",
+  "PROFANITY",
+  "RAYSO_ON_BASH",
+  "REDIS_KEEPALIVE_INTERVAL",
+  "RMBG_API",
+  "SETWARN",
+  "SLEEP_TIME",
+  "SNIP",
+  "STARTMEDIA",
+  "STARTMSG",
+  "STICKERS",
+  "SUDO",
+  "SUDOS",
+  "SUDO_HNDLR",
+  "TAG_LOG",
+  "TAKE_EDITS",
+  "TGDB_URL",
+  "THANK_MEMBERS",
+  "TIMEZONE",
+  "TWITTER_EMAIL",
+  "TWITTER_PASSWORD",
+  "TWITTER_USERNAME",
+  "UPDATE_ON_RESTART",
+  "USERNAME_DB",
+  "USERNAME_LOG",
+  "USER_MODE",
+  "VCBOT",
+  "VC_SESSION",
+  "VC_SUDOS",
+  "WARNS",
+  "WELCOME",
+  "YT_PASSWORD",
+  "YT_USERNAME",
+  "_RESTART",
+  "_TELEGRAPH_TOKEN",
+  "artist",
+  "calc",
+  "language"
+ ],
+ "third_party_modules": [
+  "PIL",
+  "ProfanityDetector",
+  "PyPDF2",
+  "aiohttp",
+  "akipy",
+  "apiclient",
+  "apscheduler",
+  "ast",
+  "asyncio",
+  "base64",
+  "black",
+  "bs4",
+  "calendar",
+  "catbox",
+  "certifi",
+  "cloudscraper",
+  "collections",
+  "colorama",
+  "coloredlogs",
+  "concurrent",
+  "contextlib",
+  "cv2",
+  "datetime",
+  "decouple",
+  "dotenv",
+  "functools",
+  "git",
+  "glitch_me",
+  "glob",
+  "googleapiclient",
+  "hashlib",
+  "heroku3",
+  "html",
+  "htmlwebshot",
+  "httplib2",
+  "img2html",
+  "importlib",
+  "inspect",
+  "io",
+  "ipaddress",
+  "json",
+  "localdb",
+  "logging",
+  "math",
+  "mimetypes",
+  "multiprocessing",
+  "numpy",
+  "oauth2client",
+  "os",
+  "pathlib",
+  "platform",
+  "playwright",
+  "pprint",
+  "psutil",
+  "psycopg2",
+  "pymongo",
+  "pyrogram",
+  "pytgcalls",
+  "pytz",
+  "qrcode",
+  "random",
+  "re",
+  "redis",
+  "requests",
+  "safety",
+  "secrets",
+  "shutil",
+  "skimage",
+  "string",
+  "struct",
+  "subprocess",
+  "sys",
+  "tabulate",
+  "telegraph",
+  "telethon",
+  "telethonpatch",
+  "time",
+  "traceback",
+  "twikit",
+  "typing",
+  "urllib",
+  "uuid",
+  "yaml",
+  "youtubesearchpython",
+  "yt_dlp",
+  "zipfile"
+ ]
+}
