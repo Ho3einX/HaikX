@@ -1,162 +1,91 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
+"""Create a Telethon or Pyrogram string session for HaikX.
+
+The session is sent to the account's own Saved Messages and is never written
+to disk or printed, because anyone holding it controls the account.
+"""
+
+from __future__ import annotations
 
 import asyncio
 import os
-from time import sleep
+import sys
 
-HAIKX = r"""
-  _    _ _ _             _     _
- | |  | | | |           (_)   | |
- | |  | | | |_ _ __ ___  _  __| |
- | |  | | | __| '__/ _ \| |/ _  |
- | |__| | | |_| | | (_) | | (_| |
-  \____/|_|\__|_|  \___/|_|\__,_|
-"""
+BANNER = "HaikX - ساخت رشتهٔ نشست"
 
 
-def spinner(x):
-    if x == "tele":
-        print("Checking if Telethon is installed...")
-    else:
-        print("Checking if Pyrogram is installed...")
-    for _ in range(3):
-        for frame in r"-\|/-\|/":
-            print("\b", frame, sep="", end="", flush=True)
-            sleep(0.1)
+def clear_screen() -> None:
+    os.system("cls" if os.name == "nt" else "clear")
 
 
-def clear_screen():
-    # https://www.tutorialspoint.com/how-to-clear-screen-in-python#:~:text=In%20Python%20sometimes%20we%20have,screen%20by%20pressing%20Control%20%2B%20l%20.
-    if os.name == "posix":
-        os.system("clear")
-    else:
-        os.system("cls")
+def ask_credentials() -> tuple[int, str]:
+    print("API_ID و API_HASH را از https://my.telegram.org بردارید (بخش API development tools).\n")
+    raw_id = input("API_ID: ").strip()
+    if not raw_id.isdigit():
+        sys.exit("API_ID باید عدد باشد.")
+    api_hash = input("API_HASH: ").strip()
+    if len(api_hash) != 32:
+        sys.exit("API_HASH باید ۳۲ نویسه باشد.")
+    return int(raw_id), api_hash
 
 
-def get_api_id_and_hash():
-    print(
-        "Get your API ID and API HASH from my.telegram.org or @ScrapperRoBot to proceed.\n\n",
-    )
+def telethon_session() -> None:
     try:
-        API_ID = int(input("Please enter your API ID: "))
-    except ValueError:
-        print("APP ID must be an integer.\nQuitting...")
-        exit(0)
-    API_HASH = input("Please enter your API HASH: ")
-    return API_ID, API_HASH
-
-
-def telethon_session():
-    try:
-        spinner("tele")
-        import telethon
-        x = "\bFound an existing installation of Telethon...\nSuccessfully Imported.\n\n"
+        from telethon.errors.rpcerrorlist import ApiIdInvalidError, PhoneNumberInvalidError, UserIsBotError
+        from telethon.sessions import StringSession
+        from telethon.sync import TelegramClient
     except ImportError:
-        print("Installing Telethon...")
-        os.system("pip uninstall telethon -y && pip install -U telethon")
+        sys.exit("Telethon نصب نیست. ابتدا این را اجرا کنید: pip install -r requirements/base.txt")
 
-        x = "\bDone. Installed and imported Telethon."
-    clear_screen()
-    print(HAIKX)
-    print(x)
-
-
-    from telethon.errors.rpcerrorlist import ApiIdInvalidError, PhoneNumberInvalidError, UserIsBotError
-    from telethon.sessions import StringSession
-    from telethon.sync import TelegramClient
-
-    API_ID, API_HASH = get_api_id_and_hash()
-
+    api_id, api_hash = ask_credentials()
+    print("\nشماره تلفن را با کد کشور وارد کنید، مثلا +98912xxxxxxx. سپس کدی را که تلگرام فرستاد بنویسید.\n")
     try:
-        with TelegramClient(StringSession(), API_ID, API_HASH) as haikx:
-            print("Generating a string session for •HAIKX•")
+        with TelegramClient(StringSession(), api_id, api_hash) as client:
+            session = client.session.save()
             try:
-                haikx.send_message(
+                client.send_message(
                     "me",
-                    f"**HAIKX** `SESSION`:\n\n`{haikx.session.save()}`\n\n**Do not share this anywhere!**",
+                    f"**رشتهٔ نشست HaikX (Telethon)**\n\n`{session}`\n\nاین رشته را با هیچ‌کس به اشتراک نگذارید.",
                 )
-                print(
-                    "Your SESSION has been generated. Check your Telegram saved messages!"
-                )
-                return
             except UserIsBotError:
-                print("You are trying to Generate Session for your Bot's Account?")
-                print(f"Here is That!\n{haikx.session.save()}\n\n")
-                print("NOTE: You can't use that as User Session..")
+                sys.exit("این حساب ربات است. HaikX به نشست یک حساب کاربری نیاز دارد.")
     except ApiIdInvalidError:
-        print(
-            "Your API ID/API HASH combination is invalid. Kindly recheck.\nQuitting..."
-        )
-        exit(0)
-    except ValueError:
-        print("API HASH must not be empty!\nQuitting...")
-        exit(0)
+        sys.exit("API_ID و API_HASH با هم جور نیستند.")
     except PhoneNumberInvalidError:
-        print("The phone number is invalid!\nQuitting...")
-        exit(0)
-    except Exception as er:
-        print("Unexpected Error Occurred while Creating Session")
-        print(er)
-        print("If you think It as a Bug, Report to the HaikX issue tracker.\n\n")
+        sys.exit("شماره تلفن درست نیست.")
+    print("\nنشست ساخته شد و در Saved Messages همین حساب فرستاده شد. آن را در SESSION فایل .env بگذارید.")
 
 
-def pyro_session():
+def pyrogram_session() -> None:
     try:
-        spinner("pyro")
         from pyrogram import Client
+    except ImportError:
+        sys.exit("Pyrogram نصب نیست. ابتدا این را اجرا کنید: pip install pyrogram tgcrypto")
 
-        x = "\bFound an existing installation of Pyrogram...\nSuccessfully Imported.\n\n"
-    except BaseException:
-        print("Installing Pyrogram...")
-        os.system("pip install pyrogram tgcrypto")
-        x = "\bDone. Installed and imported Pyrogram."
-        from pyrogram import Client
-        
-    clear_screen()
-    print(HAIKX)
-    print(x)
-
-    API_ID, API_HASH = get_api_id_and_hash()
-    print("Enter phone number when asked.\n\n")
-    try:
-        with Client(name="haikx", api_id=API_ID, api_hash=API_HASH, in_memory=True) as pyro:
-            ss = pyro.export_session_string()
-            pyro.send_message(
-                "me",
-                f"`{ss}`\n\nAbove is your Pyrogram Session String for @TheHaikX. **DO NOT SHARE it.**",
-            )
-            print("Session has been sent to your saved messages!")
-            exit(0)
-    except Exception as er:
-      print("Unexpected error occurred while creating session, make sure to validate your inputs.")
-      print(er)
+    api_id, api_hash = ask_credentials()
+    with Client(name="haikx", api_id=api_id, api_hash=api_hash, in_memory=True) as client:
+        session = client.export_session_string()
+        client.send_message("me", f"`{session}`\n\nرشتهٔ نشست HaikX (Pyrogram). این رشته را با هیچ‌کس به اشتراک نگذارید.")
+    print("\nنشست ساخته شد و در Saved Messages همین حساب فرستاده شد.")
 
 
-def main():
-    # Python 3.14 no longer creates a loop on demand; pyrogram needs one at import.
+def main() -> None:
+    # Python 3.14 no longer creates an event loop on demand, and both libraries expect one.
     asyncio.set_event_loop(asyncio.new_event_loop())
     clear_screen()
-    print(HAIKX)
-    try:
-        type_of_ss = int(
-            input(
-                "\nHaikX supports both telethon as well as pyrogram sessions.\n\nWhich session do you want to generate?\n1. Telethon Session.\n2. Pyrogram Session.\n\nEnter choice:  "
-            )
-        )
-    except Exception as e:
-        print(e)
-        exit(0)
-    if type_of_ss == 1:
+    print(BANNER + "\n")
+    print("کدام نوع نشست را می‌خواهید؟\n1. Telethon (پیشنهادی)\n2. Pyrogram\n")
+    choice = input("شمارهٔ گزینه: ").strip()
+    if choice == "1":
         telethon_session()
-    elif type_of_ss == 2:
-        pyro_session()
+    elif choice == "2":
+        pyrogram_session()
     else:
-        print("Invalid choice.")
-    x = input("Run again? (Y/n)")
-    if x.lower() in ["y", "yes"]:
+        sys.exit("گزینه درست نیست؛ ۱ یا ۲ را وارد کنید.")
+
+
+if __name__ == "__main__":
+    try:
         main()
-    else:
-        exit(0)
-
-
-main()
+    except KeyboardInterrupt:
+        print("\nلغو شد.")
