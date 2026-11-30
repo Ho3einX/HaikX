@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from telethon.errors.rpcerrorlist import BotInlineDisabledError, BotMethodInvalidError, BotResponseTimeoutError
 from telethon.tl.custom import Button
 
@@ -69,16 +70,16 @@ async def _help(ult):
                                 break
                     if not file:
                         # the enter command/plugin name is not found
-                        text = f"`{plug}` is not a valid plugin!"
+                        text = tr("s_help_7", p0=plug)
                         best_match = None
                         for _ in compare_strings:
                             if plug in _ and not _.startswith("_"):
                                 best_match = _
                                 break
                         if best_match:
-                            text += f"\nDid you mean `{best_match}`?"
+                            text += tr("s_help_8", p0=best_match)
                         return await ult.eor(text)
-                    output = f"**Command** `{plug}` **found in plugin** - `{file}`\n"
+                    output = tr("s_help_9", p0=plug, p1=file)
                     if file in HELP["Official"]:
                         for i in HELP["Official"][file]:
                             output += i
@@ -91,7 +92,7 @@ async def _help(ult):
                     await ult.eor(output)
         except BaseException as er:
             LOGS.exception(er)
-            await ult.eor("Error 🤔 occured.")
+            await ult.eor(tr("s_help_6"))
     else:
         try:
             results = await ult.client.inline_query(asst.me.username, "ultd")
@@ -101,7 +102,7 @@ async def _help(ult):
                 z.extend(x)
             cmd = len(z) + 10
             if kvdb.get_key("MANAGER") and kvdb.get_key("DUAL_HNDLR") == "/":
-                _main_help_menu[2:3] = [[Button.inline("• Manager Help •", "mngbtn")]]
+                _main_help_menu[2:3] = [[Button.inline(tr("s_help_1"), "mngbtn")]]
             return await ult.reply(
                 get_string("inline_4").format(
                     OWNER_NAME,

@@ -1,23 +1,9 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available
+from haikx.localization import get_help
 
-• `{i}zip <reply to file>`
-    zip the replied file
-    To set password on zip: `{i}zip <password>` reply to file
-
-• `{i}unzip <reply to zip file>`
-    unzip the replied file.
-
-• `{i}azip <reply to file>`
-   add file to batch for batch upload zip
-
-• `{i}dozip`
-   upload batch zip the files u added from `{i}azip`
-   To set Password: `{i}dozip <password>`
-
-"""
+__doc__ = get_help("ziptools")
+from haikx.localization import tr
 import os
 import time
 import zipfile
@@ -131,7 +117,7 @@ async def azipp(event):
         else:
             file = await event.download_media(reply.media, "zip/")
     await xx.edit(
-        f"Downloaded `{file}` succesfully\nNow Reply To Other Files To Add And Zip all at once"
+        tr("s_ziptools_1", p0=file)
     )
 
 

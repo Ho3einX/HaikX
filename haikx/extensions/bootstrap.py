@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 import os
 import subprocess
 import sys
@@ -25,7 +26,7 @@ def _after_load(loader, module, plugin_name=""):
             doc = doc_.format(i=HNDLR)
         except Exception as er:
             loader._logger.exception(er)
-            loader._logger.info(f"Error in {plugin_name}: {module}")
+            loader._logger.info(tr("s_bootstrap_1", p0=plugin_name, p1=module))
             return
         if loader.key in HELP.keys():
             update_cmd = HELP[loader.key]
@@ -134,6 +135,6 @@ def load_other_plugins(addons=None, pmbot=None, manager=None, vcbot=None):
                     os.mkdir("vcbot/downloads")
                 Loader(path="vcbot", key="VCBot").load(after_load=_after_load)
             except FileNotFoundError as e:
-                LOGS.error(f"{e} Skipping VCBot Installation.")
+                LOGS.error(tr("s_bootstrap_3", p0=e))
         except ModuleNotFoundError:
-            LOGS.error("'pytgcalls' not installed!\nSkipping loading of VCBOT.")
+            LOGS.error(tr("s_bootstrap_2"))

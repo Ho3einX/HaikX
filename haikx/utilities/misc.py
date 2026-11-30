@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 import base64
 import os
 import random
@@ -89,7 +90,7 @@ async def YtDataScraper(url: str):
             "runs"
         ]
     except (KeyError, IndexError):
-        description_data = [{"text": "U hurrr from here"}]
+        description_data = [{"text": tr("s_misc_14")}]
     description = "".join(
         description_datum["text"] for description_datum in description_data
     )
@@ -150,12 +151,12 @@ async def google_search(query):
 async def allcmds(event, telegraph):
     txt = ""
     for z in LIST.keys():
-        txt += f"PLUGIN NAME: {z}\n"
+        txt += tr("s_misc_15", p0=z)
         for zz in LIST[z]:
             txt += HNDLR + zz + "\n"
         txt += "\n\n"
-    t = telegraph.create_page(title="HaikX All Cmds", content=[txt])
-    await eor(event, f"All HaikX Cmds : [Click Here]({t['url']})", link_preview=False)
+    t = telegraph.create_page(title=tr("s_misc_3"), content=[txt])
+    await eor(event, tr("s_misc_4", p0=t['url']), link_preview=False)
 
 
 async def ReTrieveFile(input_file_name):
@@ -250,7 +251,7 @@ async def get_random_user_data():
 
 async def get_synonyms_or_antonyms(word, type_of_words):
     if type_of_words not in ["synonyms", "antonyms"]:
-        return "Dude! Please give a corrent type of words you want."
+        return tr("s_misc_16")
     s = await async_searcher(
         f"https://tuna.thesaurus.com/pageData/{word}", re_json=True
     )
@@ -342,7 +343,7 @@ class Quotly:
                 if rep and rep.game:
                     text += f" in {rep.game.title}"
             elif isinstance(event.action, types.MessageActionPinMessage):
-                text = "pinned a message."
+                text = tr("s_misc_17")
             # TODO: Are there any more events with sender?
         message = {
             "entities": entities,

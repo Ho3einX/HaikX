@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 import asyncio
 import os
 import re
@@ -30,9 +31,9 @@ async def _(event):
         string = event.text.split(" ", maxsplit=1)[1]
     except IndexError:
         fuk = event.builder.article(
-            title="Search Something",
+            title=tr("s_ytdl_1"),
             thumb=wb(ytt, 0, "image/jpeg", []),
-            text="**YᴏᴜTᴜʙᴇ Sᴇᴀʀᴄʜ**\n\nYou didn't search anything",
+            text=tr("s_ytdl_2"),
             buttons=Button.switch_inline(
                 "Sᴇᴀʀᴄʜ Aɢᴀɪɴ",
                 query="yt ",
@@ -62,8 +63,8 @@ async def _(event):
         file = wb(thumb, 0, "image/jpeg", [])
         buttons = [
             [
-                Button.inline("Audio", data=f"ytdl:audio:{ids}"),
-                Button.inline("Video", data=f"ytdl:video:{ids}"),
+                Button.inline(tr("s_ytdl_3"), data=f"ytdl:audio:{ids}"),
+                Button.inline(tr("s_ytdl_4"), data=f"ytdl:video:{ids}"),
             ],
             [
                 Button.switch_inline(
@@ -107,9 +108,9 @@ async def _(e):
     _data = get_formats(_lets_split[0], _lets_split[1], _ytdl_data)
     _buttons = get_buttons(_data)
     _text = (
-        "`Select Your Format.`"
+        tr("s_ytdl_7")
         if _buttons
-        else "`Error downloading from YouTube.\nTry Restarting your bot.`"
+        else tr("s_ytdl_8")
     )
 
     await e.edit(_text, buttons=_buttons)
@@ -252,7 +253,7 @@ async def _(event):
     text += f"「 Views: {views} 」\n"
     text += f"「 Likes: {likes} 」\n"
     text += f"「 Size: {humanbytes(size)} 」`"
-    button = Button.switch_inline("Search More", query="yt ", same_peer=True)
+    button = Button.switch_inline(tr("s_ytdl_5"), query="yt ", same_peer=True)
     try:
         await event.edit(
             text,
@@ -278,5 +279,5 @@ async def _(event):
 async def ytdl_back(event):
     id_ = event.data_match.group(1).decode("utf-8")
     if not BACK_BUTTON.get(id_):
-        return await event.answer("Query Expired! Search again 🔍")
+        return await event.answer(tr("s_ytdl_6"))
     await event.edit(**BACK_BUTTON[id_])

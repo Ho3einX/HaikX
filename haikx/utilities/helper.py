@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 import asyncio
 import math
 import os
@@ -102,11 +103,11 @@ def inline_mention(user, custom=None, html=False):
     mention_text = get_display_name(user) or "Deleted Account" if not custom else custom
     if isinstance(user, types.User):
         if html:
-            return f'<a href="tg://user?id={user.id}">{mention_text}</a>'
+            return tr("s_helper_21", p0=user.id, p1=mention_text)
         return f"[{mention_text}](tg://user?id={user.id})"
     if isinstance(user, types.Channel) and user.username:
         if html:
-            return f'<a href="https://t.me/{user.username}">{mention_text}</a>'
+            return tr("s_helper_22", p0=user.username, p1=mention_text)
         return f"[{mention_text}](https://t.me/{user.username})"
     return mention_text
 
@@ -149,9 +150,9 @@ if runtime_ready():
 
         if not event.reply_to:
             return await eod(
-                event, f"Please use `{HNDLR}install` as reply to a .py file."
+                event, tr("s_helper_1", p0=HNDLR)
             )
-        ok = await eor(event, "`Installing...`")
+        ok = await eor(event, tr("s_helper_2"))
         reply = await event.get_reply_message()
         if not (
             reply.media
@@ -159,10 +160,10 @@ if runtime_ready():
             and reply.file.name
             and reply.file.name.endswith(".py")
         ):
-            return await eod(ok, "`Please reply to any python plugin`")
+            return await eod(ok, tr("s_helper_3"))
         plug = reply.file.name.replace(".py", "")
         if plug in list(LOADED):
-            return await eod(ok, f"Plugin `{plug}` is already installed.")
+            return await eod(ok, tr("s_helper_4", p0=plug))
         sm = reply.file.name.replace("_", "-").replace("|", "-")
         dl = await reply.download_media(f"addons/{sm}")
         if event.text[9:] != "f":
@@ -171,31 +172,31 @@ if runtime_ready():
                 if re.search(dan, read):
                     os.remove(dl)
                     return await ok.edit(
-                        f"**Installation Aborted.**\n**Reason:** Occurance of `{dan}` in `{reply.file.name}`.\n\nIf you trust the provider and/or know what you're doing, use `{HNDLR}install f` to force install.",
+                        tr("s_helper_5", p0=dan, p1=reply.file.name, p2=HNDLR),
                     )
         try:
             load_addons(dl)  # dl.split("/")[-1].replace(".py", ""))
         except BaseException:
             os.remove(dl)
-            return await eor(ok, f"**ERROR**\n\n`{format_exc()}`", time=30)
+            return await eor(ok, tr("s_helper_6", p0=format_exc()), time=30)
         plug = sm.replace(".py", "")
         if plug in HELP:
             output = "**Plugin** - `{}`\n".format(plug)
             for i in HELP[plug]:
                 output += i
-            await eod(ok, f"✓ `HaikX - Installed`: `{plug}` ✓\n\n{output}")
+            await eod(ok, tr("s_helper_7", p0=plug, p1=output))
         elif plug in CMD_HELP:
-            output = f"Plugin Name-{plug}\n\n✘ Commands Available-\n\n"
+            output = tr("s_helper_23", p0=plug)
             output += str(CMD_HELP[plug])
-            await eod(ok, f"✓ `HaikX - Installed`: `{plug}` ✓\n\n{output}")
+            await eod(ok, tr("s_helper_7", p0=plug, p1=output))
         else:
             try:
-                x = f"Plugin Name-{plug}\n\n✘ Commands Available-\n\n"
+                x = tr("s_helper_23", p0=plug)
                 for d in LIST[plug]:
                     x += HNDLR + d + "\n"
-                await eod(ok, f"✓ `HaikX - Installed`: `{plug}` ✓\n\n`{x}`")
+                await eod(ok, tr("s_helper_8", p0=plug, p1=x))
             except BaseException:
-                await eod(ok, f"✓ `HaikX - Installed`: `{plug}` ✓")
+                await eod(ok, tr("s_helper_9", p0=plug))
 
     async def heroku_logs(event):
         """
@@ -203,19 +204,19 @@ if runtime_ready():
         """
         from haikx import LOGS
 
-        xx = await eor(event, "`Processing...`")
+        xx = await eor(event, tr("s_helper_10"))
         if not (Var.HEROKU_API and Var.HEROKU_APP_NAME):
             return await xx.edit(
-                "Please set `HEROKU_APP_NAME` and `HEROKU_API` in vars."
+                tr("s_helper_11")
             )
         try:
             app = (heroku3.from_key(Var.HEROKU_API)).app(Var.HEROKU_APP_NAME)
         except BaseException as se:
             LOGS.info(se)
             return await xx.edit(
-                "`HEROKU_API` and `HEROKU_APP_NAME` is wrong! Kindly re-check in config vars."
+                tr("s_helper_12")
             )
-        await xx.edit("`Downloading Logs...`")
+        await xx.edit(tr("s_helper_13"))
         ok = app.get_log()
         with open("haikx-heroku.log", "w") as log:
             log.write(ok)
@@ -223,7 +224,7 @@ if runtime_ready():
             event.chat_id,
             file="haikx-heroku.log",
             thumb=HaikXConfig.thumb,
-            caption="**HaikX Heroku Logs.**",
+            caption=tr("s_helper_14"),
         )
 
         os.remove("haikx-heroku.log")
@@ -231,7 +232,7 @@ if runtime_ready():
 
     async def def_logs(ult, file):
         await ult.respond(
-            "**HaikX Logs.**",
+            tr("s_helper_15"),
             file=file,
             thumb=HaikXConfig.thumb,
         )
@@ -250,11 +251,11 @@ if runtime_ready():
         )
         ac_br = repo.active_branch.name
         ch_log = tldr_log = ""
-        ch = f"<b>HaikX {haikx_version} updates for <a href={UPSTREAM_REPO_URL}/tree/{ac_br}>[{ac_br}]</a>:</b>"
-        ch_tl = f"HaikX {haikx_version} updates for {ac_br}:"
+        ch = tr("s_helper_24", p0=haikx_version, p1=UPSTREAM_REPO_URL, p2=ac_br, p3=ac_br)
+        ch_tl = tr("s_helper_25", p0=haikx_version, p1=ac_br)
         d_form = "%d/%m/%y || %H:%M"
         for c in repo.iter_commits(diff):
-            ch_log += f"\n\n💬 <b>{c.count()}</b> 🗓 <b>[{c.committed_datetime.strftime(d_form)}]</b>\n<b><a href={UPSTREAM_REPO_URL.rstrip('/')}/commit/{c}>[{c.summary}]</a></b> 👨‍💻 <code>{c.author}</code>"
+            ch_log += tr("s_helper_26", p0=c.count(), p1=c.committed_datetime.strftime(d_form), p2=UPSTREAM_REPO_URL.rstrip('/'), p3=c, p4=c.summary, p5=c.author)
             tldr_log += f"\n\n💬 {c.count()} 🗓 [{c.committed_datetime.strftime(d_form)}]\n[{c.summary}] 👨‍💻 {c.author}"
         if ch_log:
             return str(ch + ch_log), str(ch_tl + tldr_log)
@@ -296,11 +297,11 @@ async def updater():
     try:
         repo = Repo()
     except NoSuchPathError as error:
-        LOGS.info(f"`directory {error} is not found`")
+        LOGS.info(tr("s_helper_28", p0=error))
         Repo().__del__()
         return
     except GitCommandError as error:
-        LOGS.info(f"`Early failure! {error}`")
+        LOGS.info(tr("s_helper_29", p0=error))
         Repo().__del__()
         return
     except InvalidGitRepositoryError:
@@ -311,7 +312,7 @@ async def updater():
         repo.heads.main.set_tracking_branch(origin.refs.main)
         repo.heads.main.checkout(True)
     if repo.head.is_detached:
-        LOGS.info("HEAD is detached, skipping the update check.")
+        LOGS.info(tr("s_helper_27"))
         return False
     ac_br = repo.active_branch.name
     repo.create_remote("upstream", off_repo) if "upstream" not in repo.remotes else None
@@ -319,7 +320,7 @@ async def updater():
     try:
         ups_rem.fetch(ac_br)
     except GitCommandError as er:  # offline, or a branch upstream doesn't have
-        LOGS.info(f"Update check failed: {er}")
+        LOGS.info(tr("s_helper_30", p0=er))
         return False
     changelog, tl_chnglog = await gen_chlog(repo, f"HEAD..upstream/{ac_br}")
     return bool(changelog)
@@ -592,13 +593,13 @@ async def restart(ult=None):
             Heroku = heroku3.from_key(Var.HEROKU_API)
             app = Heroku.apps()[Var.HEROKU_APP_NAME]
             if ult:
-                await ult.edit("`Restarting your app, please wait for a minute!`")
+                await ult.edit(tr("s_helper_16"))
             app.restart()
         except BaseException as er:
             if ult:
                 return await eor(
                     ult,
-                    "`HEROKU_API` or `HEROKU_APP_NAME` is wrong! Kindly re-check in config vars.",
+                    tr("s_helper_17"),
                 )
             LOGS.exception(er)
     else:
@@ -622,20 +623,20 @@ async def restart(ult=None):
 async def shutdown(ult):
     from haikx import HOSTED_ON, LOGS
 
-    ult = await eor(ult, "Shutting Down")
+    ult = await eor(ult, tr("s_helper_18"))
     if HOSTED_ON == "heroku":
         if not (Var.HEROKU_APP_NAME and Var.HEROKU_API):
-            return await ult.edit("Please Fill `HEROKU_APP_NAME` and `HEROKU_API`")
+            return await ult.edit(tr("s_helper_19"))
         dynotype = os.getenv("DYNO").split(".")[0]
         try:
             Heroku = heroku3.from_key(Var.HEROKU_API)
             app = Heroku.apps()[Var.HEROKU_APP_NAME]
-            await ult.edit("`Shutting Down your app, please wait for a minute!`")
+            await ult.edit(tr("s_helper_20"))
             app.process_formation()[dynotype].scale(0)
         except BaseException as e:
             LOGS.exception(e)
             return await ult.edit(
-                "`HEROKU_API` and `HEROKU_APP_NAME` is wrong! Kindly re-check in config vars."
+                tr("s_helper_12")
             )
     else:
         sys.exit()

@@ -1,39 +1,16 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 import re
 
 from haikx.services.assistant import *
 
 STRINGS = {
-    1: """🎇 **Thanks for Deploying HaikX Userbot!**
-
-• Here, are the Some Basic stuff from, where you can Know, about its Usage.""",
-    2: """🎉** About HaikX**
-
-🧿 HaikX is Pluggable and powerful Telethon Userbot, made in Python from Scratch. It is Aimed to Increase Security along with Addition of Other Useful Features.
-""",
-    3: """**💡• FAQs •**
-
--> [Username Tracker](https://github.com/Ho3einX/HaikX/tree/main/documentation)
--> [Keeping Custom Addons Repo](https://github.com/Ho3einX/HaikX/tree/main/documentation)
--> [Disabling Deploy message](https://github.com/Ho3einX/HaikX/tree/main/documentation)
--> [Setting up TimeZone](https://github.com/Ho3einX/HaikX/tree/main/documentation)
--> [About Inline PmPermit](https://github.com/Ho3einX/HaikX/tree/main/documentation)
--> [About Dual Mode](https://github.com/Ho3einX/HaikX/tree/main/documentation)
--> [Custom Thumbnail](https://github.com/Ho3einX/HaikX/tree/main/documentation)
--> [About FullSudo](https://github.com/Ho3einX/HaikX/tree/main/documentation)
--> [Setting Up PmBot](https://github.com/Ho3einX/HaikX/tree/main/documentation)
--> [Also Check](https://github.com/Ho3einX/HaikX/tree/main/documentation)
-
-**• To Know About Updates**""",
-    4: f"""• `To Know All Available Commands`
-
-  - `{HNDLR}help`
-  - `{HNDLR}cmds`""",
-    5: """• **For Any Other Query or Suggestion**
-  - Move to **the HaikX issue tracker**.
-
-• Thanks for Reaching till END.""",
+    1: tr("s_initial_3"),
+    2: tr("s_initial_4"),
+    3: tr("s_initial_5"),
+    4: tr("s_initial_6", p0=HNDLR, p1=HNDLR),
+    5: tr("s_initial_7"),
 }
 
 
@@ -43,7 +20,7 @@ async def init_depl(e):
     if CURRENT == 5:
         return await e.edit(
             STRINGS[5],
-            buttons=Button.inline("<< Back", "initbk_4"),
+            buttons=Button.inline(tr("s_initial_1"), "initbk_4"),
             link_preview=False,
         )
 
@@ -63,7 +40,7 @@ async def ineiq(e):
     if CURRENT == 1:
         return await e.edit(
             STRINGS[1],
-            buttons=Button.inline("Start Back >>", "initft_2"),
+            buttons=Button.inline(tr("s_initial_2"), "initft_2"),
             link_preview=False,
         )
 

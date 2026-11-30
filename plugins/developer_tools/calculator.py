@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from .. import get_help
 
 __doc__ = get_help("help_calculator")
@@ -68,7 +69,7 @@ async def _(e):
     elif x == "C":
         if CALC.get(user):
             CALC.pop(user)
-        await e.answer("cleared")
+        await e.answer(tr("s_calculator_1"))
     elif x == "⌫":
         if CALC.get(user):
             get = CALC[user]
@@ -102,11 +103,11 @@ async def _(e):
             out = eval(get)
             try:
                 num = float(out)
-                await e.answer(f"Answer : {num}", cache_time=0, alert=True)
+                await e.answer(tr("s_calculator_2", p0=num), cache_time=0, alert=True)
             except BaseException:
                 CALC.pop(user)
                 await e.answer(get_string("sf_8"), cache_time=0, alert=True)
-        await e.answer("None")
+        await e.answer(tr("s_calculator_3"))
     else:
         if CALC.get(user):
             get = CALC[user]

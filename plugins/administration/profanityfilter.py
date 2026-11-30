@@ -1,15 +1,8 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import get_help
 
-•`{i}addprofanity`
-   If someone sends bad word in a chat, Then bot will delete that message.
-
-•`{i}remprofanity`
-   From chat from Profanity list.
-
-"""
+__doc__ = get_help("profanityfilter")
 
 from haikx.database.stores.nsfw_db import profan_chat, rem_profan
 

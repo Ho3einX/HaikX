@@ -1,24 +1,9 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import get_help
 
-• `{i}saavn <search query>`
-    Download songs from Saavn.
-
-• `{i}google <query>`
-    For doing google search.
-
-• `{i}github <username>`
-    Get full information of the users github profile.
-
-• `{i}img <query>`
-  `{i}img <query> ; <no of results>`
-    For doing Images search.
-
-• `{i}reverse`
-    Reply an Image or sticker to find its sauce.
-"""
+__doc__ = get_help("search")
+from haikx.localization import tr
 import os
 
 import requests
@@ -64,19 +49,7 @@ async def gitsearch(event):
         ufollowing = ult["following"]
     except BaseException:
         return await event.eor(get_string("srch_2"))
-    fullusr = f"""
-**[GITHUB]({ulink})**
-**Name** - {uacc}
-**UserName** - {uname}
-**ID** - {uid}
-**Company** - {ucomp}
-**Blog** - {ublog}
-**Location** - {ulocation}
-**Bio** - {ubio}
-**Repos** - {urepos}
-**Followers** - {ufollowers}
-**Following** - {ufollowing}
-"""
+    fullusr = tr("s_search_9", p0=ulink, p1=uacc, p2=uname, p3=uid, p4=ucomp, p5=ublog, p6=ulocation, p7=ubio, p8=urepos, p9=ufollowers, p10=ufollowing)
     await event.respond(fullusr, file=upic)
     await event.delete()
 
@@ -99,7 +72,7 @@ async def google(event):
         url = res["link"]
         des = res["description"]
         out += f" 👉🏻  [{text}]({url})\n`{des}`\n\n"
-    omk = f"**Google Search Query:**\n`{inp}`\n\n**Results:**\n{out}"
+    omk = tr("s_search_10", p0=inp, p1=out)
     await x.eor(omk, link_preview=False)
 
 
@@ -129,7 +102,7 @@ async def goimg(event):
 async def reverse(event):
     reply = await event.get_reply_message()
     if not reply:
-        return await event.eor("`Reply to an Image`")
+        return await event.eor(tr("s_search_4"))
     ult = await event.eor(get_string("com_1"))
     dl = await reply.download_media()
     file = await con.convert(dl, convert_to="png")
@@ -155,14 +128,14 @@ async def reverse(event):
     alls = div.find("a")
     link = alls["href"]
     text = alls.text
-    await ult.edit(f"`Dimension ~ {x} : {y}`\nSauce ~ [{text}](google.com{link})")
+    await ult.edit(tr("s_search_1", p0=x, p1=y, p2=text, p3=link))
     images = await get_google_images(text)
     for z in images[:2]:
         try:
             await event.client.send_file(
                 event.chat_id,
                 file=z["original"],
-                caption="Similar Images Realted to Search",
+                caption=tr("s_search_2"),
             )
         except Exception as er:
             LOGS.exception(er)
@@ -175,12 +148,12 @@ async def reverse(event):
 async def siesace(e):
     song = e.pattern_match.group(1).strip()
     if not song:
-        return await e.eor("`Give me Something to Search", time=5)
-    eve = await e.eor(f"`Searching for {song} on Saavn...`")
+        return await e.eor(tr("s_search_5"), time=5)
+    eve = await e.eor(tr("s_search_6", p0=song))
     try:
         data = (await saavn_search(song))[0]
     except IndexError:
-        return await eve.eor(f"`{song} not found on saavn.`")
+        return await eve.eor(tr("s_search_7", p0=song))
     try:
         title = data["title"]
         url = data["url"]
@@ -188,13 +161,13 @@ async def siesace(e):
         duration = data["duration"]
         performer = data["artists"]
     except KeyError:
-        return await eve.eor("`Something went wrong.`")
+        return await eve.eor(tr("s_search_8"))
     song, _ = await fast_download(url, filename=f"{title}.m4a")
     thumb, _ = await fast_download(img, filename=f"{title}.jpg")
     song, _ = await e.client.fast_uploader(song, to_delete=True)
     await eve.eor(
         file=song,
-        text=f"`{title}`\n`From Saavn`",
+        text=tr("s_search_3", p0=title),
         attributes=[
             DocumentAttributeAudio(
                 duration=int(duration),

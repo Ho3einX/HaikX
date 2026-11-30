@@ -8,6 +8,7 @@
    Open Portal for Games
 """
 
+from haikx.localization import tr
 import asyncio
 import re, uuid, operator
 from random import choice, shuffle
@@ -32,6 +33,10 @@ aki_photo = "https://graph.org/file/3cc8825c029fd0cab9edc.jpg"
 
 akipyLOGS = getLogger("akipy")
 
+
+# Answers are sent to the game API in English; only the button labels are localized.
+_AKI_LABELS = {"Yes": "aki_yes", "No": "aki_no", "Idk": "aki_idk", "Probably": "aki_probably", "Probably Not": "aki_probably_not"}
+
 @haikx_cmd(pattern="akinator")
 async def akina(e):
     sta = Akinator()
@@ -50,7 +55,7 @@ async def akina(e):
         )
     except Exception as er:
         akipyLOGS.error(f"Unexpected error: {er}")
-        return await e.eor(f"ERROR : {er}")
+        return await e.eor(tr("s_games_9", p0=er))
     if e.out:
         await e.delete()
 
@@ -69,8 +74,8 @@ async def doai(e):
     await e.edit(get_string("com_1"))
     try:
         await games[ch][mid].start_game(child_mode=False)
-        bts = [Button.inline(o, f"aka_{adt}_{o}") for o in ["Yes", "No", "Idk"]]
-        cts = [Button.inline(o, f"aka_{adt}_{o}") for o in ["Probably", "Probably Not"]]
+        bts = [Button.inline(tr(_AKI_LABELS[o]), f"aka_{adt}_{o}") for o in ["Yes", "No", "Idk"]]
+        cts = [Button.inline(tr(_AKI_LABELS[o]), f"aka_{adt}_{o}") for o in ["Probably", "Probably Not"]]
         bts = [bts, cts]
         await e.edit(f"Q. {games[ch][mid].question}", buttons=bts)
     except KeyError:
@@ -85,7 +90,7 @@ async def okah(e):
 
         if len(mk) < 3:
             akipyLOGS.error("Pattern match did not return enough parts.")
-            return await e.answer("Invalid data received.", alert=True)
+            return await e.answer(tr("s_games_1"), alert=True)
 
         ch = int(mk[0])
         mid = int(mk[1])
@@ -102,8 +107,8 @@ async def okah(e):
         else:
             # Game is not won yet, continue asking questions
             buttons = [
-                [Button.inline(o, f"aka_{ch}_{mid}_{o}") for o in ["Yes", "No", "Idk"]],
-                [Button.inline(o, f"aka_{ch}_{mid}_{o}") for o in ["Probably", "Probably Not"]],
+                [Button.inline(tr(_AKI_LABELS[o]), f"aka_{ch}_{mid}_{o}") for o in ["Yes", "No", "Idk"]],
+                [Button.inline(tr(_AKI_LABELS[o]), f"aka_{ch}_{mid}_{o}") for o in ["Probably", "Probably Not"]],
             ]
             await e.edit(gm.question, buttons=buttons)
 
@@ -122,7 +127,7 @@ async def eiagx(e):
             "Akinator",
             type="photo",
             content=ci,
-            text="Akinator",
+            text=tr("s_games_2"),
             thumb=ci,
             buttons=bts,
             include_media=True,
@@ -138,8 +143,8 @@ GIMAGE = "https://graph.org/file/1c51015bae5205a65fd69.jpg"
 @asst_cmd(pattern="startgame", owner=True)
 async def magic(event):
     buttons = [
-        [Button.inline("Trivia Quiz", "trzia")],
-        [Button.inline("Cancel ❌", "delit")],
+        [Button.inline(tr("s_games_3"), "trzia")],
+        [Button.inline(tr("s_games_4"), "delit")],
     ]
     await event.reply(
         get_string("games_1"),
@@ -173,7 +178,7 @@ async def delete_it(event):
 @callback(re.compile("ctdown(.*)"), owner=True)
 async def ct_spam(e):
     n = e.data_match.group(1).decode("utf-8")
-    await e.answer(f"Wait {n} seconds..", alert=True)
+    await e.answer(tr("s_games_5", p0=n), alert=True)
 
 
 @callback(re.compile("trzia(.*)"), owner=True)
@@ -197,7 +202,7 @@ async def choose_cata(event):
             buttons = list(zip(btt[::2], btt[1::2]))
             if len(btt) % 2 == 1:
                 buttons.append((btt[-1],))
-            buttons.append([Button.inline("Cancel ❌", "delit")])
+            buttons.append([Button.inline(tr("s_games_4"), "delit")])
             TR_BTS.update({"category": buttons})
         text = get_string("games_2")
     elif match[0] == "d":
@@ -223,7 +228,7 @@ async def choose_cata(event):
             msg = await msg.edit(buttons=Button.inline(f"{i} ⏰", f"ctdown{i}"))
             await asyncio.sleep(1)
         await msg.edit(
-            msg.text + "\n\n• Send /cancel to stop the Quiz...", buttons=None
+            tr("s_games_12", p0=msg.text), buttons=None
         )
         qsss = await async_searcher(
             f"https://opentdb.com/api.php?amount={nu}&category={cat}&difficulty={le.lower()}",
@@ -231,7 +236,7 @@ async def choose_cata(event):
         )
         qs = qsss["results"]
         if not qs:
-            await event.respond("Sorry, No Question Found for the given Criteria..")
+            await event.respond(tr("s_games_6"))
             await event.delete()
             return
         TRIVIA_CHATS.update({chat: {}})
@@ -269,14 +274,14 @@ async def choose_cata(event):
             await asyncio.sleep(int(in_))
         if not TRIVIA_CHATS[chat]:
             await event.respond(
-                "No-One Got Any Score in the Quiz!\nBetter Luck Next Time!"
+                tr("s_games_7")
             )
         else:
             try:
                 await event.respond(file=choice(CONGO_STICKER))
             except ChatSendStickersForbiddenError:
                 pass
-            LBD = "🎯 **Scoreboard of the Quiz.**\n\n"
+            LBD = tr("s_games_11")
             TRC = TRIVIA_CHATS[chat]
             if "cancel" in TRC.keys():
                 del TRC["cancel"]
@@ -324,4 +329,4 @@ async def pollish(eve: UpdateMessagePollVote):
 async def cancelish(event):
     chat = TRIVIA_CHATS.get(event.chat_id)
     chat.update({"cancel": True})
-    await event.respond("Cancelled!")
+    await event.respond(tr("s_games_8"))

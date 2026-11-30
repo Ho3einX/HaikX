@@ -1,15 +1,9 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import get_help
 
-•`{i}size <reply to media>`
-   To get size of it.
-
-•`{i}resize <number> <number>`
-   To resize image on x, y axis.
-   eg. `{i}resize 690 960`
-"""
+__doc__ = get_help("resize")
+from haikx.localization import tr
 from PIL import Image
 
 from .. import HNDLR, eor, get_string, os, haikx_cmd
@@ -27,7 +21,7 @@ async def size(e):
         img = await r.download_media()
     with Image.open(img) as im:  # close the file before removing it
         x, y = im.size
-    await k.edit(f"Dimension Of This Image Is\n`{x} x {y}`")
+    await k.edit(tr("s_resize_1", p0=x, p1=y))
     os.remove(img)
 
 
@@ -39,7 +33,7 @@ async def resize(e):
     sz = e.pattern_match.group(1).strip()
     if not sz:
         return await eor(
-            f"Give Some Size To Resize, Like `{HNDLR}resize 720 1080` ", time=5
+            tr("s_resize_3", p0=HNDLR), time=5
         )
     k = await e.eor(get_string("com_1"))
     if hasattr(r.media, "document"):
@@ -49,7 +43,7 @@ async def resize(e):
     sz = sz.split()
     if len(sz) != 2:
         return await eor(
-            k, f"Give Some Size To Resize, Like `{HNDLR}resize 720 1080` ", time=5
+            k, tr("s_resize_2", p0=HNDLR), time=5
         )
     x, y = int(sz[0]), int(sz[1])
     im = Image.open(img)

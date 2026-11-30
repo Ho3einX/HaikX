@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from datetime import datetime
 
 try:
@@ -21,35 +22,29 @@ Owner_info_msg = kvdb.get_key("BOT_INFO_START")
 custom_info = True
 if Owner_info_msg is None:
     custom_info = False
-    Owner_info_msg = f"""
-**Owner** - {OWNER_NAME}
-**OwnerID** - `{OWNER_ID}`
-
-**Message Forwards** - {kvdb.get_key("PMBOT")}
-
-"""
+    Owner_info_msg = tr("s_start_17", p0=OWNER_NAME, p1=OWNER_ID, p2=kvdb.get_key("PMBOT"))
 
 
 _settings = [
     [
-        Button.inline("API Keys", data="cbs_apiset"),
-        Button.inline("PM Bot", data="cbs_chatbot"),
+        Button.inline(tr("s_start_1"), data="cbs_apiset"),
+        Button.inline(tr("s_start_2"), data="cbs_chatbot"),
     ],
     [
-        Button.inline("Alive", data="cbs_alvcstm"),
-        Button.inline("PMPermit", data="cbs_ppmset"),
+        Button.inline(tr("s_start_3"), data="cbs_alvcstm"),
+        Button.inline(tr("s_start_4"), data="cbs_ppmset"),
     ],
     [
-        Button.inline("Features", data="cbs_otvars"),
-        Button.inline("VC Song Bot", data="cbs_vcb"),
+        Button.inline(tr("s_start_5"), data="cbs_otvars"),
+        Button.inline(tr("s_start_6"), data="cbs_vcb"),
     ],
-    [Button.inline("« Back", data="mainmenu")],
+    [Button.inline(tr("s_start_7"), data="mainmenu")],
 ]
 
 _start = [
     [
-        Button.inline("Language 🌐", data="lang"),
-        Button.inline("Settings ⚙️", data="setter"),
+        Button.inline(tr("s_start_8"), data="lang"),
+        Button.inline(tr("s_start_9"), data="setter"),
     ],
     [
         Button.inline("Sᴛᴀᴛs ✨", data="stat"),
@@ -68,7 +63,7 @@ async def own(event):
         msg += ""
     await event.edit(
         msg,
-        buttons=[Button.inline("Close", data="closeit")],
+        buttons=[Button.inline(tr("s_start_10"), data="closeit")],
         link_preview=False,
     )
 
@@ -78,7 +73,7 @@ async def closet(lol):
     try:
         await lol.delete()
     except MessageDeleteForbiddenError:
-        await lol.answer("MESSAGE_TOO_OLD", alert=True)
+        await lol.answer(tr("s_start_11"), alert=True)
 
 
 @asst_cmd(pattern="start( (.*)|$)", forwards=False, func=lambda x: not x.is_group)
@@ -89,8 +84,8 @@ async def assistant_start(event):
         keym.add(event.sender_id)
         kak_uiw = kvdb.get_key("OFF_START_LOG")
         if not kak_uiw or kak_uiw != True:
-            msg = f"{inline_mention(event.sender)} `[{event.sender_id}]` started your [Assistant bot](@{asst.me.username})."
-            buttons = [[Button.inline("Info", "itkkstyo")]]
+            msg = tr("s_start_18", p0=inline_mention(event.sender), p1=event.sender_id, p2=asst.me.username)
+            buttons = [[Button.inline(tr("s_start_12"), "itkkstyo")]]
             if event.sender.username:
                 buttons[0].append(
                     Button.mention(
@@ -108,9 +103,9 @@ async def assistant_start(event):
             await get_stored_file(event, args)
         if not kvdb.get_key("STARTMSG"):
             if kvdb.get_key("PMBOT"):
-                ok = "You can contact my master using this bot!!\n\nSend your Message, I will Deliver it To Master."
+                ok = tr("s_start_19")
             await event.reply(
-                f"Hey there {mention}, this is HaikX Assistant of {me}!\n\n{ok}",
+                tr("s_start_13", p0=mention, p1=me, p2=ok),
                 file=kvdb.get_key("STARTMEDIA"),
                 buttons=[Button.inline("Info.", data="ownerinfo")]
                 if Owner_info_msg
@@ -128,7 +123,7 @@ async def assistant_start(event):
         name = get_display_name(event.sender)
         if args == "set":
             await event.reply(
-                "Choose from the below options -",
+                tr("s_start_14"),
                 buttons=_settings,
             )
         elif args:
@@ -142,7 +137,7 @@ async def assistant_start(event):
 
 @callback("itkkstyo", owner=True)
 async def ekekdhdb(e):
-    text = f"When New Visitor will visit your Assistant Bot. You will get this log message!\n\nTo Disable : {HNDLR}setdb OFF_START_LOG True"
+    text = tr("s_start_20", p0=HNDLR)
     await e.answer(text, alert=True)
 
 
@@ -168,17 +163,17 @@ Total Users - {}""".format(
 async def bdcast(event):
     keym = KeyManager("BOT_USERS", cast=list)
     total = keym.count()
-    await event.edit(f"• Broadcast to {total} users.")
+    await event.edit(tr("s_start_15", p0=total))
     async with event.client.conversation(OWNER_ID) as conv:
         await conv.send_message(
-            "Enter your broadcast message.\nUse /cancel to stop the broadcast.",
+            tr("s_start_21"),
         )
         response = await conv.get_response()
         if response.message == "/cancel":
-            return await conv.send_message("Cancelled!!")
+            return await conv.send_message(tr("ui_cancelled"))
         success = 0
         fail = 0
-        await conv.send_message(f"Starting a broadcast to {total} users...")
+        await conv.send_message(tr("s_start_22", p0=total))
         start = datetime.now()
         for i in keym.get():
             try:
@@ -189,18 +184,14 @@ async def bdcast(event):
         end = datetime.now()
         time_taken = (end - start).seconds
         await conv.send_message(
-            f"""
-**Broadcast completed in {time_taken} seconds.**
-Total Users in Bot - {total}
-**Sent to** : `{success} users.`
-**Failed for** : `{fail} user(s).`""",
+            tr("s_start_23", p0=time_taken, p1=total, p2=success, p3=fail),
         )
 
 
 @callback("setter", owner=True)
 async def setting(event):
     await event.edit(
-        "Choose from the below options -",
+        tr("s_start_14"),
         buttons=_settings,
     )
 
@@ -211,32 +202,32 @@ async def timezone_(event):
     if tz is None:
         return await event.client.send_message(
             event.sender_id,
-            f"`pytz` is not installed, TimeZone feature is unavailable.\n\nInstall it via `{HNDLR}update` or `{HNDLR}bash pip install pytz`.",
+            tr("s_start_16", p0=HNDLR, p1=HNDLR),
         )
     pru = event.sender_id
     var = "TIMEZONE"
     name = "Timezone"
     async with event.client.conversation(pru) as conv:
         await conv.send_message(
-            "Send Your TimeZone From This List [Check From Here](http://www.timezoneconverter.com/cgi-bin/findzone.tzc)"
+            tr("s_start_24")
         )
         response = conv.wait_event(events.NewMessage(chats=pru))
         response = await response
         themssg = response.message.message
         if themssg == "/cancel":
             return await conv.send_message(
-                "Cancelled!!",
+                tr("ui_cancelled"),
                 buttons=get_back_button("mainmenu"),
             )
         try:
             tz(themssg)
             await setit(event, var, themssg)
             await conv.send_message(
-                f"{name} changed to {themssg}\n",
+                tr("s_start_25", p0=name, p1=themssg),
                 buttons=get_back_button("mainmenu"),
             )
         except BaseException:
             await conv.send_message(
-                "Wrong TimeZone, Try again",
+                tr("s_start_26"),
                 buttons=get_back_button("mainmenu"),
             )

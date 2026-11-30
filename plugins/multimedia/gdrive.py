@@ -1,26 +1,10 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available
+from haikx.localization import get_help
 
-• `{i}gdul <reply/file name>`
-    Reply to file to upload on Google Drive.
-    Add file name to upload on Google Drive.
+__doc__ = get_help("gdrive")
 
-• `{i}gdown <file id/link> | <filename>`
-    Download from Gdrive link or file id.
-
-• `{i}gdsearch <file name>`
-    Search file name on Google Drive and get link.
-
-• `{i}gdlist`
-    List all GDrive files.
-
-• `{i}gdfolder`
-    Link to your Google Drive Folder.
-    If added then all files will be uploaded in this folder.
-"""
-
+from haikx.localization import tr
 import os
 import time
 
@@ -40,7 +24,7 @@ async def gdown(event):
     GDrive = GDriveManager()
     match = event.pattern_match.group(1).strip()
     if not match:
-        return await eod(event, "`Give file id or Gdrive link to download from!`")
+        return await eod(event, tr("s_gdrive_1"))
     filename = match.split(" | ")[1].strip() if " | " in match else None
     eve = await event.eor(get_string("com_1"))
     _start = time.time()
@@ -48,7 +32,7 @@ async def gdown(event):
     if not status:
         return await eve.edit(response)
     await eve.edit(
-        f"`Downloaded ``{response}`` in {time_formatter((time.time() - _start)*1000)}`"
+        tr("s_gdrive_2", p0=response, p1=time_formatter((time.time() - _start)*1000))
     )
 
 
@@ -63,11 +47,11 @@ async def files(event):
     eve = await event.eor(get_string("com_1"))
     msg = ""
     if files := GDrive._list_files:
-        msg += f"{len(files.keys())} files found in gdrive.\n\n"
+        msg += tr("s_gdrive_12", p0=len(files.keys()))
         for _ in files:
             msg += f"> [{files[_]}]({_})\n"
     else:
-        msg += "Nothing in Gdrive"
+        msg += tr("s_gdrive_13")
     if len(msg) < 4096:
         await eve.edit(msg, link_preview=False)
     else:
@@ -100,7 +84,7 @@ async def _(event):
         return await eod(event, get_string("gdrive_6").format(asst.me.username))
     input_file = event.pattern_match.group(1).strip() or await event.get_reply_message()
     if not input_file:
-        return await eod(event, "`Reply to file or give its location.`")
+        return await eod(event, tr("s_gdrive_3"))
     mone = await event.eor(get_string("com_1"))
     if isinstance(input_file, Message):
         location = "assets/downloads"
@@ -123,14 +107,14 @@ async def _(event):
             except Exception as e:
                 return await eor(mone, str(e), time=10)
         await mone.edit(
-            f"`Downloaded to ``{filename}`.`",
+            tr("s_gdrive_4", p0=filename),
         )
     else:
         filename = input_file.strip()
         if not os.path.exists(filename):
             return await eod(
                 mone,
-                "File Not found in local server. Give me a file path :((",
+                tr("s_gdrive_5"),
                 time=5,
             )
     folder_id = None
@@ -138,7 +122,7 @@ async def _(event):
         files = os.listdir(filename)
         if not files:
             return await eod(
-                mone, "`Requested directory is empty. Can't create empty directory.`"
+                mone, tr("s_gdrive_6")
             )
         folder_id = GDrive.create_directory(filename)
         c = 0
@@ -150,10 +134,10 @@ async def _(event):
                     c += 1
                 except Exception as e:
                     return await mone.edit(
-                        f"Exception occurred while uploading to gDrive {e}"
+                        tr("s_gdrive_7", p0=e)
                     )
         return await mone.edit(
-            f"`Uploaded `[{filename}](https://drive.google.com/folderview?id={folder_id})` with {c} files.`"
+            tr("s_gdrive_8", p0=filename, p1=folder_id, p2=c)
         )
     try:
         g_drive_link = await GDrive._upload_file(
@@ -164,7 +148,7 @@ async def _(event):
             get_string("gdrive_7").format(filename.split("/")[-1], g_drive_link)
         )
     except Exception as e:
-        await mone.edit(f"Exception occurred while uploading to gDrive {e}")
+        await mone.edit(tr("s_gdrive_7", p0=e))
 
 
 @haikx_cmd(
@@ -177,18 +161,18 @@ async def _(event):
         return await event.eor(get_string("gdrive_6").format(asst.me.username))
     input_str = event.pattern_match.group(1).strip()
     if not input_str:
-        return await event.eor("`Give filename to search on GDrive...`")
-    eve = await event.eor(f"`Searching for {input_str} in G-Drive...`")
+        return await event.eor(tr("s_gdrive_10"))
+    eve = await event.eor(tr("s_gdrive_11", p0=input_str))
     files = GDrive.search(input_str)
     msg = ""
     if files:
         msg += (
-            f"{len(files.keys())} files with {input_str} in title found in GDrive.\n\n"
+            tr("s_gdrive_14", p0=len(files.keys()), p1=input_str)
         )
         for _ in files:
             msg += f"> [{files[_]}]({_})\n"
     else:
-        msg += f"`No files with title {input_str}`"
+        msg += tr("s_gdrive_15", p0=input_str)
     if len(msg) < 4096:
         await eve.eor(msg, link_preview=False)
     else:
@@ -221,8 +205,7 @@ async def _(event):
         return await event.eor(get_string("gdrive_6").format(asst.me.username))
     if GDrive.folder_id:
         await event.eor(
-            "`Your G-Drive Folder link : `\n"
-            + GDrive._create_folder_link(GDrive.folder_id)
+            tr("s_gdrive_16", p0=GDrive._create_folder_link(GDrive.folder_id))
         )
     else:
-        await eod(event, "Set FOLDERID from your Assistant bot's Settings ")
+        await eod(event, tr("s_gdrive_9"))

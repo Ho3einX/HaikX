@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from .. import get_help
 
 __doc__ = get_help("help_compressor")
@@ -57,13 +58,13 @@ async def _(e):
         file_name = (file.name).split("/")[-1]
         out = file_name.replace(file_name.split(".")[-1], "compressed.mkv")
         await xxx.edit(
-            f"`Downloaded {file.name} of {humanbytes(o_size)} in {diff}.\nNow Compressing...`"
+            tr("s_compressor_1", p0=file.name, p1=humanbytes(o_size), p2=diff)
         )
         x, y = await bash(
             f'mediainfo --fullscan """{file.name}""" | grep "Frame count"'
         )
         if y and y.endswith("NOT_FOUND"):
-            return await xxx.edit(f"ERROR: `{y}`")
+            return await xxx.edit(tr("s_compressor_2", p0=y))
         total_frames = x.split(":")[1].split("\n")[0]
         progress = f"progress-{c_time}.txt"
         with open(progress, "w"):
@@ -89,7 +90,7 @@ async def _(e):
                     speed = round(elapse / time_diff, 2)
                 if int(speed) != 0:
                     some_eta = ((int(total_frames) - elapse) / speed) * 1000
-                    text = f"`Compressing {file_name} at {crf} CRF.\n`"
+                    text = tr("s_compressor_4", p0=file_name, p1=crf)
                     progress_str = "`[{0}{1}] {2}%\n\n`".format(
                         "".join("●" for _ in range(math.floor(per / 5))),
                         "".join("" for _ in range(20 - math.floor(per / 5))),
@@ -116,13 +117,13 @@ async def _(e):
         f_time = time.time()
         difff = time_formatter((f_time - d_time) * 1000)
         await xxx.edit(
-            f"`Compressed {humanbytes(o_size)} to {humanbytes(c_size)} in {difff}\nTrying to Upload...`"
+            tr("s_compressor_3", p0=humanbytes(o_size), p1=humanbytes(c_size), p2=difff)
         )
         differ = 100 - ((c_size / o_size) * 100)
-        caption = f"**Original Size: **`{humanbytes(o_size)}`\n"
-        caption += f"**Compressed Size: **`{humanbytes(c_size)}`\n"
-        caption += f"**Compression Ratio: **`{differ:.2f}%`\n"
-        caption += f"\n**Time Taken To Compress: **`{difff}`"
+        caption = tr("s_compressor_5", p0=humanbytes(o_size))
+        caption += tr("s_compressor_6", p0=humanbytes(c_size))
+        caption += tr("s_compressor_7", p0=differ)
+        caption += tr("s_compressor_8", p0=difff)
         n_file, _ = await e.client.fast_uploader(
             out, show_progress=True, event=e, message="Uploading...", to_delete=True
         )

@@ -1,20 +1,9 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import tr
+from haikx.localization import get_help
 
-• `{i}addsnip <word><reply to a message>`
-    add the used word as snip relating to replied message.
-
-• `{i}remsnip <word>`
-    Remove the snip word..
-
-• `{i}listsnip`
-    list all snips.
-
-• Use :
-    type `$(ur snip word)` get setted reply.
-"""
+__doc__ = get_help("snips")
 import os
 
 from .. import upload_file as uf
@@ -63,7 +52,7 @@ async def an(e):
         if not btn:
             txt, btn = get_msg_button(wt.text)
         add_snip(wrd, txt, None, btn)
-    await e.eor(f"Done : snip `${wrd}` Saved.")
+    await e.eor(tr("s_snips_1", p0=wrd))
     user_client.add_handler(add_snips, events.NewMessage())  # no-op if already added
 
 
@@ -75,15 +64,15 @@ async def rs(e):
     if wrd.startswith("$"):
         wrd = wrd.replace("$", "")
     rem_snip(wrd)
-    await e.eor(f"Done : snip `${wrd}` Removed.")
+    await e.eor(tr("s_snips_2", p0=wrd))
 
 
 @haikx_cmd(pattern="listsnip")
 async def lsnote(e):
     if x := list_snip():
-        sd = "SNIPS Found :\n\n"
+        sd = tr("s_snips_4")
         return await e.eor(sd + x)
-    await e.eor("No Snips Found Here")
+    await e.eor(tr("s_snips_3"))
 
 
 async def add_snips(e):

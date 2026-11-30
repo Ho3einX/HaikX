@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from .. import get_help
 
 __doc__ = get_help("help_database")
@@ -14,7 +15,7 @@ from .. import Redis, eor, get_string, kvdb, haikx_cmd
 async def _(ult):
     match = ult.pattern_match.group(1).strip()
     if not match:
-        return await ult.eor("Provide key and value to set!")
+        return await ult.eor(tr("s_database_2"))
     try:
         delim = " " if re.search("[|]", match) is None else " | "
         data = match.split(delim, maxsplit=1)
@@ -23,7 +24,7 @@ async def _(ult):
             data[1] = f"{str(kvdb.get_key(data[0]))} {data[1]}"
         kvdb.set_key(data[0], data[1])
         await ult.eor(
-            f"**DB Key Value Pair Updated\nKey :** `{data[0]}`\n**Value :** `{data[1]}`"
+            tr("s_database_3", p0=data[0], p1=data[1])
         )
 
     except BaseException:
@@ -34,7 +35,7 @@ async def _(ult):
 async def _(ult):
     key = ult.pattern_match.group(1).strip()
     if not key:
-        return await ult.eor("Give me a key name to delete!", time=5)
+        return await ult.eor(tr("s_database_4"), time=5)
     _ = key.split(maxsplit=1)
     try:
         if _[0] == "-m":
@@ -44,8 +45,8 @@ async def _(ult):
         else:
             k = kvdb.del_key(key)
         if k == 0:
-            return await ult.eor("`No Such Key.`")
-        await ult.eor(f"`Successfully deleted key {key}`")
+            return await ult.eor(tr("s_database_5"))
+        await ult.eor(tr("s_database_6", p0=key))
     except BaseException:
         await ult.eor(get_string("com_7"))
 
@@ -54,7 +55,7 @@ async def _(ult):
 async def _(ult):
     match = ult.pattern_match.group(1).strip()
     if not match:
-        return await ult.eor("`Provide Keys name to rename..`")
+        return await ult.eor(tr("s_database_7"))
     delim = " " if re.search("[|]", match) is None else " | "
     data = match.split(delim)
     if Redis(data[0]):
@@ -62,10 +63,10 @@ async def _(ult):
             kvdb.rename(data[0], data[1])
             await eor(
                 ult,
-                f"**DB Key Rename Successful\nOld Key :** `{data[0]}`\n**New Key :** `{data[1]}`",
+                tr("s_database_1", p0=data[0], p1=data[1]),
             )
 
         except BaseException:
             await ult.eor(get_string("com_7"))
     else:
-        await ult.eor("Key not found")
+        await ult.eor(tr("s_database_8"))

@@ -1,17 +1,9 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available
+from haikx.localization import tr
+from haikx.localization import get_help
 
-• `{i}usage`
-    Get overall usage.
-
-• `{i}usage heroku`
-   Get heroku stats.
-
-• `{i}usage db`
-   Get database storage usage.
-"""
+__doc__ = get_help("usage")
 
 import math
 import shutil
@@ -59,7 +51,7 @@ def simple_usage():
     try:
         import psutil
     except ImportError:
-        return "Install 'psutil' to use this..."
+        return tr("s_usage_1")
     total, used, free = shutil.disk_usage(".")
     cpuUsage = psutil.cpu_percent()
     memory = psutil.virtual_memory().percent
@@ -87,14 +79,14 @@ async def heroku_usage():
     except ImportError:
         return (
             False,
-            "'psutil' not installed!\nPlease Install it to use this.\n`pip3 install psutil`",
+            tr("s_usage_2"),
         )
     if not (HEROKU_API and HEROKU_APP_NAME):
         if HOSTED_ON == "heroku":
-            return False, "Please fill `HEROKU_API` and `HEROKU_APP_NAME`"
+            return False, tr("s_usage_3")
         return (
             False,
-            f"`This command is only for Heroku Users, You are using {HOSTED_ON}`",
+            tr("s_usage_4", p0=HOSTED_ON),
         )
     user_id = Heroku.account().id
     headers = {
@@ -165,7 +157,7 @@ def db_usage():
     used = kvdb.usage
     a = f"{humanbytes(used)}/{humanbytes(total)}"
     b = f"{str(round((used / total) * 100, 2))}%"
-    return f"**{kvdb.name}**\n\n**Storage Used**: `{a}`\n**Usage percentage**: **{b}**"
+    return tr("s_usage_5", p0=kvdb.name, p1=a, p2=b)
 
 
 async def get_full_usage():

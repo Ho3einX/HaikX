@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from .. import get_help
 
 __doc__ = get_help("help_afk")
@@ -37,7 +38,7 @@ async def set_afk(event):
                 media = upload_file(file)
             else:
                 media = reply.file.id
-    await event.eor("`Done`", time=2)
+    await event.eor(tr("s_afk_1"), time=2)
     add_afk(text, media_type, media)
     user_client.add_handler(remove_afk, events.NewMessage(outgoing=True))
     user_client.add_handler(

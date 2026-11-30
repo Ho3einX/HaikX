@@ -1,13 +1,8 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import get_help
 
-•`{i}schedule <text/reply to msg> <time>`
-    In time u can use second as number, or like 1h or 1m
-    eg. `{i}schedule Hello 100` It deliver msg after 100 sec.
-    eg. `{i}schedule Hello 1h` It deliver msg after an hour.
-"""
+__doc__ = get_help("schedulemsg")
 from datetime import timedelta
 
 from haikx.utilities.admins import ban_time

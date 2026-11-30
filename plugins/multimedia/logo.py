@@ -1,14 +1,9 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import get_help
 
-• `{i}logo <text>`
-   Generate a logo of the given Text
-   Or Reply To image , to write ur text on it.
-   Or Reply To Font File, To write with that font.
-
-"""
+__doc__ = get_help("logo")
+from haikx.localization import tr
 import glob
 import os
 import random
@@ -30,7 +25,7 @@ async def logo_gen(event):
     xx = await event.eor(get_string("com_1"))
     name = event.pattern_match.group(1).strip()
     if not name:
-        return await xx.eor("`Give a name too!`", time=5)
+        return await xx.eor(tr("s_logo_3"), time=5)
     bg_, font_ = None, None
     if event.reply_to_msg_id:
         temp = await event.get_reply_message()
@@ -84,11 +79,11 @@ async def logo_gen(event):
         stroke_width=strke,
         stroke_fill="black",
     )
-    await xx.edit("`Done!`")
+    await xx.edit(tr("s_logo_1"))
     await event.client.send_file(
         event.chat_id,
         file=name,
-        caption=f"Logo by [{OWNER_NAME}](tg://user?id={OWNER_ID})",
+        caption=tr("s_logo_2", p0=OWNER_NAME, p1=OWNER_ID),
         force_document=True,
     )
     os.remove(name)

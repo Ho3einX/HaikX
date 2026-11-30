@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from .. import get_help
 
 __doc__ = get_help("help_fontgen")
@@ -24,7 +25,7 @@ async def _(e):
     input = e.pattern_match.group(1).strip()
     reply = await e.get_reply_message()
     if not input:
-        m = "**Available Fonts**\n\n"
+        m = tr("s_fontgen_3")
         for x in Fonts.keys():
             m += f"• `{x}`\n"
         return await e.eor(m, time=5)
@@ -36,12 +37,12 @@ async def _(e):
         except IndexError:
             return await eod(e, help)
     elif not input:
-        return await eod(e, "`Give font dude :/`")
+        return await eod(e, tr("s_fontgen_1"))
     else:
         font = input
         text = reply.message
     if font not in Fonts.keys():
-        return await e.eor(f"`{font} not in font list`.", time=5)
+        return await e.eor(tr("s_fontgen_2", p0=font), time=5)
     msg = gen_font(text, Fonts[font])
     await e.eor(msg)
 

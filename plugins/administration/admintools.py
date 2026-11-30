@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from .. import get_help
 
 __doc__ = get_help("help_admintools")
@@ -74,7 +75,7 @@ async def dmote(ult):
     xx = await ult.eor(get_string("com_1"))
     user, rank = await get_uinfo(ult)
     if not rank:
-        rank = "Not Admin"
+        rank = tr("s_admintools_18")
     if not user:
         return await xx.edit(get_string("de_1"))
     try:
@@ -163,7 +164,7 @@ async def kck(ult):
     if "kickme" in ult.text:
         return
     if ult.is_private:
-        return await ult.eor("`Use this in Group/Channel.`", time=5)
+        return await ult.eor(tr("s_admintools_7"), time=5)
     ml = ult.text.split(" ", maxsplit=1)[0]
     xx = await ult.eor(get_string("com_1"))
     something = await get_uinfo(ult)
@@ -240,13 +241,13 @@ async def pin(msg):
     if me.is_private:
         text = "`Pinned.`"
     else:
-        text = f"Pinned [This Message]({me.message_link}) !"
+        text = tr("s_admintools_19", p0=me.message_link)
     try:
         await msg.client.pin_message(msg.chat_id, me.id, notify=False)
     except BadRequestError:
         return await eor(msg, get_string("adm_2"))
     except Exception as e:
-        return await eor(msg, f"**ERROR:**`{e}`")
+        return await eor(msg, tr("s_admintools_1", p0=e))
     await eor(msg, text)
 
 
@@ -269,8 +270,8 @@ async def unp(ult):
     except BadRequestError:
         return await xx.edit(get_string("adm_2"))
     except Exception as e:
-        return await xx.edit(f"**ERROR:**`{e}`")
-    await xx.edit("`Unpinned!`")
+        return await xx.edit(tr("s_admintools_1", p0=e))
+    await xx.edit(tr("s_admintools_2"))
 
 
 @haikx_cmd(
@@ -283,15 +284,15 @@ async def unp(ult):
 async def pin_message(ult):
     match = ult.pattern_match.group(1).strip()
     if not ult.is_reply:
-        return await ult.eor("`Reply to message..`", time=6)
+        return await ult.eor(tr("s_admintools_8"), time=6)
     if not match:
-        return await ult.eor("`Please provide time..`", time=8)
+        return await ult.eor(tr("s_admintools_9"), time=8)
     msg = await ult.eor(get_string("com_1"))
     msg_id = ult.reply_to_msg_id
     try:
         time = ban_time(match)
         await ult.client.pin_message(ult.chat_id, msg_id)
-        await msg.eor(f"`pinned for time` `{time}`", time=8)
+        await msg.eor(tr("s_admintools_10", p0=time), time=8)
     except Exception as er:
         return await msg.edit(str(er))
     await asyncio.sleep(time)
@@ -322,7 +323,7 @@ async def fastpurger(purg):
         ):
             await msg.delete()
             p += 0
-        return await eor(purg, f"Purged {p} Messages! ", time=5)
+        return await eor(purg, tr("s_admintools_3", p0=p), time=5)
     if not purg.reply_to_msg_id:
         return await eor(purg, get_string("purge_1"), time=10)
     try:
@@ -332,7 +333,7 @@ async def fastpurger(purg):
 
     except Exception as er:
         LOGS.info(er)
-    await purg.eor("__Fast purge complete!__", time=5)
+    await purg.eor(tr("s_admintools_11"), time=5)
 
 
 @haikx_cmd(
@@ -351,12 +352,12 @@ async def fastpurgerme(purg):
         ):
             await mm.delete()
             mp += 1
-        await eor(purg, f"Purged {mp} Messages!", time=5)
+        await eor(purg, tr("s_admintools_4", p0=mp), time=5)
         return
     elif not purg.reply_to_msg_id:
         return await eod(
             purg,
-            "`Reply to a message to purge from or use it like ``purgeme <num>`",
+            tr("s_admintools_5"),
             time=10,
         )
     chat = await purg.get_input_chat()
@@ -370,7 +371,7 @@ async def fastpurgerme(purg):
     if msgs:
         await purg.client.delete_messages(chat, msgs)
     await purg.eor(
-        "__Fast purge complete!__\n**Purged** `" + str(len(msgs)) + "` **messages.**",
+        tr("s_admintools_24", p0=str(len(msgs))),
         time=5,
     )
 
@@ -426,14 +427,14 @@ async def get_all_pinned(event):
             t = " ".join(i.message.split()[:4])
             txt = f"{t}...."
         else:
-            txt = "Go to message."
-        a += f"{c}. <a href=https://t.me/c/{chat_id}/{i.id}>{txt}</a>\n"
+            txt = tr("s_admintools_20")
+        a += tr("s_admintools_21", p0=c, p1=chat_id, p2=i.id, p3=txt)
         c += 1
 
     if c == 1:
-        m = f"<b>The pinned message in {chat_name}:</b>\n\n"
+        m = tr("s_admintools_22", p0=chat_name)
     else:
-        m = f"<b>List of pinned message(s) in {chat_name}:</b>\n\n"
+        m = tr("s_admintools_23", p0=chat_name)
 
     if not a:
         return await eor(x, get_string("listpin_1"), time=5)
@@ -448,7 +449,7 @@ async def get_all_pinned(event):
 async def autodelte(ult):
     match = ult.pattern_match.group(1).strip()
     if not match or match not in ["24h", "7d", "1m", "off"]:
-        return await ult.eor("`Please Use in Proper Format..`", time=5)
+        return await ult.eor(tr("s_admintools_12"), time=5)
     if match == "24h":
         tt = 3600 * 24
     elif match == "7d":
@@ -461,9 +462,9 @@ async def autodelte(ult):
         await ult.client(SetHistoryTTLRequest(ult.chat_id, period=tt))
     except ChatNotModifiedError:
         return await ult.eor(
-            f"Auto Delete Setting is Already same to `{match}`", time=5
+            tr("s_admintools_13", p0=match), time=5
         )
-    await ult.eor(f"Auto Delete Status Changed to `{match}` !")
+    await ult.eor(tr("s_admintools_14", p0=match))
 
 
 @haikx_cmd(
@@ -475,15 +476,15 @@ async def autodelte(ult):
 async def kickall_cmd(ult):
     """Kick all non-admin members from the group."""
     if ult.is_private:
-        return await ult.eor("`Use this in a Group.`", time=5)
+        return await ult.eor(tr("s_admintools_15"), time=5)
     match = ult.pattern_match.group(1).strip()
     confirm = match.lower() == "confirm"
     if not confirm:
         return await ult.eor(
-            f"`Are you sure? This will kick ALL non-admin members!\nUse` `{HNDLR}kickall confirm` `to proceed.`",
+            tr("s_admintools_16", p0=HNDLR),
             time=10,
         )
-    xx = await ult.eor("`Starting KickAll...`")
+    xx = await ult.eor(tr("s_admintools_17"))
     kicked = 0
     failed = 0
     async for member in ult.client.iter_participants(ult.chat_id):
@@ -496,5 +497,5 @@ async def kickall_cmd(ult):
         except Exception:
             failed += 1
     await xx.edit(
-        f"**KickAll Done!**\n**Kicked:** `{kicked}`\n**Failed:** `{failed}`"
+        tr("s_admintools_6", p0=kicked, p1=failed)
     )

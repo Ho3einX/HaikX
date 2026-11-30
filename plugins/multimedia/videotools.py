@@ -1,18 +1,10 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import get_help
 
-•`{i}sample <duration in seconds>`
-   Creates Short sample of video..
+__doc__ = get_help("videotools")
 
-• `{i}vshots <number of shots>`
-   Creates screenshot of video..
-
-• `{i}vtrim <start time> - <end time> in seconds`
-    Crop a Lengthy video..
-"""
-
+from haikx.localization import tr
 import glob
 import os
 
@@ -33,7 +25,7 @@ async def gen_sample(e):
         )
         file_name = (file.name).split("/")[-1]
         out = file_name.replace(file_name.split(".")[-1], "_sample.mkv")
-        xxx = await msg.edit(f"Generating Sample of `{stime}` seconds...")
+        xxx = await msg.edit(tr("s_videotools_1", p0=stime))
         ss, dd = await duration_s(file.name, stime)
         cmd = f'ffmpeg -i "{file.name}" -preset ultrafast -ss {ss} -to {dd} -codec copy -map 0 "{out}" -y'
         await bash(cmd)
@@ -42,7 +34,7 @@ async def gen_sample(e):
         mmmm, _ = await e.client.fast_uploader(
             out, show_progress=True, event=xxx, to_delete=True
         )
-        caption = f"A Sample Video Of `{stime}` seconds"
+        caption = tr("s_videotools_4", p0=stime)
         await e.client.send_file(
             e.chat_id,
             mmmm,
@@ -67,15 +59,15 @@ async def gen_shots(e):
         file, _ = await e.client.fast_downloader(
             vido.document, show_progress=True, event=msg
         )
-        xxx = await msg.edit(f"Generating `{shot}` screenshots...")
+        xxx = await msg.edit(tr("s_videotools_2", p0=shot))
         await bash("rm -rf ss && mkdir ss")
         cmd = f'ffmpeg -i "{file.name}" -vf fps=0.009 -vframes {shot} "ss/pic%01d.png"'
         await bash(cmd)
         os.remove(file.name)
         pic = glob.glob("ss/*")
-        text = f"Uploaded {len(pic)}/{shot} screenshots"
+        text = tr("s_videotools_5", p0=len(pic), p1=shot)
         if not pic:
-            text = "`Failed to Take Screenshots..`"
+            text = tr("s_videotools_6")
             pic = None
         await e.respond(text, file=pic)
         await bash("rm -rf ss")
@@ -102,7 +94,7 @@ async def gen_sample(e):
             os.remove(file.name)
             return await eod(msg, get_string("audiotools_6"))
         ss, dd = stdr(int(a)), stdr(int(b))
-        xxx = await msg.edit(f"Trimming Video from `{ss}` to `{dd}`...")
+        xxx = await msg.edit(tr("s_videotools_3", p0=ss, p1=dd))
         cmd = f'ffmpeg -i "{file.name}" -preset ultrafast -ss {ss} -to {dd} -codec copy -map 0 "{out}" -y'
         await bash(cmd)
         os.remove(file.name)
@@ -110,7 +102,7 @@ async def gen_sample(e):
         mmmm, _ = await e.client.fast_uploader(
             out, show_progress=True, event=msg, to_delete=True
         )
-        caption = f"Trimmed Video From `{ss}` To `{dd}`"
+        caption = tr("s_videotools_7", p0=ss, p1=dd)
         await e.client.send_file(
             e.chat_id,
             mmmm,

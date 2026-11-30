@@ -1,32 +1,9 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import get_help
 
-• `{i}wspr <username>`
-    Send secret message..
-
-• `{i}q <color-optional>`
-• `{i}q @username`
-• `{i}q r <color-optional>`
-• `{i}q count` : `multiple quotes`
-    Create quotes..
-
-• `{i}sticker <query>`
-    Search Stickers as Per ur Wish..
-
-• `{i}getaudio <reply to an audio>`
-    Download Audio To put in ur Desired Video/Gif.
-
-• `{i}addaudio <reply to Video/gif>`
-    It will put the above audio to the replied video/gif.
-
-• `{i}dob <date of birth>`
-    Put in dd/mm/yy Format only(eg .dob 01/01/1999).
-
-• `{i}wall <query>`
-    Search Hd Wallpaper as Per ur Wish..
-"""
+__doc__ = get_help("specialtools")
+from haikx.localization import tr
 import os
 import time
 from datetime import datetime as dt
@@ -79,7 +56,7 @@ async def adaudroid(e):
     if not mediainfo(r.media).startswith("video"):
         return await eod(e, get_string("spcltool_3"))
     if not (File and os.path.exists(File[0])):
-        return await e.edit(f"`First reply an audio with {HNDLR}addaudio`")
+        return await e.edit(tr("s_specialtools_1", p0=HNDLR))
     xxx = await e.eor(get_string("com_1"))
     dl = r.file.name or "input.mp4"
     c_time = time.time()
@@ -167,12 +144,12 @@ async def hbd(event):
     ish = (cm - abhi.today()).days + 1
     dan = ish
     if dan == 0:
-        hp = "`Happy BirthDay To U🎉🎊`"
+        hp = tr("s_specialtools_9")
     elif dan < 0:
         okk = 365 + ish
-        hp = f"{okk} Days Left 🥳"
+        hp = tr("s_specialtools_10", p0=okk)
     elif dan > 0:
-        hp = f"{ish} Days Left 🥳"
+        hp = tr("s_specialtools_10", p0=ish)
     if month == "01":
         sign = "Capricorn" if (day < 20) else "Aquarius"
     elif month == "02":
@@ -211,26 +188,7 @@ async def hbd(event):
     await event.delete()
     await event.client.send_message(
         event.chat_id,
-        f"""
-    Name -: {name}
-
-D.O.B -:  {match}
-
-Lived -:  {saal}yr, {mahina}m, {din}d, {ghanta}hr, {mi}min, {slive}sec
-
-Birthday -: {hp}
-
-Zodiac -: {sign}
-
-**Horoscope On {dd} -**
-
-`{ds}`
-
-    Lucky Time :-        {lt}
-    Lucky Number :-   {ln}
-    Lucky Color :-        {cl}
-    Mood :-                   {md}
-    """,
+        tr("s_specialtools_2", p0=name, p1=match, p2=saal, p3=mahina, p4=din, p5=ghanta, p6=mi, p7=slive, p8=hp, p9=sign, p10=dd, p11=ds, p12=lt, p13=ln, p14=cl, p15=md),
         reply_to=event.reply_to_msg_id,
     )
 
@@ -240,7 +198,7 @@ session = Session()
 async def _(event):
     x = event.pattern_match.group(1).strip()
     if not x:
-        return await event.eor("`Give something to search`")
+        return await event.eor(tr("s_specialtools_6"))
     uu = await event.eor(get_string("com_1"))
     
     headers = {
@@ -277,7 +235,7 @@ async def _(event):
             continue
     
     if retry_count >= max_retries:
-        return await uu.edit("`Failed to fetch stickers after multiple retries`")
+        return await uu.edit(tr("s_specialtools_3"))
     try:
         sticks = {}
         for pack in packs:
@@ -296,13 +254,13 @@ async def _(event):
         await uu.edit(a, parse_mode="html")
         
     except Exception as e:
-        await uu.edit(f"`Error: {str(e)}`\nTry again later.")
+        await uu.edit(tr("s_specialtools_4", p0=str(e)))
 
 @haikx_cmd(pattern="wall( (.*)|$)")
 async def wall(event):
     inp = event.pattern_match.group(1).strip()
     if not inp:
-        return await event.eor("`Give me something to search..`")
+        return await event.eor(tr("s_specialtools_7"))
     nn = await event.eor(get_string("com_1"))
     query = f"hd {inp}"
     images = await get_google_images(query)
@@ -315,7 +273,7 @@ async def wall(event):
 async def quott_(event):
     match = event.pattern_match.group(1).strip()
     if not event.is_reply:
-        return await event.eor("`Reply to Message..`")
+        return await event.eor(tr("s_specialtools_8"))
     msg = await event.eor(get_string("com_1"))
     reply = await event.get_reply_message()
     replied_to, reply_ = None, None
@@ -368,7 +326,7 @@ async def quott_(event):
         )
     except Exception as er:
         return await msg.edit(str(er))
-    message = await reply.reply("Quotly by HaikX", file=file)
+    message = await reply.reply(tr("s_specialtools_5"), file=file)
     os.remove(file)
     await msg.delete()
     return message

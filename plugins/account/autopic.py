@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 import asyncio
 import os
 import random
@@ -43,7 +44,7 @@ async def get_google_images(query: str):
 
         # Try to extract from search results div first
         img_urls = []
-        search_pattern = r'<div id="search".*?>(.*?)</div>'
+        search_pattern = "<div id=\"search\".*?>(.*?)</div>"
         search_match = re.search(search_pattern, html, re.DOTALL)
         if search_match:
             search_content = search_match.group(1)
@@ -56,7 +57,7 @@ async def get_google_images(query: str):
 
         # Fallback to tdeeNb div if no results
         if not img_urls:
-            pattern = r'<div jsname="tdeeNb"[^>]*>(.*?)</div>'
+            pattern = "<div jsname=\"tdeeNb\"[^>]*>(.*?)</div>"
             matches = re.finditer(pattern, html, re.DOTALL)
             for match in matches:
                 div_content = match.group(1)
@@ -147,4 +148,4 @@ if search := kvdb.get_key("AUTOPIC"):
         schedule.add_job(autopic_func, "interval", seconds=sleep)
         schedule.start()
     except ModuleNotFoundError as er:
-        LOGS.error(f"autopic: '{er.name}' not installed.")
+        LOGS.error(tr("s_autopic_1", p0=er.name))

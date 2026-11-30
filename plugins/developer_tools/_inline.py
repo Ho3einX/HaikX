@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 import re
 import time
 from datetime import datetime
@@ -34,8 +35,8 @@ upage = 0
 
 SUP_BUTTONS = [
     [
-        Button.url("• Repo •", url="https://github.com/Ho3einX/HaikX"),
-        Button.url("• Support •", url="https://github.com/Ho3einX/HaikX/issues"),
+        Button.url(tr("s_inline_1"), url="https://github.com/Ho3einX/HaikX"),
+        Button.url(tr("s_inline_2"), url="https://github.com/Ho3einX/HaikX/issues"),
     ],
 ]
 
@@ -45,7 +46,7 @@ SUP_BUTTONS = [
 @in_pattern(owner=True, func=lambda x: not x.text)
 async def inline_alive(o):
     TLINK = inline_pic() or "https://graph.org/file/74d6259983e0642923fdb.jpg"
-    MSG = "• **HaikX Userbot •**"
+    MSG = tr("s_inline_16")
     WEB0 = InputWebDocument(
         "https://graph.org/file/acd4f5d61369f74c5e7a7.jpg", 0, "image/jpg", []
     )
@@ -55,8 +56,8 @@ async def inline_alive(o):
             text=MSG,
             include_media=True,
             buttons=SUP_BUTTONS,
-            title="HaikX Userbot",
-            description="Userbot | Telethon",
+            title=tr("s_inline_3"),
+            description=tr("s_inline_4"),
             url=TLINK,
             thumb=WEB0,
             content=InputWebDocument(TLINK, 0, "image/jpg", []),
@@ -66,7 +67,7 @@ async def inline_alive(o):
         RES,
         private=True,
         cache_time=300,
-        switch_pm="👥 HAIKX PORTAL",
+        switch_pm=tr("s_inline_5"),
         switch_pm_param="start",
     )
 
@@ -91,7 +92,7 @@ async def inline_handler(event):
         )
     else:
         result = await event.builder.article(
-            title="HaikX Help Menu", text=text, buttons=_main_help_menu
+            title=tr("s_inline_6"), text=text, buttons=_main_help_menu
         )
     await event.answer([result], private=True, cache_time=300, gallery=True)
 
@@ -106,12 +107,12 @@ async def _(event):
         link = ok
         raw = f"{ok}/raw"
     result = await event.builder.article(
-        title="Paste",
-        text="Pasted to Spacebin 🌌",
+        title=tr("s_inline_7"),
+        text=tr("s_inline_8"),
         buttons=[
             [
-                Button.url("SpaceBin", url=link),
-                Button.url("Raw", url=raw),
+                Button.url(tr("s_inline_9"), url=link),
+                Button.url(tr("s_inline_10"), url=raw),
             ],
         ],
     )
@@ -138,10 +139,10 @@ async def setting(event):
                 Button.inline("•Uᴘᴛɪᴍᴇ•", data="upp"),
             ],
             [
-                Button.inline("•Stats•", data="alive"),
+                Button.inline(tr("s_inline_11"), data="alive"),
                 Button.inline("•Uᴘᴅᴀᴛᴇ•", data="doupdate"),
             ],
-            [Button.inline("« Bᴀᴄᴋ", data="open")],
+            [Button.inline(tr("ui_back"), data="open")],
         ],
     )
 
@@ -170,7 +171,7 @@ async def uptd_plugin(event):
     if "|" in file:
         file, index = file.split("|")
     key_ = HELP.get(key, [])
-    hel_p = f"Plugin Name - `{file}`\n"
+    hel_p = tr("s_inline_17", p0=file)
     help_ = ""
     try:
         for i in key_[file]:
@@ -182,7 +183,7 @@ async def uptd_plugin(event):
                 help_ += HNDLR + d
                 help_ += "\n"
     if not help_:
-        help_ = f"{file} has no Detailed Help!"
+        help_ = tr("s_inline_18", p0=file)
     buttons = []
     if inline_pic():
         data = f"sndplug_{key}_{file}"
@@ -201,14 +202,14 @@ async def uptd_plugin(event):
         data += f"|{index}"
     buttons.append(
         [
-            Button.inline("« Bᴀᴄᴋ", data=data),
+            Button.inline(tr("ui_back"), data=data),
         ]
     )
     try:
         await event.edit(help_, buttons=buttons)
     except Exception as er:
         LOGS.exception(er)
-        help = f"Do `{HNDLR}help {key}` to get list of commands."
+        help = tr("s_inline_19", p0=HNDLR, p1=key)
         await event.edit(help, buttons=buttons)
 
 
@@ -217,7 +218,7 @@ async def _(event):
     if not await updater():
         return await event.answer(get_string("inline_9"), cache_time=0, alert=True)
     if not inline_pic():
-        return await event.answer(f"Do '{HNDLR}update' to update..")
+        return await event.answer(tr("s_inline_12", p0=HNDLR))
     repo = Repo.init()
     changelog, tl_chnglog = await gen_chlog(
         repo, f"HEAD..upstream/{repo.active_branch}"
@@ -232,7 +233,7 @@ async def _(event):
             file="haikx_updates.txt",
             buttons=[
                 [Button.inline("• Uᴘᴅᴀᴛᴇ Nᴏᴡ •", data="updatenow")],
-                [Button.inline("« Bᴀᴄᴋ", data="ownr")],
+                [Button.inline(tr("ui_back"), data="ownr")],
             ],
         )
         remove("haikx_updates.txt")
@@ -240,8 +241,8 @@ async def _(event):
         await event.edit(
             changelog_str,
             buttons=[
-                [Button.inline("Update Now", data="updatenow")],
-                [Button.inline("« Bᴀᴄᴋ", data="ownr")],
+                [Button.inline(tr("s_inline_13"), data="updatenow")],
+                [Button.inline(tr("ui_back"), data="ownr")],
             ],
             parse_mode="html",
         )
@@ -274,7 +275,7 @@ async def _(e):
     button = InButtons.copy()
     button.append(
         [
-            Button.inline("« Bᴀᴄᴋ", data="open"),
+            Button.inline(tr("ui_back"), data="open"),
         ],
     )
     await e.edit(buttons=button, link_preview=False)
@@ -385,9 +386,9 @@ async def ibuild(e):
                     results = [
                         await builder.document(
                             _pic,
-                            title="HaikX Op",
+                            title=tr("s_inline_14"),
                             text=txt,
-                            description="HaikX",
+                            description=tr("s_inline_15"),
                             buttons=btn,
                             link_preview=False,
                         )
@@ -400,10 +401,10 @@ async def ibuild(e):
                     cont = InputWebDocument(pic, 0, mime_type, [])
                 results = [
                     await builder.article(
-                        title="HaikX Op",
+                        title=tr("s_inline_14"),
                         type=_type,
                         text=txt,
-                        description="HaikX",
+                        description=tr("s_inline_15"),
                         include_media=include_media,
                         buttons=btn,
                         thumb=cont,
@@ -415,7 +416,7 @@ async def ibuild(e):
         except Exception as er:
             LOGS.exception(er)
     result = [
-        await builder.article("HaikX Op", text=txt, link_preview=False, buttons=btn)
+        await builder.article(tr("s_inline_14"), text=txt, link_preview=False, buttons=btn)
     ]
     await e.answer(result)
 

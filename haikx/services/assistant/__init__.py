@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from telethon import Button, custom
 
 from plugins import ATRA_COL, InlinePlugin
@@ -22,8 +23,8 @@ async def setit(event, name, value):
         kvdb.set_key(name, value)
     except BaseException as er:
         LOGS.exception(er)
-        return await event.edit("`Something Went Wrong`")
+        return await event.edit(tr("s_init___1"))
 
 
 def get_back_button(name):
-    return [Button.inline("« Bᴀᴄᴋ", data=f"{name}")]
+    return [Button.inline(tr("ui_back"), data=f"{name}")]

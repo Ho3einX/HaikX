@@ -1,20 +1,8 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import get_help
 
-• `{i}yta <(youtube/any) link>`
-   Download audio from the link.
-
-• `{i}ytv <(youtube/any) link>`
-   Download video  from the link.
-
-• `{i}ytsa <(youtube) search query>`
-   Search and download audio from youtube.
-
-• `{i}ytsv <(youtube) search query>`
-   Search and download video from youtube.
-"""
+__doc__ = get_help("youtube")
 from haikx.media.ytdl import download_yt, get_yt_link
 
 from .. import get_string, requests, haikx_cmd

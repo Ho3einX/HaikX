@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 import asyncio
 import time
 import uuid
@@ -43,8 +44,8 @@ async def _callback_check(event):
     id_ = str(uuid.uuid1()).split("-")[0]
     time.time()
     msg = await event.reply(
-        "Click Below Button to prove self as Admin!",
-        buttons=Button.inline("Click Me", f"cc_{id_}"),
+        tr("s_admins_4"),
+        buttons=Button.inline(tr("s_admins_5"), f"cc_{id_}"),
     )
     if not _runtime_cache.get("admin_callback"):
         _runtime_cache.update({"admin_callback": {id_: None}})
@@ -109,15 +110,15 @@ async def admin_check(event, require=None, silent: bool = False):
             perms = await event.client.get_permissions(event.chat_id, user.id)
         except UserNotParticipantError:
             if not silent:
-                await event.reply("You need to join this chat First!")
+                await event.reply(tr("s_admins_6"))
             return False
     if not perms.is_admin:
         if not silent:
-            await event.eor("Only Admins can use this command!", time=8)
+            await event.eor(tr("s_admins_9"), time=8)
         return
     if require and not getattr(perms, require, False):
         if not silent:
-            await event.eor(f"You are missing the right of `{require}`", time=8)
+            await event.eor(tr("s_admins_10", p0=require), time=8)
         return False
     return True
 

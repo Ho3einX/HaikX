@@ -1,24 +1,10 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import get_help
 
-• `{i}eod`
-    `Get Event of the Today`
+__doc__ = get_help("misc")
 
-• `{i}pntrst <link/id>`
-    Download and send pinterest pins
-
-• `{i}gadget <search query>`
-    Gadget Search from Telegram.
-
-• `{i}randomuser`
-   Generate details about a random user.
-
-• `{i}ascii <reply image>`
-    Convert replied image into html.
-"""
-
+from haikx.localization import tr
 import os
 from datetime import datetime as dt
 
@@ -40,7 +26,7 @@ from .. import async_searcher, get_random_user_data, get_string, re, haikx_cmd
 async def diela(e):
     m = await e.eor(get_string("com_1"))
     li = "https://daysoftheyear.com"
-    te = "🎊 **Events of the Day**\n\n"
+    te = tr("s_misc_12")
     da = dt.now()
     month = da.strftime("%b")
     li += f"/days/{month}/" + da.strftime("%F").split("-")[2]
@@ -58,7 +44,7 @@ async def diela(e):
 async def pinterest(e):
     m = e.pattern_match.group(1).strip()
     if not m:
-        return await e.eor("`Give pinterest link.`", time=3)
+        return await e.eor(tr("s_misc_5"), time=3)
     soup = await async_searcher(
         "https://www.expertstool.com/download-pinterest-video/",
         data={"url": m},
@@ -67,26 +53,26 @@ async def pinterest(e):
     try:
         _soup = bs(soup, "html.parser").find("table").tbody.find_all("tr")
     except BaseException:
-        return await e.eor("`Wrong link or private pin.`", time=5)
+        return await e.eor(tr("s_misc_6"), time=5)
     file = _soup[1] if len(_soup) > 1 else _soup[0]
     file = file.td.a["href"]
-    await e.client.send_file(e.chat_id, file, caption=f"Pin:- {m}")
+    await e.client.send_file(e.chat_id, file, caption=tr("s_misc_1", p0=m))
 
 
 @haikx_cmd(pattern="gadget( (.*)|$)")
 async def mobs(e):
     mat = e.pattern_match.group(1).strip()
     if not mat:
-        await e.eor("Please Give a Mobile Name to look for.")
+        await e.eor(tr("s_misc_7"))
     query = mat.replace(" ", "%20")
     jwala = f"https://gadgets.ndtv.com/search?searchtext={query}"
     c = await async_searcher(jwala)
     b = bs(c, "html.parser", from_encoding="utf-8")
     co = b.find_all("div", "rvw-imgbox")
     if not co:
-        return await e.eor("No Results Found!")
+        return await e.eor(tr("s_misc_8"))
     bt = await e.eor(get_string("com_1"))
-    out = "**📱 Mobile / Gadgets Search**\n\n"
+    out = tr("s_misc_13")
     li = co[0].find("a")
     imu, title = None, li.find("img")["title"]
     cont = await async_searcher(li["href"])
@@ -121,7 +107,7 @@ async def _gen_data(event):
 )
 async def _(e):
     if not Img2HTMLConverter:
-        return await e.eor("'img2html-converter' not installed!")
+        return await e.eor(tr("s_misc_9"))
     if not e.reply_to_msg_id:
         return await e.eor(get_string("ascii_1"))
     m = await e.eor(get_string("ascii_2"))

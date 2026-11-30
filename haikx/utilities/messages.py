@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from asyncio import sleep
 
 from telethon.errors import MessageDeleteForbiddenError, MessageNotModifiedError
@@ -52,7 +53,7 @@ async def _try_delete(event):
     except BaseException as er:
         from haikx.security.access import LOGS
 
-        LOGS.error("Error while Deleting Message..")
+        LOGS.error(tr("s_messages_1"))
         LOGS.exception(er)
 
 

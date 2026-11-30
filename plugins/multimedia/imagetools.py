@@ -1,53 +1,9 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import get_help
 
-• `{i}border <reply to photo/sticker>`
-    To create border around that media..
-    Ex - `{i}border 12,22,23`
-       - `{i}border 12,22,23 ; width (in number)`
-
-• `{i}grey <reply to any media>`
-    To make it black nd white.
-
-• `{i}color <reply to any Black nd White media>`
-    To make it Colorfull.
-
-• `{i}toon <reply to any media>`
-    To make it toon.
-
-• `{i}danger <reply to any media>`
-    To make it look Danger.
-
-• `{i}negative <reply to any media>`
-    To make negative image.
-
-• `{i}blur <reply to any media>`
-    To make it blurry.
-
-• `{i}quad <reply to any media>`
-    create a Vortex.
-
-• `{i}mirror <reply to any media>`
-    To create mirror pic.
-
-• `{i}flip <reply to any media>`
-    To make it flip.
-
-• `{i}sketch <reply to any media>`
-    To draw its sketch.
-
-• `{i}blue <reply to any media>`
-    just cool.
-
-• `{i}csample <color name /color code>`
-   example : `{i}csample red`
-             `{i}csample #ffffff`
-
-• `{i}pixelator <reply image>`
-    Create a Pixelated Image..
-"""
+__doc__ = get_help("imagetools")
+from haikx.localization import tr
 import os
 
 from .. import LOGS, con
@@ -55,7 +11,7 @@ from .. import LOGS, con
 try:
     import cv2
 except ImportError:
-    LOGS.error(f"{__file__}: OpenCv not Installed.")
+    LOGS.error(tr("s_imagetools_10", p0=__file__))
 
 import numpy as np
 
@@ -63,7 +19,7 @@ try:
     from PIL import Image
 except ImportError:
     Image = None
-    LOGS.info(f"{__file__}: PIL  not Installed.")
+    LOGS.info(tr("s_imagetools_11", p0=__file__))
 
 from .. import upload_file as upf
 from telethon.errors.rpcerrorlist import ChatSendMediaForbiddenError, MessageDeleteForbiddenError
@@ -75,8 +31,8 @@ from .. import Redis, async_searcher, download_file, get_string, requests, kvdb,
 async def _(event):
     reply = await event.get_reply_message()
     if not (reply and reply.media):
-        return await event.eor("`Reply To a Black and White Image`")
-    xx = await event.eor("`Coloring image 🎨🖌️...`")
+        return await event.eor(tr("s_imagetools_3"))
+    xx = await event.eor(tr("s_imagetools_4"))
     image = await reply.download_media()
     img = cv2.VideoCapture(image)
     ret, frame = img.read()
@@ -94,7 +50,7 @@ async def _(event):
     os.remove(image)
     if "status" in r.json():
         return await event.edit(
-            r.json()["status"] + "\nGet api nd set `{i}setdb DEEP_API key`"
+            tr("s_imagetools_12", p0=r.json()["status"])
         )
     r_json = r.json()["output_url"]
     await event.client.send_file(event.chat_id, r_json, reply_to=reply)
@@ -180,14 +136,14 @@ async def sampl(ult):
         try:
             try:
                 await ult.delete()
-                await ult.respond(f"Colour Sample for `{color}` !", file="csample.png")
+                await ult.respond(tr("s_imagetools_1", p0=color), file="csample.png")
             except MessageDeleteForbiddenError:
-                await ult.reply(f"Colour Sample for `{color}` !", file="csample.png")
+                await ult.reply(tr("s_imagetools_1", p0=color), file="csample.png")
         except ChatSendMediaForbiddenError:
-            await ult.eor("Umm! Sending Media is disabled here!")
+            await ult.eor(tr("s_imagetools_5"))
 
     else:
-        await ult.eor("Wrong Color Name/Hex Code specified!")
+        await ult.eor(tr("s_imagetools_6"))
 
 
 @haikx_cmd(
@@ -229,7 +185,7 @@ async def ultd(event):
 async def ok(event):
     hm = await event.get_reply_message()
     if not (hm and (hm.photo or hm.sticker)):
-        return await event.eor("`Reply to Sticker or Photo..`")
+        return await event.eor(tr("s_imagetools_7"))
     col = event.pattern_match.group(1).strip()
     wh = 20
     if not col:
@@ -242,7 +198,7 @@ async def ok(event):
                 col = col_[0]
             col = [int(col) for col in col.split(",")[:2]]
         except ValueError:
-            return await event.eor("`Not a Valid Input...`")
+            return await event.eor(tr("s_imagetools_8"))
     okla = await hm.download_media()
     img1 = cv2.imread(okla)
     constant = cv2.copyMakeBorder(img1, wh, wh, wh, wh, cv2.BORDER_CONSTANT, value=col)
@@ -257,7 +213,7 @@ async def ok(event):
 async def pixelator(event):
     reply_message = await event.get_reply_message()
     if not (reply_message and (reply_message.photo or reply_message.sticker)):
-        return await event.eor("`Reply to a photo`")
+        return await event.eor(tr("s_imagetools_9"))
     hw = 50
     try:
         hw = int(event.pattern_match.group(1).strip())
@@ -271,7 +227,7 @@ async def pixelator(event):
     temp = cv2.resize(input_, (w, h), interpolation=cv2.INTER_LINEAR)
     output = cv2.resize(temp, (width, height), interpolation=cv2.INTER_NEAREST)
     cv2.imwrite("output.jpg", output)
-    await msg.respond("• Pixelated by HaikX", file="output.jpg")
+    await msg.respond(tr("s_imagetools_2"), file="output.jpg")
     await msg.delete()
     os.remove("output.jpg")
     os.remove(image)

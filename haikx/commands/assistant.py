@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 import inspect
 import re
 from traceback import format_exc
@@ -15,21 +16,15 @@ from haikx.security.access import append_or_update, owner_and_sudos
 
 OWNER = user_client.full_name
 
-MSG = f"""
-**HaikX - UserBot**
-➖➖➖➖➖➖➖➖➖➖
-**Owner**: [{OWNER}](tg://user?id={user_client.uid})
-**Support**: @HaikX
-➖➖➖➖➖➖➖➖➖➖
-"""
+MSG = tr("s_assistant_10", p0=OWNER, p1=user_client.uid)
 
 IN_BTTS = [
     [
         Button.url(
-            "Repository",
+            tr("s_assistant_1"),
             url="https://github.com/Ho3einX/HaikX",
         ),
-        Button.url("Support", url="https://github.com/Ho3einX/HaikX/issues"),
+        Button.url(tr("s_assistant_2"), url="https://github.com/Ho3einX/HaikX/issues"),
     ]
 ]
 
@@ -74,9 +69,9 @@ def callback(data=None, from_users=None, admins=False, owner=False, **kwargs):
             if admins and not await admin_check(event):
                 return
             if from_users and event.sender_id not in from_users:
-                return await event.answer("Not for You!", alert=True)
+                return await event.answer(tr("s_assistant_3"), alert=True)
             if owner and event.sender_id not in owner_and_sudos():
-                return await event.answer(f"This is {OWNER}'s bot!!")
+                return await event.answer(tr("s_assistant_4", p0=OWNER))
             try:
                 await func(event)
             except Exception as er:
@@ -95,9 +90,9 @@ def in_pattern(pattern=None, owner=False, **kwargs):
             if owner and event.sender_id not in owner_and_sudos():
                 res = [
                     await event.builder.article(
-                        title="HaikX Userbot",
+                        title=tr("s_assistant_5"),
                         url="https://github.com/Ho3einX/HaikX",
-                        description="HaikX",
+                        description=tr("s_assistant_6"),
                         text=MSG,
                         thumb=InputWebDocument(
                             "https://graph.org/file/dde85d441fa051a0d7d1d.jpg",
@@ -110,7 +105,7 @@ def in_pattern(pattern=None, owner=False, **kwargs):
                 ]
                 return await event.answer(
                     res,
-                    switch_pm=f"🤖: Assistant of {OWNER}",
+                    switch_pm=tr("s_assistant_7", p0=OWNER),
                     switch_pm_param="start",
                 )
             try:
@@ -121,17 +116,17 @@ def in_pattern(pattern=None, owner=False, **kwargs):
                 err = format_exc()
 
                 def error_text():
-                    return f"**#ERROR #INLINE**\n\nQuery: `{asst.me.username} {pattern}`\n\n**Traceback:**\n`{format_exc()}`"
+                    return tr("s_assistant_11", p0=asst.me.username, p1=pattern, p2=format_exc())
 
                 LOGS.exception(er)
                 try:
                     await event.answer(
                         [
                             await event.builder.article(
-                                title="Unhandled Exception has Occured!",
+                                title=tr("s_assistant_8"),
                                 text=error_text(),
                                 buttons=Button.url(
-                                    "Report", "https://github.com/Ho3einX/HaikX/issues"
+                                    tr("s_assistant_9"), "https://github.com/Ho3einX/HaikX/issues"
                                 ),
                             )
                         ]

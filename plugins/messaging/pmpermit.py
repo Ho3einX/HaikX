@@ -1,42 +1,10 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import get_help
 
-• `{i}a` or `{i}approve`
-    Approve someone to PM.
+__doc__ = get_help("pmpermit")
 
-• `{i}da` or `{i}disapprove`
-    Disapprove someone to PM.
-
-• `{i}block`
-    Block someone.
-
-• `{i}unblock` | `{i}unblock all`
-    Unblock someone.
-
-• `{i}nologpm`
-    Stop logging messages from the user.
-
-• `{i}logpm`
-    Start logging messages from the user.
-
-• `{i}startarchive`
-    Archive new PMs.
-
-• `{i}stoparchive`
-    Don't archive new PMs.
-
-• `{i}cleararchive`
-    Unarchive all chats.
-
-• `{i}listapproved`
-   List all approved PMs.
-
-• `{i}pmpermit on/off`
-    Enable or disable PMPermit. Check current status with no argument.
-"""
-
+from haikx.localization import tr
 import asyncio
 import re
 from os import remove
@@ -74,12 +42,10 @@ UND = get_string("pmperm_1")
 UNS = get_string("pmperm_2")
 NO_REPLY = get_string("pmperm_3")
 
-UNAPPROVED_MSG = "**PMSecurity of {ON}!**\n\n{UND}\n\nYou have {warn}/{twarn} warnings!"
+UNAPPROVED_MSG = tr("s_pmpermit_47")
 if kvdb.get_key("PM_TEXT"):
     UNAPPROVED_MSG = (
-        "**PMSecurity of {ON}!**\n\n"
-        + kvdb.get_key("PM_TEXT")
-        + "\n\nYou have {warn}/{twarn} warnings!"
+        tr("s_pmpermit_48", p0=kvdb.get_key("PM_TEXT"))
     )
 # 1
 WARNS = kvdb.get_key("PMWARNS") or 4
@@ -126,24 +92,24 @@ if kvdb.get_key("PMLOG"):
     )
     async def _(e):
         if not e.is_private:
-            return await e.eor("`Use me in Private.`", time=3)
+            return await e.eor(tr("s_pmpermit_33"), time=3)
         if not Logm.contains(e.chat_id):
-            return await e.eor("`Wasn't logging msgs from here.`", time=3)
+            return await e.eor(tr("s_pmpermit_34"), time=3)
 
         Logm.remove(e.chat_id)
-        return await e.eor("`Now I Will log msgs from here.`", time=3)
+        return await e.eor(tr("s_pmpermit_35"), time=3)
 
     @haikx_cmd(
         pattern="nologpm$",
     )
     async def _(e):
         if not e.is_private:
-            return await e.eor("`Use me in Private.`", time=3)
+            return await e.eor(tr("s_pmpermit_33"), time=3)
         if Logm.contains(e.chat_id):
-            return await e.eor("`Wasn't logging msgs from here.`", time=3)
+            return await e.eor(tr("s_pmpermit_34"), time=3)
 
         Logm.add(e.chat_id)
-        return await e.eor("`Now I Won't log msgs from here.`", time=3)
+        return await e.eor(tr("s_pmpermit_36"), time=3)
 
     @user_client.on(
         events.NewMessage(
@@ -163,14 +129,14 @@ async def toggle_pmpermit(e):
     arg = e.pattern_match.group(1).strip().lower()
     if arg in ("on", "enable", "1"):
         kvdb.set_key("PMSETTING", True)
-        await e.eor("`PMPermit enabled.`", time=5)
+        await e.eor(tr("s_pmpermit_37"), time=5)
     elif arg in ("off", "disable", "0"):
         kvdb.del_key("PMSETTING")
-        await e.eor("`PMPermit disabled.`", time=5)
+        await e.eor(tr("s_pmpermit_38"), time=5)
     else:
         status = "enabled" if kvdb.get_key("PMSETTING") else "disabled"
         await e.eor(
-            f"`PMPermit is currently {status}.\nUse {HNDLR}pmpermit on/off to toggle.`",
+            tr("s_pmpermit_39", p0=status, p1=HNDLR),
             time=8,
         )
 
@@ -208,7 +174,7 @@ async def autoappr(e):
     except KeyError:
         await asst.send_message(
             _log_ch,
-            f"#AutoApproved : <b>OutGoing Message.\nUser : {inline_mention(miss, html=True)}</b> [<code>{miss.id}</code>]",
+            tr("s_pmpermit_1", p0=inline_mention(miss, html=True), p1=miss.id),
             parse_mode="html",
         )
     except MessageNotModifiedError:
@@ -257,18 +223,18 @@ async def permitpm(event):
                     _not_approved[user.id],
                     f"Incoming PM from **{mention}** [`{user.id}`] with **{wrn}/{WARNS}** warning!",
                     buttons=[
-                        Button.inline("Approve PM", data=f"approve_{user.id}"),
-                        Button.inline("Block PM", data=f"block_{user.id}"),
+                        Button.inline(tr("s_pmpermit_2"), data=f"approve_{user.id}"),
+                        Button.inline(tr("s_pmpermit_3"), data=f"block_{user.id}"),
                     ],
                 )
         except KeyError:
             if _log_ch:
                 _not_approved[user.id] = await asst.send_message(
                     _log_ch,
-                    f"Incoming PM from **{mention}** [`{user.id}`] with **1/{WARNS}** warning!",
+                    tr("s_pmpermit_4", p0=mention, p1=user.id, p2=WARNS),
                     buttons=[
-                        Button.inline("Approve PM", data=f"approve_{user.id}"),
-                        Button.inline("Block PM", data=f"block_{user.id}"),
+                        Button.inline(tr("s_pmpermit_2"), data=f"approve_{user.id}"),
+                        Button.inline(tr("s_pmpermit_3"), data=f"block_{user.id}"),
                     ],
                 )
             wrn = 1
@@ -339,14 +305,14 @@ async def _(e):
     x = e.pattern_match.group(1).strip()
     if x == "start":
         kvdb.set_key("MOVE_ARCHIVE", "True")
-        await e.eor("Now I will move new Unapproved DM's to archive", time=5)
+        await e.eor(tr("s_pmpermit_40"), time=5)
     elif x == "stop":
         kvdb.set_key("MOVE_ARCHIVE", "False")
-        await e.eor("Now I won't move new Unapproved DM's to archive", time=5)
+        await e.eor(tr("s_pmpermit_41"), time=5)
     elif x == "clear":
         try:
             await e.client.edit_folder(unpack=1)
-            await e.eor("Unarchived all chats", time=5)
+            await e.eor(tr("s_pmpermit_42"), time=5)
         except Exception as mm:
             await e.eor(str(mm), time=5)
 
@@ -362,7 +328,7 @@ async def approvepm(apprvpm):
     if user.id in DEVLIST:
         return await eor(
             apprvpm,
-            "This is a developer account.\nAutomatically approved.",
+            tr("s_pmpermit_5"),
         )
     if not keym.contains(user.id):
         keym.add(user.id)
@@ -373,7 +339,7 @@ async def approvepm(apprvpm):
             pass
         await eod(
             apprvpm,
-            f"<b>{inline_mention(user, html=True)}</b> <code>approved to PM!</code>",
+            tr("s_pmpermit_6", p0=inline_mention(user, html=True)),
             parse_mode="html",
         )
         _log_ch = kvdb.get_key("LOG_CHANNEL")
@@ -384,25 +350,25 @@ async def approvepm(apprvpm):
                     _not_approved[user.id],
                     f"#APPROVED\n\n<b>{inline_mention(user, html=True)}</b> [<code>{user.id}</code>] <code>was approved to PM you!</code>",
                     buttons=[
-                        Button.inline("Disapprove PM", data=f"disapprove_{user.id}"),
-                        Button.inline("Block", data=f"block_{user.id}"),
+                        Button.inline(tr("s_pmpermit_7"), data=f"disapprove_{user.id}"),
+                        Button.inline(tr("s_pmpermit_8"), data=f"block_{user.id}"),
                     ],
                     parse_mode="html",
                 )
             except KeyError:
                 _not_approved[user.id] = await asst.send_message(
                     _log_ch,
-                    f"#APPROVED\n\n<b>{inline_mention(user, html=True)}</b> [<code>{user.id}</code>] <code>was approved to PM you!</code>",
+                    tr("s_pmpermit_9", p0=inline_mention(user, html=True), p1=user.id),
                     buttons=[
-                        Button.inline("Disapprove PM", data=f"disapprove_{user.id}"),
-                        Button.inline("Block", data=f"block_{user.id}"),
+                        Button.inline(tr("s_pmpermit_7"), data=f"disapprove_{user.id}"),
+                        Button.inline(tr("s_pmpermit_8"), data=f"block_{user.id}"),
                     ],
                     parse_mode="html",
                 )
             except MessageNotModifiedError:
                 pass
     else:
-        await apprvpm.eor("`User may already be approved.`", time=5)
+        await apprvpm.eor(tr("s_pmpermit_22"), time=5)
 
 
 @haikx_cmd(pattern="(da|disapprove)(?: |$)", fullsudo=True)
@@ -416,13 +382,13 @@ async def disapprovepm(e):
     if user.id in DEVLIST:
         return await eor(
             e,
-            "`This is a developer account.\nCannot be disapproved.`",
+            tr("s_pmpermit_10"),
         )
     if keym.contains(user.id):
         keym.remove(user.id)
         await eod(
             e,
-            f"<b>{inline_mention(user, html=True)}</b> <code>Disapproved to PM!</code>",
+            tr("s_pmpermit_11", p0=inline_mention(user, html=True)),
             parse_mode="html",
         )
         _log_ch = kvdb.get_key("LOG_CHANNEL")
@@ -433,18 +399,18 @@ async def disapprovepm(e):
                     _not_approved[user.id],
                     f"#DISAPPROVED\n\n<b>{inline_mention(user, html=True)}</b> [<code>{user.id}</code>] <code>was disapproved to PM you.</code>",
                     buttons=[
-                        Button.inline("Approve PM", data=f"approve_{user.id}"),
-                        Button.inline("Block", data=f"block_{user.id}"),
+                        Button.inline(tr("s_pmpermit_2"), data=f"approve_{user.id}"),
+                        Button.inline(tr("s_pmpermit_8"), data=f"block_{user.id}"),
                     ],
                     parse_mode="html",
                 )
             except KeyError:
                 _not_approved[user.id] = await asst.send_message(
                     _log_ch,
-                    f"#DISAPPROVED\n\n<b>{inline_mention(user, html=True)}</b> [<code>{user.id}</code>] <code>was disapproved to PM you.</code>",
+                    tr("s_pmpermit_12", p0=inline_mention(user, html=True), p1=user.id),
                     buttons=[
-                        Button.inline("Approve PM", data=f"approve_{user.id}"),
-                        Button.inline("Block", data=f"block_{user.id}"),
+                        Button.inline(tr("s_pmpermit_2"), data=f"approve_{user.id}"),
+                        Button.inline(tr("s_pmpermit_8"), data=f"block_{user.id}"),
                     ],
                     parse_mode="html",
                 )
@@ -453,7 +419,7 @@ async def disapprovepm(e):
     else:
         await eod(
             e,
-            f"<b>{inline_mention(user, html=True)}</b> <code>was never approved!</code>",
+            tr("s_pmpermit_13", p0=inline_mention(user, html=True)),
             parse_mode="html",
         )
 
@@ -475,7 +441,7 @@ async def blockpm(block):
 
     await block.client(BlockRequest(user))
     aname = await block.client.get_entity(user)
-    await block.eor(f"{inline_mention(aname)} [`{user}`] `has been blocked!`")
+    await block.eor(tr("s_pmpermit_43", p0=inline_mention(aname), p1=user))
     try:
         keym.remove(user)
     except AttributeError:
@@ -486,15 +452,15 @@ async def blockpm(block):
             _not_approved[user],
             f"#BLOCKED\n\n{inline_mention(aname)} [`{user}`] has been **blocked**.",
             buttons=[
-                Button.inline("UnBlock", data=f"unblock_{user}"),
+                Button.inline(tr("s_pmpermit_14"), data=f"unblock_{user}"),
             ],
         )
     except KeyError:
         _not_approved[user] = await asst.send_message(
             kvdb.get_key("LOG_CHANNEL"),
-            f"#BLOCKED\n\n{inline_mention(aname)} [`{user}`] has been **blocked**.",
+            tr("s_pmpermit_15", p0=inline_mention(aname), p1=user),
             buttons=[
-                Button.inline("UnBlock", data=f"unblock_{user}"),
+                Button.inline(tr("s_pmpermit_14"), data=f"unblock_{user}"),
             ],
         )
     except MessageNotModifiedError:
@@ -513,20 +479,20 @@ async def unblockpm(event):
             u_s = await event.client(GetBlockedRequest(0, 0))
             count = len(u_s.users)
             if not count:
-                return await eor(msg, "__You have not blocked Anyone...__")
+                return await eor(msg, tr("s_pmpermit_16"))
             for user in u_s.users:
                 await asyncio.sleep(1)
                 await event.client(UnblockRequest(user.id))
             # GetBlockedRequest return 20 users at most.
             if count < 20:
-                return await eor(msg, f"__Unblocked {count} Users!__")
+                return await eor(msg, tr("s_pmpermit_17", p0=count))
             while u_s.users:
                 u_s = await event.client(GetBlockedRequest(0, 0))
                 for user in u_s.users:
                     await asyncio.sleep(3)
                     await event.client(UnblockRequest(user.id))
                 count += len(u_s.users)
-            return await eor(msg, f"__Unblocked {count} users.__")
+            return await eor(msg, tr("s_pmpermit_18", p0=count))
 
         try:
             user = await event.client.parse_id(match)
@@ -539,24 +505,24 @@ async def unblockpm(event):
     try:
         await event.client(UnblockRequest(user))
         aname = await event.client.get_entity(user)
-        await event.eor(f"{inline_mention(aname)} [`{user}`] `has been UnBlocked!`")
+        await event.eor(tr("s_pmpermit_44", p0=inline_mention(aname), p1=user))
     except Exception as et:
-        return await event.eor(f"ERROR - {et}")
+        return await event.eor(tr("s_pmpermit_45", p0=et))
     try:
         await asst.edit_message(
             kvdb.get_key("LOG_CHANNEL"),
             _not_approved[user],
             f"#UNBLOCKED\n\n{inline_mention(aname)} [`{user}`] has been **unblocked**.",
             buttons=[
-                Button.inline("Block", data=f"block_{user}"),
+                Button.inline(tr("s_pmpermit_8"), data=f"block_{user}"),
             ],
         )
     except KeyError:
         _not_approved[user] = await asst.send_message(
             kvdb.get_key("LOG_CHANNEL"),
-            f"#UNBLOCKED\n\n{inline_mention(aname)} [`{user}`] has been **unblocked**.",
+            tr("s_pmpermit_19", p0=inline_mention(aname), p1=user),
             buttons=[
-                Button.inline("Block", data=f"block_{user}"),
+                Button.inline(tr("s_pmpermit_8"), data=f"block_{user}"),
             ],
         )
     except MessageNotModifiedError:
@@ -568,7 +534,7 @@ async def list_approved(event):
     xx = await event.eor(get_string("com_1"))
     all = keym.get()
     if not all:
-        return await xx.eor("`You haven't approved anyone yet!`", time=5)
+        return await xx.eor(tr("s_pmpermit_46"), time=5)
     users = []
     for i in all:
         try:
@@ -585,7 +551,7 @@ async def list_approved(event):
             text = "".join(f"[{user[-1]}] - {user[0]}" for user in users)
             list_appr.write(text)
     await event.reply(
-        f"List of users approved by [{OWNER_NAME}](tg://user?id={OWNER_ID})",
+        tr("s_pmpermit_20", p0=OWNER_NAME, p1=OWNER_ID),
         file="approved_pms.txt",
     )
 
@@ -602,7 +568,7 @@ async def list_approved(event):
 async def apr_in(event):
     uid = int(event.data_match.group(1).decode("UTF-8"))
     if uid in DEVLIST:
-        await event.edit("It's a dev! Approved!")
+        await event.edit(tr("s_pmpermit_21"))
     if not keym.contains(uid):
         keym.add(uid)
         try:
@@ -614,11 +580,11 @@ async def apr_in(event):
         except BaseException:
             return await event.delete()
         await event.edit(
-            f"#APPROVED\n\n<b>{inline_mention(user, html=True)}</b> [<code>{user.id}</code>] <code>was approved to PM you!</code>",
+            tr("s_pmpermit_9", p0=inline_mention(user, html=True), p1=user.id),
             buttons=[
                 [
-                    Button.inline("Disapprove PM", data=f"disapprove_{uid}"),
-                    Button.inline("Block", data=f"block_{uid}"),
+                    Button.inline(tr("s_pmpermit_7"), data=f"disapprove_{uid}"),
+                    Button.inline(tr("s_pmpermit_8"), data=f"block_{uid}"),
                 ],
             ],
             parse_mode="html",
@@ -627,11 +593,11 @@ async def apr_in(event):
         await event.answer("Approved.", alert=True)
     else:
         await event.edit(
-            "`User may already be approved.`",
+            tr("s_pmpermit_22"),
             buttons=[
                 [
-                    Button.inline("Disapprove PM", data=f"disapprove_{uid}"),
-                    Button.inline("Block", data=f"block_{uid}"),
+                    Button.inline(tr("s_pmpermit_7"), data=f"disapprove_{uid}"),
+                    Button.inline(tr("s_pmpermit_8"), data=f"block_{uid}"),
                 ],
             ],
         )
@@ -652,11 +618,11 @@ async def disapr_in(event):
         except BaseException:
             return await event.delete()
         await event.edit(
-            f"#DISAPPROVED\n\n<b>{inline_mention(user, html=True)}</b> [<code>{user.id}</code>] <code>was disapproved to PM you!</code>",
+            tr("s_pmpermit_23", p0=inline_mention(user, html=True), p1=user.id),
             buttons=[
                 [
-                    Button.inline("Approve PM", data=f"approve_{uid}"),
-                    Button.inline("Block", data=f"block_{uid}"),
+                    Button.inline(tr("s_pmpermit_2"), data=f"approve_{uid}"),
+                    Button.inline(tr("s_pmpermit_8"), data=f"block_{uid}"),
                 ],
             ],
             parse_mode="html",
@@ -664,11 +630,11 @@ async def disapr_in(event):
         await event.answer("Disapproved.", alert=True)
     else:
         await event.edit(
-            "`User was never approved!`",
+            tr("s_pmpermit_24"),
             buttons=[
                 [
-                    Button.inline("Disapprove PM", data=f"disapprove_{uid}"),
-                    Button.inline("Block", data=f"block_{uid}"),
+                    Button.inline(tr("s_pmpermit_7"), data=f"disapprove_{uid}"),
+                    Button.inline(tr("s_pmpermit_8"), data=f"block_{uid}"),
                 ],
             ],
         )
@@ -691,8 +657,8 @@ async def blck_in(event):
     except BaseException:
         return await event.delete()
     await event.edit(
-        f"BLOCKED\n\n<b>{inline_mention(user, html=True)}</b> [<code>{user.id}</code>] <code>was blocked!</code>",
-        buttons=Button.inline("UnBlock", data=f"unblock_{uid}"),
+        tr("s_pmpermit_25", p0=inline_mention(user, html=True), p1=user.id),
+        buttons=Button.inline(tr("s_pmpermit_14"), data=f"unblock_{uid}"),
         parse_mode="html",
     )
     await event.answer("Blocked.", alert=True)
@@ -715,8 +681,8 @@ async def unblck_in(event):
     except BaseException:
         return await event.delete()
     await event.edit(
-        f"#UNBLOCKED\n\n<b>{inline_mention(user, html=True)}</b> [<code>{user.id}</code>] <code>was unblocked!</code>",
-        buttons=Button.inline("Block", data=f"block_{uid}"),
+        tr("s_pmpermit_26", p0=inline_mention(user, html=True), p1=user.id),
+        buttons=Button.inline(tr("s_pmpermit_8"), data=f"block_{uid}"),
         parse_mode="html",
     )
     await event.answer("Unblocked.", alert=True)
@@ -742,11 +708,11 @@ async def in_pm_ans(event):
     try:
         msg_ = WARN_MSGS[from_user]
     except KeyError:
-        msg_ = "**PMSecurity of {OWNER_NAME}**"
+        msg_ = tr("s_pmpermit_49")
     wrns = f"{warns}/{WARNS}"
     buttons = [
         [
-            Button.inline("Warns", data=f"admin_only{from_user}"),
+            Button.inline(tr("s_pmpermit_27"), data=f"admin_only{from_user}"),
             Button.inline(wrns, data=f"don_{wrns}"),
         ]
     ]
@@ -772,8 +738,8 @@ async def in_pm_ans(event):
             res = [
                 await event.builder.document(
                     res,
-                    title="Inline PmPermit",
-                    description="HaikX",
+                    title=tr("s_pmpermit_28"),
+                    description=tr("s_pmpermit_29"),
                     text=msg_,
                     buttons=buttons,
                     link_preview=False,
@@ -787,17 +753,17 @@ async def in_pm_ans(event):
             cont = types.InputWebDocument(PMPIC, 0, mime_type, [])
         res = [
             event.builder.article(
-                title="Inline PMPermit.",
+                title=tr("s_pmpermit_30"),
                 type=_type,
                 text=msg_,
-                description="HaikX",
+                description=tr("s_pmpermit_29"),
                 include_media=include_media,
                 buttons=buttons,
                 thumb=cont,
                 content=cont,
             )
         ]
-    await event.answer(res, switch_pm="• HaikX •", switch_pm_param="start")
+    await event.answer(res, switch_pm=tr("s_pmpermit_31"), switch_pm_param="start")
 
 
 @callback(re.compile("admin_only(.*)"), from_users=[user_client.uid])
@@ -806,10 +772,10 @@ async def _admin_tools(event):
     await event.edit(
         buttons=[
             [
-                Button.inline("Approve PM", data=f"approve_{chat}"),
-                Button.inline("Block PM", data=f"block_{chat}"),
+                Button.inline(tr("s_pmpermit_2"), data=f"approve_{chat}"),
+                Button.inline(tr("s_pmpermit_3"), data=f"block_{chat}"),
             ],
-            [Button.inline("« Back", data=f"pmbk_{chat}")],
+            [Button.inline(tr("s_pmpermit_32"), data=f"pmbk_{chat}")],
         ],
     )
 
@@ -817,8 +783,8 @@ async def _admin_tools(event):
 @callback(re.compile("don_(.*)"))
 async def _mejik(e):
     data = e.pattern_match.group(1).strip().decode("utf-8").split("/")
-    text = "👮‍♂ Warn Count : " + data[0]
-    text += "\n🤖 Total Warn Count : " + data[1]
+    text = tr("s_pmpermit_50", p0=data[0])
+    text += tr("s_pmpermit_51", p0=data[1])
     await e.answer(text, alert=True)
 
 
@@ -834,7 +800,7 @@ async def edt(event):
     await event.edit(
         buttons=[
             [
-                Button.inline("Warns", data=f"admin_only{from_user}"),
+                Button.inline(tr("s_pmpermit_27"), data=f"admin_only{from_user}"),
                 Button.inline(wrns, data=f"don_{wrns}"),
             ]
         ],

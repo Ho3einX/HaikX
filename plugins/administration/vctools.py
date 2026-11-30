@@ -1,21 +1,8 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import get_help
 
-• `{i}startvc`
-    Start Group Call in a group.
-
-• `{i}stopvc`
-    Stop Group Call in a group.
-
-• `{i}vctitle <title>`
-    Change the title Group call.
-
-• `{i}vcinvite`
-    Invite all members of group in Group Call.
-    (You must be joined)
-"""
+__doc__ = get_help("vctools")
 
 from telethon.tl.functions.channels import GetFullChannelRequest as getchat
 from telethon.tl.functions.phone import CreateGroupCallRequest as startvc

@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 import asyncio
 import inspect
 import re
@@ -72,10 +73,10 @@ def haikx_cmd(
                     try:
                         await asst.send_message(
                             log_channel,
-                            f"Command '{command_name}' executed by user ID {user_id} in chat {chat_id} ({chat_name})"
+                            tr("s_decorators_1", p0=command_name, p1=user_id, p2=chat_id, p3=chat_name)
                         )
                     except Exception as e:
-                        LOGS.warning(f"Failed to send command log to log channel {log_channel}: {e}")
+                        LOGS.warning(tr("s_decorators_21", p0=log_channel, p1=e))
             if not ult.out:
                 if owner_only:
                     return
@@ -113,7 +114,7 @@ def haikx_cmd(
                 if _log_ch:
                     await asst.send_message(
                         _log_ch,
-                        f"`FloodWaitError:\n{str(fwerr)}\n\nSleeping for {tf((fwerr.seconds + 10)*1000)}`",
+                        tr("s_decorators_2", p0=str(fwerr), p1=tf((fwerr.seconds + 10)*1000)),
                     )
                 await user_client.disconnect()
                 await asyncio.sleep(fwerr.seconds + 10)
@@ -121,11 +122,11 @@ def haikx_cmd(
                 if _log_ch:
                     await asst.send_message(
                         _log_ch,
-                        "`Bot is working again`",
+                        tr("s_decorators_3"),
                     )
                 return
             except ChatSendInlineForbiddenError:
-                return await eod(ult, "`Inline Locked In This Chat.`")
+                return await eod(ult, tr("s_decorators_4"))
             except (ChatSendMediaForbiddenError, ChatSendStickersForbiddenError):
                 return await eod(ult, get_string("py_d8"))
             except (BotMethodInvalidError, UserIsBotError):
@@ -147,11 +148,11 @@ def haikx_cmd(
                 LOGS.exception(er)
                 await asst.send_message(
                     kvdb.get_key("LOG_CHANNEL"),
-                    "Session String expired, create new session from 👇",
+                    tr("s_decorators_5"),
                     buttons=[
-                        Button.url("Bot", "t.me/SessionGeneratorBot?start="),
+                        Button.url(tr("s_decorators_6"), "t.me/SessionGeneratorBot?start="),
                         Button.url(
-                            "Repl",
+                            tr("s_decorators_7"),
                             "https://github.com/Ho3einX/HaikX/blob/main/scripts/session_generator.py",
                         ),
                     ],
@@ -165,24 +166,24 @@ def haikx_cmd(
                 LOGS.exception(e)
                 date = strftime("%Y-%m-%d %H:%M:%S", gmtime())
                 naam = get_display_name(chat)
-                ftext = "**HaikX Client Error:** `Forward this to` the HaikX issue tracker\n\n"
-                ftext += "**HaikX core Version:** `" + str(pyver)
-                ftext += "`\n**HaikX Version:** `" + str(ult_ver)
-                ftext += "`\n**Telethon Version:** `" + str(telever)
-                ftext += f"`\n**Hosted At:** `{HOSTED_ON}`\n\n"
+                ftext = tr("s_decorators_8")
+                ftext += tr("s_decorators_10", p0=str(pyver))
+                ftext += tr("s_decorators_11", p0=str(ult_ver))
+                ftext += tr("s_decorators_12", p0=str(telever))
+                ftext += tr("s_decorators_13", p0=HOSTED_ON)
                 ftext += "--------START HAIKX CRASH LOG--------"
                 ftext += "\n**Date:** `" + date
                 ftext += "`\n**Group:** `" + str(ult.chat_id) + "` " + str(naam)
-                ftext += "\n**Sender ID:** `" + str(ult.sender_id)
+                ftext += tr("s_decorators_14", p0=str(ult.sender_id))
                 ftext += "`\n**Replied:** `" + str(ult.is_reply)
-                ftext += "`\n\n**Event Trigger:**`\n"
+                ftext += tr("s_decorators_15")
                 ftext += str(ult.text)
-                ftext += "`\n\n**Traceback info:**`\n"
+                ftext += tr("s_decorators_16")
                 ftext += str(format_exc())
-                ftext += "`\n\n**Error text:**`\n"
+                ftext += tr("s_decorators_17")
                 ftext += str(sys.exc_info()[1])
-                ftext += "`\n\n--------END HAIKX CRASH LOG--------"
-                ftext += "\n\n\n**Last 5 commits:**`\n"
+                ftext += tr("s_decorators_18")
+                ftext += tr("s_decorators_19")
 
                 stdout, stderr = await bash('git log --pretty=format:"%an: %s" -5')
                 result = stdout + (stderr or "")
@@ -198,7 +199,7 @@ def haikx_cmd(
                             error_log = await asst.send_file(
                                 _log_ch,
                                 file,
-                                caption="**HaikX Client Error:** `Forward this to` the HaikX issue tracker\n\n",
+                                caption=tr("s_decorators_8"),
                             )
                     else:
                         error_log = await asst.send_message(
@@ -207,7 +208,7 @@ def haikx_cmd(
                         )
                 if ult.out and error_log:
                     await ult.edit(
-                        f'<b><a href="{error_log.message_link}">[An error occurred]</a></b>',
+                        tr("s_decorators_9", p0=error_log.message_link),
                         link_preview=False,
                         parse_mode="html",
                     )
@@ -276,7 +277,7 @@ def haikx_cmd(
                 except Exception as er:
                     if chat := kvdb.get_key("MANAGER_LOG"):
                         text = f"**#MANAGER_LOG\n\nChat:** `{get_display_name(ult.chat)}` `{ult.chat_id}`"
-                        text += f"\n**Replied :** `{ult.is_reply}`\n**Command :** {ult.text}\n\n**Error :** `{er}`"
+                        text += tr("s_decorators_20", p0=ult.is_reply, p1=ult.text, p2=er)
                         try:
                             return await asst.send_message(
                                 chat, text, link_preview=False

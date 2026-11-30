@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from telethon import events
 
 from haikx.services.assistant.manager import *
@@ -14,5 +15,5 @@ async def dueha(e):
     if sm == "OFF":
         return
     if not sm:
-        sm = "Thanks for Adding me :)"
+        sm = tr("s_on_adds_1")
     await e.reply(sm, link_preview=False)

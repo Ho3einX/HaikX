@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 import os
 import time
 from datetime import datetime as dt
@@ -32,7 +33,7 @@ async def vnc(e):
         )
     except Exception as er:
         LOGS.exception(er)
-        return await xxx.edit("`Failed to convert in Voice...`")
+        return await xxx.edit(tr("s_audiotools_1"))
     await xxx.delete()
     os.remove(file.name)
     os.remove("out.opus")
@@ -76,7 +77,7 @@ async def trim_aud(e):
             return await eod(xxx, get_string("audiotools_6"))
         ss, dd = stdr(int(a)), stdr(int(b))
         xxx = await xxx.edit(
-            f"Downloaded `{file.name}` of `{humanbytes(o_size)}` in `{diff}`.\n\nNow Trimming Audio from `{ss}` to `{dd}`..."
+            tr("s_audiotools_2", p0=file.name, p1=humanbytes(o_size), p2=diff, p3=ss, p4=dd)
         )
         cmd = f'ffmpeg -i "{file.name}" -preset ultrafast -ss {ss} -to {dd} -vn -acodec copy "{out}" -y'
         await bash(cmd)

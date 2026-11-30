@@ -1,21 +1,9 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import tr
+from haikx.localization import get_help
 
-• `{i}addnote <word><reply to a message>`
-    add note in the used chat with replied message and choosen word.
-
-• `{i}remnote <word>`
-    Remove the note from used chat.
-
-• `{i}listnote`
-    list all notes.
-
-• Use :
-   set notes in group so all can use it.
-   type `#(Keyword of note)` to get it
-"""
+__doc__ = get_help("notes")
 import os
 
 from .. import upload_file as uf
@@ -77,13 +65,13 @@ async def rn(e):
     if wrd.startswith("#"):
         wrd = wrd.replace("#", "")
     rem_note(int(chat), wrd)
-    await e.eor(f"Done Note: `#{wrd}` Removed.")
+    await e.eor(tr("s_notes_1", p0=wrd))
 
 
 @haikx_cmd(pattern="listnote$", admins_only=True)
 async def lsnote(e):
     if x := list_note(e.chat_id):
-        sd = "Notes Found In This Chats Are\n\n"
+        sd = tr("s_notes_2")
         return await e.eor(sd + x)
     await e.eor(get_string("notes_5"))
 

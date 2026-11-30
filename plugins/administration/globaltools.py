@@ -1,37 +1,9 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import get_help
 
-• `{i}gban <reply user/ username>`
-• `{i}ungban`
-    Ban/Unban Globally.
-
-• `{i}gstat <reply to user/userid/username>`
-   Check if user is GBanned.
-
-• `{i}listgban` : List all GBanned users.
-
-• `{i}gmute` | `{i}ungmute` <reply user/ username>
-    Mute/UnMute Globally.
-
-• `{i}gkick <reply/username>` `Globally Kick User`
-• `{i}gcast <text/reply>` `Globally Send msg in all grps`
-
-• `{i}gadmincast <text/reply>` `Globally broadcast in your admin chats`
-• `{i}gucast <text/reply>` `Globally send msg in all pm users`
-
-• `{i}gblacklist <chat id/username/nothing (for current chat)`
-   Add chat to blacklist and ignores global broadcast.
-• `{i}ungblacklist` `Remove the chat from blacklist.`
-
-• `{i}gpromote <reply to user> <channel/group/all> <rank>`
-    globally promote user where you are admin
-    - Set whether To promote only in groups/channels/all.
-    Eg- `gpromote group boss` ~ promotes user in all grps.
-        `gpromote @username all sar` ~ promote the user in all group & channel
-• `{i}gdemote` - `demote user globally`
-"""
+__doc__ = get_help("globaltools")
+from haikx.localization import tr
 import asyncio
 import os
 
@@ -77,7 +49,7 @@ async def _(e):
         return await e.eor(get_string("schdl_2"), time=5)
     user = await e.get_reply_message()
     if user:
-        ev = await e.eor("`Promoting Replied User Globally`")
+        ev = await e.eor(tr("s_globaltools_18"))
         ok = e.text.split()
         key = "all"
         if len(ok) > 1 and (("group" in ok[1]) or ("channel" in ok[1])):
@@ -131,12 +103,12 @@ async def _(e):
                     c += 1
                 except Exception as er:
                     LOGS.info(er)
-        await eor(ev, f"Promoted The Replied Users in Total : {c} {key} chats")
+        await eor(ev, tr("s_globaltools_1", p0=c, p1=key))
     else:
         k = e.text.split()
         if not k[1]:
             return await eor(
-                e, "`Give someone's username/id or replied to user.", time=5
+                e, tr("s_globaltools_2"), time=5
             )
         user = k[1]
         if user.isdigit():
@@ -144,8 +116,8 @@ async def _(e):
         try:
             name = await e.client.get_entity(user)
         except BaseException:
-            return await e.eor(f"`No User Found Regarding {user}`", time=5)
-        ev = await e.eor(f"`Promoting {name.first_name} globally.`")
+            return await e.eor(tr("s_globaltools_19", p0=user), time=5)
+        ev = await e.eor(tr("s_globaltools_20", p0=name.first_name))
         key = "all"
         if len(k) > 2 and (("group" in k[2]) or ("channel" in k[2])):
             key = k[2]
@@ -174,7 +146,7 @@ async def _(e):
                     c += 1
                 except BaseException:
                     pass
-        await eor(ev, f"Promoted {name.first_name} in Total : {c} {key} chats.")
+        await eor(ev, tr("s_globaltools_3", p0=name.first_name, p1=c, p2=key))
 
 
 @haikx_cmd(pattern="gdemote( (.*)|$)", fullsudo=True)
@@ -186,12 +158,12 @@ async def _(e):
     user = await e.get_reply_message()
     if user:
         user.id = user.peer_id.user_id if e.is_private else user.from_id.user_id
-        ev = await e.eor("`Demoting Replied User Globally`")
+        ev = await e.eor(tr("s_globaltools_21"))
         ok = e.text.split()
         key = "all"
         if len(ok) > 1 and (("group" in ok[1]) or ("channel" in ok[1])):
             key = ok[1]
-        rank = "Not AdMin"
+        rank = tr("s_globaltools_39")
         c = 0
         async for x in e.client.iter_dialogs():
             if (
@@ -216,12 +188,12 @@ async def _(e):
                     c += 1
                 except BaseException:
                     pass
-        await eor(ev, f"Demoted The Replied Users in Total : {c} {key} chats")
+        await eor(ev, tr("s_globaltools_4", p0=c, p1=key))
     else:
         k = e.text.split()
         if not k[1]:
             return await eor(
-                e, "`Give someone's username/id or replied to user.", time=5
+                e, tr("s_globaltools_2"), time=5
             )
         user = k[1]
         if user.isdigit():
@@ -229,12 +201,12 @@ async def _(e):
         try:
             name = await user_client.get_entity(user)
         except BaseException:
-            return await e.eor(f"`No User Found Regarding {user}`", time=5)
-        ev = await e.eor(f"`Demoting {name.first_name} globally.`")
+            return await e.eor(tr("s_globaltools_19", p0=user), time=5)
+        ev = await e.eor(tr("s_globaltools_22", p0=name.first_name))
         key = "all"
         if len(k) > 2 and (("group" in k[2]) or ("channel" in k[2])):
             key = k[2]
-        rank = "Not AdMin"
+        rank = tr("s_globaltools_39")
         c = 0
         async for x in user_client.iter_dialogs():
             if (
@@ -259,12 +231,12 @@ async def _(e):
                     c += 1
                 except BaseException:
                     pass
-        await eor(ev, f"Demoted {name.first_name} in Total : {c} {key} chats.")
+        await eor(ev, tr("s_globaltools_5", p0=name.first_name, p1=c, p2=key))
 
 
 @haikx_cmd(pattern="ungban( (.*)|$)", fullsudo=True)
 async def _(e):
-    xx = await e.eor("`UnGbanning...`")
+    xx = await e.eor(tr("s_globaltools_23"))
     match = e.pattern_match.group(1).strip()
     peer = None
     if e.reply_to_msg_id:
@@ -277,13 +249,13 @@ async def _(e):
         try:
             userid = (await e.client.get_entity(userid)).id
         except Exception as er:
-            return await xx.edit(f"Failed to get User...\nError: {er}")
+            return await xx.edit(tr("s_globaltools_6", p0=er))
     elif e.is_private:
         userid = e.chat_id
     else:
-        return await xx.eor("`Reply to some msg or add their id.`", time=5)
+        return await xx.eor(tr("s_globaltools_12"), time=5)
     if not is_gbanned(userid):
-        return await xx.edit("`User/Channel is not Gbanned...`")
+        return await xx.edit(tr("s_globaltools_7"))
     try:
         if not peer:
             peer = await e.client.get_entity(userid)
@@ -322,13 +294,13 @@ async def _(e):
     if isinstance(peer, User):
         await e.client(UnblockRequest(userid))
     await xx.edit(
-        f"`Ungbaned` {name} in {chats} `chats.\nRemoved from gbanwatch.`",
+        tr("s_globaltools_8", p0=name, p1=chats),
     )
 
 
 @haikx_cmd(pattern="gban( (.*)|$)", fullsudo=True)
 async def _(e):
-    xx = await e.eor("`Gbanning...`")
+    xx = await e.eor(tr("s_globaltools_24"))
     reason = ""
     if e.reply_to_msg_id:
         userid = (await e.get_reply_message()).sender_id
@@ -353,7 +325,7 @@ async def _(e):
         except IndexError:
             pass
     else:
-        return await xx.eor("`Reply to some msg or add their id.`", time=5)
+        return await xx.eor(tr("s_globaltools_12"), time=5)
     user = None
     try:
         user = await e.client.get_entity(userid)
@@ -363,13 +335,13 @@ async def _(e):
         name = str(userid)
     chats = 0
     if userid == user_client.uid:
-        return await xx.eor("`I can't gban myself.`", time=3)
+        return await xx.eor(tr("s_globaltools_25"), time=3)
     elif userid in DEVLIST:
-        return await xx.eor("`I can't gban my Developers.`", time=3)
+        return await xx.eor(tr("s_globaltools_26"), time=3)
     elif is_gbanned(userid):
         return await eod(
             xx,
-            "`User is already gbanned and added to gbanwatch.`",
+            tr("s_globaltools_9"),
             time=4,
         )
     if e.client._dialogs:
@@ -401,7 +373,7 @@ async def _(e):
     gban(userid, reason)
     if isinstance(user, User):
         await e.client(BlockRequest(userid))
-    gb_msg = f"**#Gbanned** {name} `in {chats} chats and added to gbanwatch!`"
+    gb_msg = tr("s_globaltools_40", p0=name, p1=chats)
     if reason:
         gb_msg += f"\n**Reason** : {reason}"
     await xx.edit(gb_msg)
@@ -421,10 +393,10 @@ async def gcast(event):
             msg, btn = get_msg_button(msg)
     else:
         return await eor(
-            event, "`Give some text to Globally Broadcast or reply a message..`"
+            event, tr("s_globaltools_10")
         )
 
-    kk = await event.eor("`Globally Broadcasting Msg...`")
+    kk = await event.eor(tr("s_globaltools_27"))
     er = 0
     done = 0
     err = ""
@@ -486,10 +458,10 @@ async def gcast(event):
                 except BaseException as h:
                     err += f"• {str(h)}" + "\n"
                     er += 1
-    text += f"Done in {done} chats, error in {er} chat(s)"
+    text += tr("s_globaltools_11", p0=done, p1=er)
     if err != "":
         open("gcast-error.log", "w+").write(err)
-        text += f"\nYou can do `{HNDLR}ul gcast-error.log` to know error report."
+        text += tr("s_globaltools_41", p0=HNDLR)
     await kk.edit(text)
 
 
@@ -507,9 +479,9 @@ async def gucast(event):
             msg, btn = get_msg_button(msg)
     else:
         return await eor(
-            event, "`Give some text to Globally Broadcast or reply a message..`"
+            event, tr("s_globaltools_10")
         )
-    kk = await event.eor("`Globally Broadcasting Msg...`")
+    kk = await event.eor(tr("s_globaltools_27"))
     er = 0
     done = 0
     if event.client._dialogs:
@@ -539,12 +511,12 @@ async def gucast(event):
                     done += 1
                 except BaseException:
                     er += 1
-    await kk.edit(f"Done in {done} chats, error in {er} chat(s)")
+    await kk.edit(tr("s_globaltools_11", p0=done, p1=er))
 
 
 @haikx_cmd(pattern="gkick( (.*)|$)", fullsudo=True)
 async def gkick(e):
-    xx = await e.eor("`Gkicking...`")
+    xx = await e.eor(tr("s_globaltools_28"))
     if e.reply_to_msg_id:
         userid = (await e.get_reply_message()).sender_id
     elif e.pattern_match.group(1).strip():
@@ -552,13 +524,13 @@ async def gkick(e):
     elif e.is_private:
         userid = e.chat_id
     else:
-        return await xx.edit("`Reply to some msg or add their id.`", time=5)
+        return await xx.edit(tr("s_globaltools_12"), time=5)
     name = (await e.client.get_entity(userid)).first_name
     chats = 0
     if userid == user_client.uid:
-        return await xx.eor("`I can't gkick myself.`", time=3)
+        return await xx.eor(tr("s_globaltools_29"), time=3)
     if userid in DEVLIST:
-        return await xx.eor("`I can't gkick my Developers.`", time=3)
+        return await xx.eor(tr("s_globaltools_30"), time=3)
     if e.client._dialogs:
         dialog = e.client._dialogs
     else:
@@ -571,12 +543,12 @@ async def gkick(e):
                 chats += 1
             except BaseException:
                 pass
-    await xx.edit(f"`Gkicked` [{name}](tg://user?id={userid}) `in {chats} chats.`")
+    await xx.edit(tr("s_globaltools_13", p0=name, p1=userid, p2=chats))
 
 
 @haikx_cmd(pattern="gmute( (.*)|$)", fullsudo=True)
 async def _(e):
-    xx = await e.eor("`Gmuting...`")
+    xx = await e.eor(tr("s_globaltools_31"))
     if e.reply_to_msg_id:
         userid = (await e.get_reply_message()).sender_id
     elif e.pattern_match.group(1).strip():
@@ -584,15 +556,15 @@ async def _(e):
     elif e.is_private:
         userid = e.chat_id
     else:
-        return await xx.eor("`Reply to some msg or add their id.`", tome=5, time=5)
+        return await xx.eor(tr("s_globaltools_12"), tome=5, time=5)
     name = await e.client.get_entity(userid)
     chats = 0
     if userid == user_client.uid:
-        return await xx.eor("`I can't gmute myself.`", time=3)
+        return await xx.eor(tr("s_globaltools_32"), time=3)
     if userid in DEVLIST:
-        return await xx.eor("`I can't gmute my Developers.`", time=3)
+        return await xx.eor(tr("s_globaltools_33"), time=3)
     if is_gmuted(userid):
-        return await xx.eor("`User is already gmuted.`", time=4)
+        return await xx.eor(tr("s_globaltools_34"), time=4)
     if e.client._dialogs:
         dialog = e.client._dialogs
     else:
@@ -606,12 +578,12 @@ async def _(e):
             except BaseException:
                 pass
     gmute(userid)
-    await xx.edit(f"`Gmuted` {inline_mention(name)} `in {chats} chats.`")
+    await xx.edit(tr("s_globaltools_14", p0=inline_mention(name), p1=chats))
 
 
 @haikx_cmd(pattern="ungmute( (.*)|$)", fullsudo=True)
 async def _(e):
-    xx = await e.eor("`UnGmuting...`")
+    xx = await e.eor(tr("s_globaltools_35"))
     if e.reply_to_msg_id:
         userid = (await e.get_reply_message()).sender_id
     elif e.pattern_match.group(1).strip():
@@ -619,11 +591,11 @@ async def _(e):
     elif e.is_private:
         userid = e.chat_id
     else:
-        return await xx.eor("`Reply to some msg or add their id.`", time=5)
+        return await xx.eor(tr("s_globaltools_12"), time=5)
     name = (await e.client.get_entity(userid)).first_name
     chats = 0
     if not is_gmuted(userid):
-        return await xx.eor("`User is not gmuted.`", time=3)
+        return await xx.eor(tr("s_globaltools_36"), time=3)
     if e.client._dialogs:
         dialog = e.client._dialogs
     else:
@@ -637,7 +609,7 @@ async def _(e):
             except BaseException:
                 pass
     ungmute(userid)
-    await xx.edit(f"`Ungmuted` {inline_mention(name)} `in {chats} chats.`")
+    await xx.edit(tr("s_globaltools_15", p0=inline_mention(name), p1=chats))
 
 
 @haikx_cmd(
@@ -648,7 +620,7 @@ async def list_gengbanned(event):
     x = await event.eor(get_string("com_1"))
     msg = ""
     if not users:
-        return await x.edit("`You haven't GBanned anyone!`")
+        return await x.edit(tr("s_globaltools_16"))
     for i in users:
         try:
             name = await event.client.get_entity(int(i))
@@ -657,7 +629,7 @@ async def list_gengbanned(event):
         msg += f"<strong>User</strong>: {inline_mention(name, html=True)}\n"
         reason = users[i]
         msg += f"<strong>Reason</strong>: {reason}\n\n" if reason is not None else "\n"
-    gbanned_users = f"<strong>List of users GBanned by {OWNER_NAME}</strong>:\n\n{msg}"
+    gbanned_users = tr("s_globaltools_42", p0=OWNER_NAME, p1=msg)
     if len(gbanned_users) > 4096:
         with open("gbanned.txt", "w") as f:
             f.write(
@@ -668,7 +640,7 @@ async def list_gengbanned(event):
             )
         await x.reply(
             file="gbanned.txt",
-            message=f"List of users GBanned by {inline_mention(user_client.me)}",
+            message=tr("s_globaltools_17", p0=inline_mention(user_client.me)),
         )
         os.remove("gbanned.txt")
         await x.delete()
@@ -691,16 +663,16 @@ async def gstat_(e):
         except Exception as err:
             return await xx.eor(f"{err}", time=10)
     else:
-        return await xx.eor("`Reply to some msg or add their id.`", time=5)
+        return await xx.eor(tr("s_globaltools_12"), time=5)
     name = (await e.client.get_entity(userid)).first_name
     msg = f"**{name} is "
     is_banned = is_gbanned(userid)
     reason = list_gbanned().get(userid)
     if is_banned:
-        msg += "Globally Banned"
-        msg += f" with reason** `{reason}`" if reason else ".**"
+        msg += tr("s_globaltools_43")
+        msg += tr("s_globaltools_44", p0=reason) if reason else ".**"
     else:
-        msg += "not Globally Banned.**"
+        msg += tr("s_globaltools_45")
     await xx.edit(msg)
 
 
@@ -720,11 +692,11 @@ async def gblacker(event, type_):
         try:
             chat_id = (await event.client.get_entity(chat_id)).id
         except Exception as e:
-            return await event.eor(f"**ERROR**\n`{str(e)}`")
+            return await event.eor(tr("s_globaltools_37", p0=str(e)))
     except IndexError:
         chat_id = event.chat_id
     if type_ == "add":
         keym.add(chat_id)
     elif type_ == "remove":
         keym.remove(chat_id)
-    await event.eor(f"Global Broadcasts: \n{type_}ed {chat_id}")
+    await event.eor(tr("s_globaltools_38", p0=type_, p1=chat_id))

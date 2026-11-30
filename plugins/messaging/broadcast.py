@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from .. import get_help
 
 __doc__ = get_help("help_broadcast")
@@ -25,9 +26,9 @@ async def broadcast_blacklist_add(event):
     msgg = event.pattern_match.group(1).strip()
     chat_id = int(msgg) if msgg and msgg.lstrip("-").isdigit() else event.chat_id
     if BlackM.contains(chat_id):
-        return await event.eor("`Already in broadcast blacklist.`", time=5)
+        return await event.eor(tr("s_broadcast_11"), time=5)
     BlackM.add(chat_id)
-    await event.eor(f"`Added {chat_id} to broadcast blacklist.`", time=5)
+    await event.eor(tr("s_broadcast_12", p0=chat_id), time=5)
 
 
 @haikx_cmd(
@@ -38,9 +39,9 @@ async def broadcast_blacklist_rem(event):
     msgg = event.pattern_match.group(1).strip()
     chat_id = int(msgg) if msgg and msgg.lstrip("-").isdigit() else event.chat_id
     if not BlackM.contains(chat_id):
-        return await event.eor("`Not in broadcast blacklist.`", time=5)
+        return await event.eor(tr("s_broadcast_13"), time=5)
     BlackM.remove(chat_id)
-    await event.eor(f"`Removed {chat_id} from broadcast blacklist.`", time=5)
+    await event.eor(tr("s_broadcast_14", p0=chat_id), time=5)
 
 
 @haikx_cmd(
@@ -50,8 +51,8 @@ async def broadcast_blacklist_rem(event):
 async def broadcast_blacklist_list(event):
     bl = BlackM.get()
     if not bl:
-        return await event.eor("`Broadcast blacklist is empty.`", time=5)
-    msg = "**Broadcast Blacklist:**\n" + "\n".join(f"• `{c}`" for c in bl)
+        return await event.eor(tr("s_broadcast_15"), time=5)
+    msg = tr("s_broadcast_16", p0="\n".join(f"• `{c}`" for c in bl))
     await event.eor(msg)
 
 
@@ -120,7 +121,7 @@ async def broadcast_remover(event):
     if chat_id == "all":
         await x.edit(get_string("bd_8"))
         kvdb.del_key("BROADCAST")
-        await x.edit("Database cleared.")
+        await x.edit(tr("s_broadcast_1"))
         return
     if KeyM.contains(chat_id):
         KeyM.remove(chat_id)
@@ -139,8 +140,8 @@ async def list_all(event):
     channels = KeyM.get()
     num = KeyM.count()
     if not channels:
-        return await eor(x, "No chats were added.", time=5)
-    msg = "Channels in database:\n"
+        return await eor(x, tr("s_broadcast_2"), time=5)
+    msg = tr("s_broadcast_17")
     for channel in channels:
         name = ""
         try:
@@ -148,13 +149,13 @@ async def list_all(event):
         except ValueError:
             name = ""
         msg += f"=> **{name}** [`{channel}`]\n"
-    msg += f"\nTotal {num} channels."
+    msg += tr("s_broadcast_18", p0=num)
     if len(msg) > 4096:
         MSG = msg.replace("*", "").replace("`", "")
         with io.BytesIO(str.encode(MSG)) as out_file:
             out_file.name = "channels.txt"
             await event.reply(
-                "Channels in Database",
+                tr("s_broadcast_3"),
                 file=out_file,
                 force_document=True,
                 allow_cache=False,
@@ -175,7 +176,7 @@ async def forw(event):
     channels = KeyM.get()
     x = await event.eor("Sending...")
     if not channels:
-        return await x.edit(f"Please add channels by using `{HNDLR}add` in them.")
+        return await x.edit(tr("s_broadcast_4", p0=HNDLR))
     error_count = 0
     sent_count = 0
     previous_message = await event.get_reply_message()
@@ -188,24 +189,24 @@ async def forw(event):
             await user_client.forward_messages(channel, previous_message)
             sent_count += 1
             await x.edit(
-                f"Sent : {sent_count}\nError : {error_count}\nTotal : {len(channels)}",
+                tr("s_broadcast_5", p0=sent_count, p1=error_count, p2=len(channels)),
             )
         except Exception:
             try:
                 await user_client.send_message(
                     kvdb.get_key("LOG_CHANNEL"),
-                    f"Error in sending at {channel}.",
+                    tr("s_broadcast_6", p0=channel),
                 )
             except Exception as Em:
                 LOGS.info(Em)
             error_count += 1
             await x.edit(
-                f"Sent : {sent_count}\nError : {error_count}\nTotal : {len(channels)}",
+                tr("s_broadcast_5", p0=sent_count, p1=error_count, p2=len(channels)),
             )
-    await x.edit(f"{sent_count} messages sent with {error_count} errors.")
+    await x.edit(tr("s_broadcast_7", p0=sent_count, p1=error_count))
     if error_count > 0:
         await user_client.send_message(
-            kvdb.get_key("LOG_CHANNEL"), f"{error_count} Errors"
+            kvdb.get_key("LOG_CHANNEL"), tr("s_broadcast_8", p0=error_count)
         )
 
 
@@ -219,12 +220,12 @@ async def sending(event):
         return await x.edit(get_string("ex_1"))
     channels = KeyM.get()
     if not channels:
-        return await x.edit(f"Please add channels by using `{HNDLR}add` in them.")
+        return await x.edit(tr("s_broadcast_4", p0=HNDLR))
     await x.edit("Sending....")
     if event.reply_to_msg_id:
         previous_message = await event.get_reply_message()
         if previous_message.poll:
-            return await x.edit(f"Reply `{HNDLR}forward` for polls.")
+            return await x.edit(tr("s_broadcast_9", p0=HNDLR))
         if previous_message:
             error_count = 0
             sent_count = 0
@@ -236,20 +237,20 @@ async def sending(event):
                     await user_client.send_message(channel, previous_message)
                     sent_count += 1
                     await x.edit(
-                        f"Sent : {sent_count}\nError : {error_count}\nTotal : {len(channels)}",
+                        tr("s_broadcast_5", p0=sent_count, p1=error_count, p2=len(channels)),
                     )
                 except Exception as error:
                     await user_client.send_message(
                         kvdb.get_key("LOG_CHANNEL"),
-                        f"Error in sending at {channel}.\n\n{error}",
+                        tr("s_broadcast_10", p0=channel, p1=error),
                     )
                     error_count += 1
                     await x.edit(
-                        f"Sent : {sent_count}\nError : {error_count}\nTotal : {len(channels)}",
+                        tr("s_broadcast_5", p0=sent_count, p1=error_count, p2=len(channels)),
                     )
-            await x.edit(f"{sent_count} messages sent with {error_count} errors.")
+            await x.edit(tr("s_broadcast_7", p0=sent_count, p1=error_count))
             if error_count > 0:
                 await user_client.send_message(
                     kvdb.get_key("LOG_CHANNEL"),
-                    f"{error_count} Errors",
+                    tr("s_broadcast_8", p0=error_count),
                 )

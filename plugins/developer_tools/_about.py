@@ -1,27 +1,21 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from telethon.errors import BotMethodInvalidError, ChatSendInlineForbiddenError, ChatSendMediaForbiddenError
 
 from .. import LOG_CHANNEL, LOGS, Button, asst, eor, get_string, haikx_cmd
 
-REPOMSG = """
-• **HAIKX USERBOT** •\n
-• Repo - [Click Here](https://github.com/Ho3einX/HaikX)
-• Addons - [Click Here](https://github.com/Ho3einX/HaikX)
-• Support - the HaikX issue tracker
-"""
+REPOMSG = tr("s_about_5")
 
 RP_BUTTONS = [
     [
         Button.url(get_string("bot_3"), "https://github.com/Ho3einX/HaikX"),
-        Button.url("Addons", "https://github.com/Ho3einX/HaikX"),
+        Button.url(tr("s_about_1"), "https://github.com/Ho3einX/HaikX"),
     ],
-    [Button.url("Support Group", "https://github.com/Ho3einX/HaikX/issues")],
+    [Button.url(tr("s_about_2"), "https://github.com/Ho3einX/HaikX/issues")],
 ]
 
-ULTSTRING = """🎇 **Thanks for Deploying HaikX Userbot!**
-
-• Here, are the Some Basic stuff from, where you can Know, about its Usage."""
+ULTSTRING = tr("s_about_6")
 
 
 @haikx_cmd(
@@ -46,7 +40,7 @@ async def repify(e):
 
 @haikx_cmd(pattern="haikx$")
 async def about_haikx(rs):
-    button = Button.inline("Start >>", "initft_2")
+    button = Button.inline(tr("s_about_3"), "initft_2")
     msg = await asst.send_message(
         LOG_CHANNEL,
         ULTSTRING,
@@ -54,4 +48,4 @@ async def about_haikx(rs):
         buttons=button,
     )
     if not (rs.chat_id == LOG_CHANNEL and rs.client._bot):
-        await eor(rs, f"**[Click Here]({msg.message_link})**")
+        await eor(rs, tr("s_about_4", p0=msg.message_link))

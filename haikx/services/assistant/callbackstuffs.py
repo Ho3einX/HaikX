@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 import ast
 import asyncio
 import re
@@ -45,134 +46,134 @@ def text_to_url(event):
 
 _buttons = {
     "otvars": {
-        "text": "Other Variables to set for @HaikX:",
+        "text": tr("s_callbackstuffs_89"),
         "buttons": [
             [
                 Button.inline("Tᴀɢ Lᴏɢɢᴇʀ", data="taglog"),
                 Button.inline("SᴜᴘᴇʀFʙᴀɴ", data="cbs_sfban"),
             ],
             [
-                Button.inline("Sudo Mode", data="sudo"),
-                Button.inline("Handler", data="hhndlr"),
+                Button.inline(tr("s_callbackstuffs_1"), data="sudo"),
+                Button.inline(tr("s_callbackstuffs_2"), data="hhndlr"),
             ],
             [
-                Button.inline("Extra Plugins", data="plg"),
-                Button.inline("Addons", data="eaddon"),
+                Button.inline(tr("s_callbackstuffs_3"), data="plg"),
+                Button.inline(tr("s_callbackstuffs_4"), data="eaddon"),
             ],
             [
-                Button.inline("Emoji in Help", data="emoj"),
-                Button.inline("Set gDrive", data="gdrive"),
+                Button.inline(tr("s_callbackstuffs_5"), data="emoj"),
+                Button.inline(tr("s_callbackstuffs_6"), data="gdrive"),
             ],
             [
-                Button.inline("Inline Pic", data="inli_pic"),
-                Button.inline("Sudo HNDLR", data="shndlr"),
+                Button.inline(tr("s_callbackstuffs_7"), data="inli_pic"),
+                Button.inline(tr("s_callbackstuffs_8"), data="shndlr"),
             ],
-            [Button.inline("Dual Mode", "cbs_oofdm")],
-            [Button.inline("« Back", data="setter")],
+            [Button.inline(tr("s_callbackstuffs_9"), "cbs_oofdm")],
+            [Button.inline(tr("s_callbackstuffs_10"), data="setter")],
         ],
     },
     "sfban": {
-        "text": "SuperFban Settings:",
+        "text": tr("s_callbackstuffs_90"),
         "buttons": [
-            [Button.inline("FBᴀɴ Gʀᴏᴜᴘ", data="sfgrp")],
-            [Button.inline("Exᴄʟᴜᴅᴇ Fᴇᴅs", data="abs_sfexf")],
-            [Button.inline("« Bᴀᴄᴋ", data="cbs_otvars")],
+            [Button.inline(tr("s_callbackstuffs_11"), data="sfgrp")],
+            [Button.inline(tr("s_callbackstuffs_12"), data="abs_sfexf")],
+            [Button.inline(tr("ui_back"), data="cbs_otvars")],
         ],
     },
     "apauto": {
-        "text": "This'll auto approve on outgoing messages",
+        "text": tr("s_callbackstuffs_91"),
         "buttons": [
-            [Button.inline("Aᴜᴛᴏ Aᴘᴘʀᴏᴠᴇ ON", data="apon")],
-            [Button.inline("Aᴜᴛᴏ Aᴘᴘʀᴏᴠᴇ OFF", data="apof")],
-            [Button.inline("« Bᴀᴄᴋ", data="cbs_pmcstm")],
+            [Button.inline(tr("s_callbackstuffs_13"), data="apon")],
+            [Button.inline(tr("s_callbackstuffs_14"), data="apof")],
+            [Button.inline(tr("ui_back"), data="cbs_pmcstm")],
         ],
     },
     "alvcstm": {
-        "text": f"Customise your {HNDLR}alive. Choose from the below options -",
+        "text": tr("s_callbackstuffs_92", p0=HNDLR),
         "buttons": [
-            [Button.inline("Aʟɪᴠᴇ Tᴇxᴛ", data="abs_alvtx")],
+            [Button.inline(tr("s_callbackstuffs_15"), data="abs_alvtx")],
             [Button.inline("Aʟɪᴠᴇ ᴍᴇᴅɪᴀ", data="alvmed")],
-            [Button.inline("Dᴇʟᴇᴛᴇ Aʟɪᴠᴇ Mᴇᴅɪᴀ", data="delmed")],
-            [Button.inline("« Bᴀᴄᴋ", data="setter")],
+            [Button.inline(tr("s_callbackstuffs_16"), data="delmed")],
+            [Button.inline(tr("ui_back"), data="setter")],
         ],
     },
     "pmcstm": {
-        "text": "Customise your PMPERMIT Settings -",
+        "text": tr("s_callbackstuffs_93"),
         "buttons": [
             [
-                Button.inline("Pᴍ Tᴇxᴛ", data="pmtxt"),
+                Button.inline(tr("s_callbackstuffs_17"), data="pmtxt"),
                 Button.inline("Pᴍ Mᴇᴅɪᴀ", data="pmmed"),
             ],
             [
                 Button.inline("Aᴜᴛᴏ Aᴘᴘʀᴏᴠᴇ", data="cbs_apauto"),
-                Button.inline("PMLOGGER", data="pml"),
+                Button.inline(tr("s_callbackstuffs_18"), data="pml"),
             ],
             [
-                Button.inline("Sᴇᴛ Wᴀʀɴs", data="swarn"),
-                Button.inline("Dᴇʟᴇᴛᴇ Pᴍ Mᴇᴅɪᴀ", data="delpmmed"),
+                Button.inline(tr("s_callbackstuffs_19"), data="swarn"),
+                Button.inline(tr("s_callbackstuffs_20"), data="delpmmed"),
             ],
-            [Button.inline("PMPermit Type", data="cbs_pmtype")],
-            [Button.inline("« Bᴀᴄᴋ", data="cbs_ppmset")],
+            [Button.inline(tr("s_callbackstuffs_21"), data="cbs_pmtype")],
+            [Button.inline(tr("ui_back"), data="cbs_ppmset")],
         ],
     },
     "pmtype": {
-        "text": "Select the type of PMPermit needed.",
+        "text": tr("s_callbackstuffs_94"),
         "buttons": [
-            [Button.inline("Inline", data="inpm_in")],
-            [Button.inline("Normal", data="inpm_no")],
-            [Button.inline("« Bᴀᴄᴋ", data="cbs_pmcstm")],
+            [Button.inline(tr("s_callbackstuffs_22"), data="inpm_in")],
+            [Button.inline(tr("s_callbackstuffs_23"), data="inpm_no")],
+            [Button.inline(tr("ui_back"), data="cbs_pmcstm")],
         ],
     },
     "ppmset": {
-        "text": "PMPermit Settings:",
+        "text": tr("s_callbackstuffs_95"),
         "buttons": [
-            [Button.inline("Tᴜʀɴ PMPᴇʀᴍɪᴛ Oɴ", data="pmon")],
-            [Button.inline("Tᴜʀɴ PMPᴇʀᴍɪᴛ Oғғ", data="pmoff")],
-            [Button.inline("Cᴜsᴛᴏᴍɪᴢᴇ PMPᴇʀᴍɪᴛ", data="cbs_pmcstm")],
-            [Button.inline("« Bᴀᴄᴋ", data="setter")],
+            [Button.inline(tr("s_callbackstuffs_24"), data="pmon")],
+            [Button.inline(tr("s_callbackstuffs_25"), data="pmoff")],
+            [Button.inline(tr("s_callbackstuffs_26"), data="cbs_pmcstm")],
+            [Button.inline(tr("ui_back"), data="setter")],
         ],
     },
     "chatbot": {
         "text": "From This Feature U can chat with ppls Via ur Assistant Bot.\n[More info](https://github.com/Ho3einX/HaikX/tree/main/documentation)",
         "buttons": [
             [
-                Button.inline("Cʜᴀᴛ Bᴏᴛ  Oɴ", data="onchbot"),
-                Button.inline("Cʜᴀᴛ Bᴏᴛ  Oғғ", data="ofchbot"),
+                Button.inline(tr("s_callbackstuffs_27"), data="onchbot"),
+                Button.inline(tr("s_callbackstuffs_28"), data="ofchbot"),
             ],
             [
                 Button.inline("Bᴏᴛ Wᴇʟᴄᴏᴍᴇ", data="bwel"),
-                Button.inline("Bᴏᴛ Wᴇʟᴄᴏᴍᴇ Mᴇᴅɪᴀ", data="botmew"),
+                Button.inline(tr("s_callbackstuffs_29"), data="botmew"),
             ],
-            [Button.inline("Bᴏᴛ Iɴғᴏ Tᴇxᴛ", data="botinfe")],
-            [Button.inline("Fᴏʀᴄᴇ Sᴜʙsᴄʀɪʙᴇ", data="pmfs")],
-            [Button.inline("« Bᴀᴄᴋ", data="setter")],
+            [Button.inline(tr("s_callbackstuffs_30"), data="botinfe")],
+            [Button.inline(tr("s_callbackstuffs_31"), data="pmfs")],
+            [Button.inline(tr("ui_back"), data="setter")],
         ],
     },
     "vcb": {
         "text": "From This Feature U can play songs in group voice chat\n\n[moreinfo](https://github.com/Ho3einX/HaikX/tree/main/documentation)",
         "buttons": [
-            [Button.inline("VC Sᴇssɪᴏɴ", data="abs_vcs")],
-            [Button.inline("« Bᴀᴄᴋ", data="setter")],
+            [Button.inline(tr("s_callbackstuffs_32"), data="abs_vcs")],
+            [Button.inline(tr("ui_back"), data="setter")],
         ],
     },
     "oofdm": {
         "text": "About [Dual Mode](https://github.com/Ho3einX/HaikX/tree/main/documentation)",
         "buttons": [
             [
-                Button.inline("Dᴜᴀʟ Mᴏᴅᴇ Oɴ", "dmof"),
-                Button.inline("Dᴜᴀʟ Mᴏᴅᴇ Oғғ", "dmof"),
+                Button.inline(tr("s_callbackstuffs_33"), "dmof"),
+                Button.inline(tr("s_callbackstuffs_34"), "dmof"),
             ],
-            [Button.inline("Dᴜᴀʟ Mᴏᴅᴇ Hɴᴅʟʀ", "dmhn")],
-            [Button.inline("« Back", data="cbs_otvars")],
+            [Button.inline(tr("s_callbackstuffs_35"), "dmhn")],
+            [Button.inline(tr("s_callbackstuffs_10"), data="cbs_otvars")],
         ],
     },
     "apiset": {
         "text": get_string("ast_1"),
         "buttons": [
-            [Button.inline("Remove.bg API", data="abs_rmbg")],
-            [Button.inline("DEEP API", data="abs_dapi")],
-            [Button.inline("OCR API", data="abs_oapi")],
-            [Button.inline("« Back", data="setter")],
+            [Button.inline(tr("s_callbackstuffs_36"), data="abs_rmbg")],
+            [Button.inline(tr("s_callbackstuffs_37"), data="abs_dapi")],
+            [Button.inline(tr("s_callbackstuffs_38"), data="abs_oapi")],
+            [Button.inline(tr("s_callbackstuffs_10"), data="setter")],
         ],
     },
 }
@@ -180,50 +181,50 @@ _buttons = {
 _convo = {
     "rmbg": {
         "var": "RMBG_API",
-        "name": "Remove.bg API Key",
+        "name": tr("s_callbackstuffs_96"),
         "text": get_string("ast_2"),
         "back": "cbs_apiset",
     },
     "dapi": {
         "var": "DEEP_AI",
-        "name": "Deep AI Api Key",
-        "text": "Get Your Deep Api from deepai.org and send here.",
+        "name": tr("s_callbackstuffs_97"),
+        "text": tr("s_callbackstuffs_98"),
         "back": "cbs_apiset",
     },
     "oapi": {
         "var": "OCR_API",
-        "name": "Ocr Api Key",
-        "text": "Get Your OCR api from ocr.space and send that Here.",
+        "name": tr("s_callbackstuffs_99"),
+        "text": tr("s_callbackstuffs_100"),
         "back": "cbs_apiset",
     },
     "pmlgg": {
         "var": "PMLOGGROUP",
-        "name": "Pm Log Group",
-        "text": "Send chat id of chat which you want to save as Pm log Group.",
+        "name": tr("s_callbackstuffs_101"),
+        "text": tr("s_callbackstuffs_102"),
         "back": "pml",
     },
     "vcs": {
         "var": "VC_SESSION",
-        "name": "Vc Session",
-        "text": "**Vc session**\nEnter the New session u generated for vc bot.\n\nUse /cancel to terminate the operation.",
+        "name": tr("s_callbackstuffs_103"),
+        "text": tr("s_callbackstuffs_104"),
         "back": "cbs_vcb",
     },
     "settag": {
         "var": "TAG_LOG",
-        "name": "Tag Log Group",
-        "text": f"Make a group, add your assistant and make it admin.\nGet the `{HNDLR}id` of that group and send it here for tag logs.\n\nUse /cancel to cancel.",
+        "name": tr("s_callbackstuffs_105"),
+        "text": tr("s_callbackstuffs_106", p0=HNDLR),
         "back": "taglog",
     },
     "alvtx": {
         "var": "ALIVE_TEXT",
-        "name": "Alive Text",
-        "text": "**Alive Text**\nEnter the new alive text.\n\nUse /cancel to terminate the operation.",
+        "name": tr("s_callbackstuffs_107"),
+        "text": tr("s_callbackstuffs_108"),
         "back": "cbs_alvcstm",
     },
     "sfexf": {
         "var": "EXCLUDE_FED",
-        "name": "Excluded Fed",
-        "text": "Send the Fed IDs you want to exclude in the ban. Split by a space.\neg`id1 id2 id3`\nSet is as `None` if you dont want any.\nUse /cancel to go back.",
+        "name": tr("s_callbackstuffs_109"),
+        "text": tr("s_callbackstuffs_110"),
         "back": "cbs_sfban",
     },
 }
@@ -241,7 +242,7 @@ TOKEN_FILE = "assets/auths/auth_token.txt"
 async def send(eve):
     key, name = (eve.data_match.group(1)).decode("UTF-8").split("_")
     thumb = "assets/extras/inline.jpg"
-    await eve.answer("■ Sending ■")
+    await eve.answer(tr("s_callbackstuffs_39"))
     data = f"uh_{key}_"
     index = None
     if "|" in name:
@@ -260,7 +261,7 @@ async def send(eve):
             )
         ],
         [
-            Button.inline("« Bᴀᴄᴋ", data=data),
+            Button.inline(tr("ui_back"), data=data),
         ],
     ]
     try:
@@ -286,12 +287,12 @@ async def update(eve):
             heroku_applications = heroku.apps()
         except BaseException as er:
             LOGS.exception(er)
-            return await eve.edit("`Wrong HEROKU_API.`")
+            return await eve.edit(tr("s_callbackstuffs_40"))
         for app in heroku_applications:
             if app.name == app_name:
                 heroku_app = app
         if not heroku_app:
-            await eve.edit("`Wrong HEROKU_APP_NAME.`")
+            await eve.edit(tr("s_callbackstuffs_41"))
             repo.__del__()
             return
         await eve.edit(get_string("clst_1"))
@@ -309,10 +310,10 @@ async def update(eve):
         try:
             remote.push(refspec=f"HEAD:refs/heads/{ac_br}", force=True)
         except GitCommandError as error:
-            await eve.edit(f"`Here is the error log:\n{error}`")
+            await eve.edit(tr("s_callbackstuffs_42", p0=error))
             repo.__del__()
             return
-        await eve.edit("`Successfully Updated!\nRestarting, please wait...`")
+        await eve.edit(tr("s_callbackstuffs_43"))
     else:
         await eve.edit(get_string("clst_1"))
         call_back()
@@ -325,17 +326,17 @@ async def changes(okk):
     match = okk.data_match.group(1).decode("utf-8")
     await okk.answer(get_string("clst_3"))
     repo = Repo.init()
-    button = [[Button.inline("Update Now", data="updatenow")]]
+    button = [[Button.inline(tr("s_callbackstuffs_44"), data="updatenow")]]
     changelog, tl_chnglog = await gen_chlog(
         repo, f"HEAD..upstream/{repo.active_branch}"
     )
-    cli = "\n\nClick the below button to update!"
+    cli = tr("s_callbackstuffs_111")
     if not match:
         try:
             if len(tl_chnglog) > 700:
                 tl_chnglog = f"{tl_chnglog[:700]}..."
-                button.append([Button.inline("View Complete", "changesall")])
-            await okk.edit("• Writing Changelogs 📝 •")
+                button.append([Button.inline(tr("s_callbackstuffs_45"), "changesall")])
+            await okk.edit(tr("s_callbackstuffs_46"))
             img = await Carbon(
                 file_name="changelog",
                 code=tl_chnglog,
@@ -343,7 +344,7 @@ async def changes(okk):
                 language="md",
             )
             return await okk.edit(
-                f"**• HaikX Userbot •**{cli}", file=img, buttons=button
+                tr("s_callbackstuffs_47", p0=cli), file=img, buttons=button
             )
         except Exception as er:
             LOGS.exception(er)
@@ -381,7 +382,7 @@ async def _(e):
     with open(ok, "r") as hmm:
         _, data = await get_paste(hmm.read())
     if not data.get("link"):
-        return await e.answer((data.get("error") or "Paste failed")[:200], alert=True)
+        return await e.answer((data.get("error") or tr("s_callbackstuffs_165"))[:200], alert=True)
     link, raw = data["link"], data["raw"]
     if ok.startswith("addons"):
         key = "Addons"
@@ -396,7 +397,7 @@ async def _(e):
         "",
         buttons=[
             [Button.url("Lɪɴᴋ", link), Button.url("Rᴀᴡ", raw)],
-            [Button.inline("« Bᴀᴄᴋ", data=data)],
+            [Button.inline(tr("ui_back"), data=data)],
         ],
     )
 
@@ -428,12 +429,12 @@ async def convo_handler(event: events.CallbackQuery):
             pass
         if themssg == "/cancel":
             return await conv.send_message(
-                "Cancelled!!",
+                tr("ui_cancelled"),
                 buttons=get_back_button(back),
             )
         await setit(event, get_["var"], themssg)
         await conv.send_message(
-            f"{get_['name']} changed to `{themssg}`",
+            tr("s_callbackstuffs_126", p0=get_['name'], p1=themssg),
             buttons=get_back_button(back),
         )
 
@@ -443,17 +444,17 @@ async def _(e):
     if not e.is_private:
         return
     url = GDrive._create_token_file()
-    await e.edit("Go to the below link and send the code!")
+    await e.edit(tr("s_callbackstuffs_48"))
     async with asst.conversation(e.sender_id) as conv:
         await conv.send_message(url)
         code = await conv.get_response()
         if GDrive._create_token_file(code=code.text):
             await conv.send_message(
-                "`Success!\nYou are all set to use Google Drive with HaikX Userbot.`",
-                buttons=Button.inline("Main Menu", data="setter"),
+                tr("s_callbackstuffs_149"),
+                buttons=Button.inline(tr("s_callbackstuffs_49"), data="setter"),
             )
         else:
-            await conv.send_message("Wrong code! Click authorise again.")
+            await conv.send_message(tr("s_callbackstuffs_150"))
 
 
 @callback("folderid", owner=True, func=lambda x: x.is_private)
@@ -461,12 +462,7 @@ async def _(e):
     if not e.is_private:
         return
     msg = (
-        "Send your FOLDER ID\n\n"
-        + "For FOLDER ID:\n"
-        + "1. Open Google Drive App.\n"
-        + "2. Create Folder.\n"
-        + "3. Make that folder public.\n"
-        + "4. Send link of that folder."
+        tr("s_callbackstuffs_112")
     )
     await e.delete()
     async with asst.conversation(e.sender_id, timeout=150) as conv:
@@ -477,7 +473,7 @@ async def _(e):
             id = id.split("?id=")[-1]
         kvdb.set_key("GDRIVE_FOLDER_ID", id)
         await repl.reply(
-            "`Success.`",
+            tr("s_callbackstuffs_50"),
             buttons=get_back_button("gdrive"),
         )
 
@@ -487,13 +483,13 @@ async def _(e):
     if not e.is_private:
         return
     await e.edit(
-        "Click Authorise and send the code.\n\nYou can use your own CLIENT ID and SECRET by [this](https://github.com/Ho3einX/HaikX/tree/main/documentation)",
+        tr("s_callbackstuffs_51"),
         buttons=[
             [
-                Button.inline("Folder ID", data="folderid"),
-                Button.inline("Authorise", data="authorise"),
+                Button.inline(tr("s_callbackstuffs_52"), data="folderid"),
+                Button.inline(tr("s_callbackstuffs_53"), data="authorise"),
             ],
-            [Button.inline("« Back", data="cbs_otvars")],
+            [Button.inline(tr("s_callbackstuffs_10"), data="cbs_otvars")],
         ],
         link_preview=False,
     )
@@ -507,7 +503,7 @@ async def rhwhe(e):
     else:
         kvdb.set_key("DUAL_MODE", "True")
         key = "On"
-    Msg = f"Dual Mode : {key}"
+    Msg = tr("s_callbackstuffs_113", p0=key)
     await e.edit(Msg, buttons=get_back_button("cbs_otvars"))
 
 
@@ -516,29 +512,29 @@ async def hndlrr(event):
     await event.delete()
     pru = event.sender_id
     var = "DUAL_HNDLR"
-    name = "Dual Handler"
+    name = tr("s_callbackstuffs_114")
     CH = kvdb.get_key(var) or "/"
     async with event.client.conversation(pru) as conv:
         await conv.send_message(
-            f"Send The Symbol Which u want as Handler/Trigger to use your Assistant bot\nUr Current Handler is [ `{CH}` ]\n\n use /cancel to cancel.",
+            tr("s_callbackstuffs_127", p0=CH),
         )
         response = conv.wait_event(events.NewMessage(chats=pru))
         response = await response
         themssg = response.message.message
         if themssg == "/cancel":
             await conv.send_message(
-                "Cancelled!!",
+                tr("ui_cancelled"),
                 buttons=get_back_button("cbs_otvars"),
             )
         elif len(themssg) > 1:
             await conv.send_message(
-                "Incorrect Handler",
+                tr("s_callbackstuffs_152"),
                 buttons=get_back_button("cbs_otvars"),
             )
         else:
             await setit(event, var, themssg)
             await conv.send_message(
-                f"{name} changed to {themssg}",
+                tr("s_callbackstuffs_153", p0=name, p1=themssg),
                 buttons=get_back_button("cbs_otvars"),
             )
 
@@ -548,26 +544,26 @@ async def emoji(event):
     await event.delete()
     pru = event.sender_id
     var = "EMOJI_IN_HELP"
-    name = f"Emoji in `{HNDLR}help` menu"
+    name = tr("s_callbackstuffs_115", p0=HNDLR)
     async with event.client.conversation(pru) as conv:
-        await conv.send_message("Send emoji u want to set 🙃.\n\nUse /cancel to cancel.")
+        await conv.send_message(tr("s_callbackstuffs_128"))
         response = conv.wait_event(events.NewMessage(chats=pru))
         response = await response
         themssg = response.message.message
         if themssg == "/cancel":
             await conv.send_message(
-                "Cancelled!!",
+                tr("ui_cancelled"),
                 buttons=get_back_button("cbs_otvars"),
             )
         elif themssg.startswith(("/", HNDLR)):
             await conv.send_message(
-                "Incorrect Emoji",
+                tr("s_callbackstuffs_154"),
                 buttons=get_back_button("cbs_otvars"),
             )
         else:
             await setit(event, var, themssg)
             await conv.send_message(
-                f"{name} changed to {themssg}\n",
+                tr("s_callbackstuffs_155", p0=name, p1=themssg),
                 buttons=get_back_button("cbs_otvars"),
             )
 
@@ -577,28 +573,28 @@ async def pluginch(event):
     await event.delete()
     pru = event.sender_id
     var = "PLUGIN_CHANNEL"
-    name = "Plugin Channel"
+    name = tr("s_callbackstuffs_116")
     async with event.client.conversation(pru) as conv:
         await conv.send_message(
-            "Send id or username of a channel from where u want to install all plugins\n\nOur Channel~ HaikX\n\nUse /cancel to cancel.",
+            tr("s_callbackstuffs_129"),
         )
         response = conv.wait_event(events.NewMessage(chats=pru))
         response = await response
         themssg = response.message.message
         if themssg == "/cancel":
             await conv.send_message(
-                "Cancelled!!",
+                tr("ui_cancelled"),
                 buttons=get_back_button("cbs_otvars"),
             )
         elif themssg.startswith(("/", HNDLR)):
             await conv.send_message(
-                "Incorrect channel",
+                tr("s_callbackstuffs_156"),
                 buttons=get_back_button("cbs_otvars"),
             )
         else:
             await setit(event, var, themssg)
             await conv.send_message(
-                f"{name} changed to {themssg}\n After Setting All Things Do Restart",
+                tr("s_callbackstuffs_157", p0=name, p1=themssg),
                 buttons=get_back_button("cbs_otvars"),
             )
 
@@ -608,33 +604,33 @@ async def hndlrr(event):
     await event.delete()
     pru = event.sender_id
     var = "HNDLR"
-    name = "Handler/ Trigger"
+    name = tr("s_callbackstuffs_117")
     async with event.client.conversation(pru) as conv:
         await conv.send_message(
-            f"Send The Symbol Which u want as Handler/Trigger to use bot\nUr Current Handler is [ `{HNDLR}` ]\n\n use /cancel to cancel.",
+            tr("s_callbackstuffs_130", p0=HNDLR),
         )
         response = conv.wait_event(events.NewMessage(chats=pru))
         response = await response
         themssg = response.message.message
         if themssg == "/cancel":
             await conv.send_message(
-                "Cancelled!!",
+                tr("ui_cancelled"),
                 buttons=get_back_button("cbs_otvars"),
             )
         elif len(themssg) > 1:
             await conv.send_message(
-                "Incorrect Handler",
+                tr("s_callbackstuffs_158"),
                 buttons=get_back_button("cbs_otvars"),
             )
         elif themssg.startswith(("/", "#", "@")):
             await conv.send_message(
-                "This cannot be used as handler",
+                tr("s_callbackstuffs_166"),
                 buttons=get_back_button("cbs_otvars"),
             )
         else:
             await setit(event, var, themssg)
             await conv.send_message(
-                f"{name} changed to {themssg}",
+                tr("s_callbackstuffs_167", p0=name, p1=themssg),
                 buttons=get_back_button("cbs_otvars"),
             )
 
@@ -644,10 +640,10 @@ async def hndlrr(event):
     await event.delete()
     pru = event.sender_id
     var = "SUDO_HNDLR"
-    name = "Sudo Handler"
+    name = tr("s_callbackstuffs_118")
     async with event.client.conversation(pru) as conv:
         await conv.send_message(
-            "Send The Symbol Which u want as Sudo Handler/Trigger to use bot\n\n use /cancel to cancel."
+            tr("s_callbackstuffs_131")
         )
 
         response = conv.wait_event(events.NewMessage(chats=pru))
@@ -655,23 +651,23 @@ async def hndlrr(event):
         themssg = response.message.message
         if themssg == "/cancel":
             await conv.send_message(
-                "Cancelled!!",
+                tr("ui_cancelled"),
                 buttons=get_back_button("cbs_otvars"),
             )
         elif len(themssg) > 1:
             await conv.send_message(
-                "Incorrect Handler",
+                tr("s_callbackstuffs_159"),
                 buttons=get_back_button("cbs_otvars"),
             )
         elif themssg.startswith(("/", "#", "@")):
             await conv.send_message(
-                "This cannot be used as handler",
+                tr("s_callbackstuffs_168"),
                 buttons=get_back_button("cbs_otvars"),
             )
         else:
             await setit(event, var, themssg)
             await conv.send_message(
-                f"{name} changed to {themssg}",
+                tr("s_callbackstuffs_169", p0=name, p1=themssg),
                 buttons=get_back_button("cbs_otvars"),
             )
 
@@ -679,12 +675,12 @@ async def hndlrr(event):
 @callback("taglog", owner=True)
 async def tagloggrr(e):
     BUTTON = [
-        [Button.inline("SET TAG LOG", data="abs_settag")],
-        [Button.inline("DELETE TAG LOG", data="deltag")],
+        [Button.inline(tr("s_callbackstuffs_54"), data="abs_settag")],
+        [Button.inline(tr("s_callbackstuffs_55"), data="deltag")],
         get_back_button("cbs_otvars"),
     ]
     await e.edit(
-        "Choose Options",
+        tr("s_callbackstuffs_56"),
         buttons=BUTTON,
     )
 
@@ -692,22 +688,22 @@ async def tagloggrr(e):
 @callback("deltag", owner=True)
 async def _(e):
     kvdb.del_key("TAG_LOG")
-    await e.answer("Done!!! Tag Logger has been turned Off")
+    await e.answer(tr("s_callbackstuffs_57"))
 
 
 @callback("eaddon", owner=True)
 async def pmset(event):
     BT = (
-        [Button.inline("Aᴅᴅᴏɴs  Oғғ", data="edof")]
+        [Button.inline(tr("s_callbackstuffs_58"), data="edof")]
         if kvdb.get_key("ADDONS")
-        else [Button.inline("Aᴅᴅᴏɴs  Oɴ", data="edon")]
+        else [Button.inline(tr("s_callbackstuffs_59"), data="edon")]
     )
 
     await event.edit(
-        "ADDONS~ Extra Plugins:",
+        tr("s_callbackstuffs_60"),
         buttons=[
             BT,
-            [Button.inline("« Bᴀᴄᴋ", data="cbs_otvars")],
+            [Button.inline(tr("ui_back"), data="cbs_otvars")],
         ],
     )
 
@@ -717,7 +713,7 @@ async def eddon(event):
     var = "ADDONS"
     await setit(event, var, "True")
     await event.edit(
-        "Done! ADDONS has been turned on!!\n\n After Setting All Things Do Restart",
+        tr("s_callbackstuffs_61"),
         buttons=get_back_button("eaddon"),
     )
 
@@ -726,7 +722,7 @@ async def eddon(event):
 async def eddof(event):
     kvdb.set_key("ADDONS", "False")
     await event.edit(
-        "Done! ADDONS has been turned off!! After Setting All Things Do Restart",
+        tr("s_callbackstuffs_62"),
         buttons=get_back_button("eaddon"),
     )
 
@@ -734,16 +730,16 @@ async def eddof(event):
 @callback("sudo", owner=True)
 async def pmset(event):
     BT = (
-        [Button.inline("Sᴜᴅᴏ Mᴏᴅᴇ  Oғғ", data="ofsudo")]
+        [Button.inline(tr("s_callbackstuffs_63"), data="ofsudo")]
         if kvdb.get_key("SUDO")
-        else [Button.inline("Sᴜᴅᴏ Mᴏᴅᴇ  Oɴ", data="onsudo")]
+        else [Button.inline(tr("s_callbackstuffs_64"), data="onsudo")]
     )
 
     await event.edit(
-        f"SUDO MODE ~ Some peoples can use ur Bot which u selected. To know More use `{HNDLR}help sudo`",
+        tr("s_callbackstuffs_65", p0=HNDLR),
         buttons=[
             BT,
-            [Button.inline("« Bᴀᴄᴋ", data="cbs_otvars")],
+            [Button.inline(tr("ui_back"), data="cbs_otvars")],
         ],
     )
 
@@ -753,7 +749,7 @@ async def eddon(event):
     var = "SUDO"
     await setit(event, var, "True")
     await event.edit(
-        "Done! SUDO MODE has been turned on!!\n\n After Setting All Things Do Restart",
+        tr("s_callbackstuffs_66"),
         buttons=get_back_button("sudo"),
     )
 
@@ -763,7 +759,7 @@ async def eddof(event):
     var = "SUDO"
     await setit(event, var, "False")
     await event.edit(
-        "Done! SUDO MODE has been turned off!! After Setting All Things Do Restart",
+        tr("s_callbackstuffs_67"),
         buttons=get_back_button("sudo"),
     )
 
@@ -771,24 +767,24 @@ async def eddof(event):
 @callback("sfgrp", owner=True)
 async def sfgrp(event):
     await event.delete()
-    name = "FBan Group ID"
+    name = tr("s_callbackstuffs_119")
     var = "FBAN_GROUP_ID"
     pru = event.sender_id
     async with asst.conversation(pru) as conv:
         await conv.send_message(
-            f"Make a group, add @MissRose_Bot, send `{HNDLR}id`, copy that and send it here.\nUse /cancel to go back.",
+            tr("s_callbackstuffs_132", p0=HNDLR),
         )
         response = conv.wait_event(events.NewMessage(chats=pru))
         response = await response
         themssg = response.message.message
         if themssg == "/cancel":
             return await conv.send_message(
-                "Cancelled!!",
+                tr("ui_cancelled"),
                 buttons=get_back_button("cbs_sfban"),
             )
         await setit(event, var, themssg)
         await conv.send_message(
-            f"{name} changed to {themssg}",
+            tr("s_callbackstuffs_133", p0=name, p1=themssg),
             buttons=get_back_button("cbs_sfban"),
         )
 
@@ -798,17 +794,17 @@ async def media(event):
     await event.delete()
     pru = event.sender_id
     var = "ALIVE_PIC"
-    name = "Alive Media"
+    name = tr("s_callbackstuffs_120")
     async with event.client.conversation(pru) as conv:
         await conv.send_message(
-            "**Alive Media**\nSend me a pic/gif/media to set as alive media.\n\nUse /cancel to terminate the operation.",
+            tr("s_callbackstuffs_134"),
         )
         response = await conv.get_response()
         try:
             themssg = response.message
             if themssg == "/cancel":
                 return await conv.send_message(
-                    "Operation cancelled!!",
+                    tr("s_callbackstuffs_160"),
                     buttons=get_back_button("cbs_alvcstm"),
                 )
         except BaseException as er:
@@ -834,7 +830,7 @@ async def media(event):
                 )
         await setit(event, var, url)
         await conv.send_message(
-            f"{name} has been set.",
+            tr("s_callbackstuffs_135", p0=name),
             buttons=get_back_button("cbs_alvcstm"),
         )
 
@@ -859,8 +855,8 @@ async def inl_on(event):
     var = "INLINE_PM"
     await setit(event, var, "True")
     await event.edit(
-        "Done!! PMPermit type has been set to inline!",
-        buttons=[[Button.inline("« Bᴀᴄᴋ", data="cbs_pmtype")]],
+        tr("s_callbackstuffs_68"),
+        buttons=[[Button.inline(tr("ui_back"), data="cbs_pmtype")]],
     )
 
 
@@ -869,8 +865,8 @@ async def inl_on(event):
     var = "INLINE_PM"
     await setit(event, var, "False")
     await event.edit(
-        "Done!! PMPermit type has been set to normal!",
-        buttons=[[Button.inline("« Bᴀᴄᴋ", data="cbs_pmtype")]],
+        tr("s_callbackstuffs_69"),
+        buttons=[[Button.inline(tr("ui_back"), data="cbs_pmtype")]],
     )
 
 
@@ -879,27 +875,27 @@ async def name(event):
     await event.delete()
     pru = event.sender_id
     var = "PM_TEXT"
-    name = "PM Text"
+    name = tr("s_callbackstuffs_121")
     async with event.client.conversation(pru) as conv:
         await conv.send_message(
-            "**PM Text**\nEnter the new Pmpermit text.\n\nu can use `{name}` `{fullname}` `{count}` `{mention}` `{username}` to get this from user Too\n\nUse /cancel to terminate the operation.",
+            tr("s_callbackstuffs_136"),
         )
         response = conv.wait_event(events.NewMessage(chats=pru))
         response = await response
         themssg = response.message.message
         if themssg == "/cancel":
             return await conv.send_message(
-                "Cancelled!!",
+                tr("ui_cancelled"),
                 buttons=get_back_button("cbs_pmcstm"),
             )
         if len(themssg) > 4090:
             return await conv.send_message(
-                "Message too long!\nGive a shorter message please!!",
+                tr("s_callbackstuffs_151"),
                 buttons=get_back_button("cbs_pmcstm"),
             )
         await setit(event, var, themssg)
         await conv.send_message(
-            f"{name} changed to {themssg}\n\nAfter Setting All Things Do restart",
+            tr("s_callbackstuffs_137", p0=name, p1=themssg),
             buttons=get_back_button("cbs_pmcstm"),
         )
 
@@ -909,9 +905,9 @@ async def name(event):
     m = range(1, 10)
     tultd = [Button.inline(f"{x}", data=f"wrns_{x}") for x in m]
     lst = list(zip(tultd[::3], tultd[1::3], tultd[2::3]))
-    lst.append([Button.inline("« Bᴀᴄᴋ", data="cbs_pmcstm")])
+    lst.append([Button.inline(tr("ui_back"), data="cbs_pmcstm")])
     await event.edit(
-        "Select the number of warnings for a user before getting blocked in PMs.",
+        tr("s_callbackstuffs_70"),
         buttons=lst,
     )
 
@@ -921,12 +917,12 @@ async def set_wrns(event):
     value = int(event.data_match.group(1).decode("UTF-8"))
     if dn := kvdb.set_key("PMWARNS", value):
         await event.edit(
-            f"PM Warns Set to {value}.\nNew users will have {value} chances in PMs before getting banned.",
+            tr("s_callbackstuffs_71", p0=value, p1=value),
             buttons=get_back_button("cbs_pmcstm"),
         )
     else:
         await event.edit(
-            f"Something went wrong, please check your {HNDLR}logs!",
+            tr("s_callbackstuffs_72", p0=HNDLR),
             buttons=get_back_button("cbs_pmcstm"),
         )
 
@@ -936,17 +932,17 @@ async def media(event):
     await event.delete()
     pru = event.sender_id
     var = "PMPIC"
-    name = "PM Media"
+    name = tr("s_callbackstuffs_122")
     async with event.client.conversation(pru) as conv:
         await conv.send_message(
-            "**PM Media**\nSend me a pic/gif/sticker/link  to set as pmpermit media.\n\nUse /cancel to terminate the operation.",
+            tr("s_callbackstuffs_138"),
         )
         response = await conv.get_response()
         try:
             themssg = response.message
             if themssg == "/cancel":
                 return await conv.send_message(
-                    "Operation cancelled!!",
+                    tr("s_callbackstuffs_161"),
                     buttons=get_back_button("cbs_pmcstm"),
                 )
         except BaseException as er:
@@ -972,7 +968,7 @@ async def media(event):
                 )
         await setit(event, var, url)
         await conv.send_message(
-            f"{name} has been set.",
+            tr("s_callbackstuffs_139", p0=name),
             buttons=get_back_button("cbs_pmcstm"),
         )
 
@@ -997,8 +993,8 @@ async def apon(event):
     var = "AUTOAPPROVE"
     await setit(event, var, "True")
     await event.edit(
-        "Done!! AUTOAPPROVE  Started!!",
-        buttons=[[Button.inline("« Bᴀᴄᴋ", data="cbs_apauto")]],
+        tr("s_callbackstuffs_73"),
+        buttons=[[Button.inline(tr("ui_back"), data="cbs_apauto")]],
     )
 
 
@@ -1007,8 +1003,8 @@ async def apof(event):
     try:
         kvdb.set_key("AUTOAPPROVE", "False")
         return await event.edit(
-            "Done! AUTOAPPROVE Stopped!!",
-            buttons=[[Button.inline("« Bᴀᴄᴋ", data="cbs_apauto")]],
+            tr("s_callbackstuffs_74"),
+            buttons=[[Button.inline(tr("ui_back"), data="cbs_apauto")]],
         )
     except BaseException as er:
         LOGS.exception(er)
@@ -1021,17 +1017,17 @@ async def apof(event):
 @callback("pml", owner=True)
 async def l_vcs(event):
     BT = (
-        [Button.inline("PMLOGGER OFF", data="pmlogof")]
+        [Button.inline(tr("s_callbackstuffs_75"), data="pmlogof")]
         if kvdb.get_key("PMLOG")
-        else [Button.inline("PMLOGGER ON", data="pmlog")]
+        else [Button.inline(tr("s_callbackstuffs_76"), data="pmlog")]
     )
 
     await event.edit(
-        "PMLOGGER This Will Forward Ur Pm to Ur Private Group -",
+        tr("s_callbackstuffs_77"),
         buttons=[
             BT,
-            [Button.inline("PᴍLᴏɢɢᴇʀ Gʀᴏᴜᴘ", "abs_pmlgg")],
-            [Button.inline("« Bᴀᴄᴋ", data="cbs_pmcstm")],
+            [Button.inline(tr("s_callbackstuffs_78"), "abs_pmlgg")],
+            [Button.inline(tr("ui_back"), data="cbs_pmcstm")],
         ],
     )
 
@@ -1040,8 +1036,8 @@ async def l_vcs(event):
 async def pmlog(event):
     await setit(event, "PMLOG", "True")
     await event.edit(
-        "Done!! PMLOGGER  Started!!",
-        buttons=[[Button.inline("« Bᴀᴄᴋ", data="pml")]],
+        tr("s_callbackstuffs_79"),
+        buttons=[[Button.inline(tr("ui_back"), data="pml")]],
     )
 
 
@@ -1050,8 +1046,8 @@ async def pmlogof(event):
     try:
         kvdb.del_key("PMLOG")
         return await event.edit(
-            "Done! PMLOGGER Stopped!!",
-            buttons=[[Button.inline("« Bᴀᴄᴋ", data="pml")]],
+            tr("s_callbackstuffs_80"),
+            buttons=[[Button.inline(tr("ui_back"), data="pml")]],
         )
     except BaseException as er:
         LOGS.exception(er)
@@ -1066,8 +1062,8 @@ async def pmonn(event):
     var = "PMSETTING"
     await setit(event, var, "True")
     await event.edit(
-        "Done! PMPermit has been turned on!!",
-        buttons=[[Button.inline("« Bᴀᴄᴋ", data="cbs_ppmset")]],
+        tr("s_callbackstuffs_81"),
+        buttons=[[Button.inline(tr("ui_back"), data="cbs_ppmset")]],
     )
 
 
@@ -1076,37 +1072,37 @@ async def pmofff(event):
     var = "PMSETTING"
     await setit(event, var, "False")
     await event.edit(
-        "Done! PMPermit has been turned off!!",
-        buttons=[[Button.inline("« Bᴀᴄᴋ", data="cbs_ppmset")]],
+        tr("s_callbackstuffs_82"),
+        buttons=[[Button.inline(tr("ui_back"), data="cbs_ppmset")]],
     )
 
 
 @callback("botmew", owner=True)
 async def hhh(e):
     async with e.client.conversation(e.chat_id) as conv:
-        await conv.send_message("Send Any Media to keep at your Bot's welcome ")
+        await conv.send_message(tr("s_callbackstuffs_140"))
         msg = await conv.get_response()
         if not msg.media or msg.text.startswith("/"):
             return await conv.send_message(
-                "Terminated!", buttons=get_back_button("cbs_chatbot")
+                tr("ui_cancelled"), buttons=get_back_button("cbs_chatbot")
             )
         kvdb.set_key("STARTMEDIA", msg.file.id)
-        await conv.send_message("Done!", buttons=get_back_button("cbs_chatbot"))
+        await conv.send_message(tr("ui_done"), buttons=get_back_button("cbs_chatbot"))
 
 
 @callback("botinfe", owner=True)
 async def hhh(e):
     async with e.client.conversation(e.chat_id) as conv:
         await conv.send_message(
-            "Send message to set to Display, when user Press Info button in Bot Welcome!\n\nsend `False` to completely remove that button.."
+            tr("s_callbackstuffs_141")
         )
         msg = await conv.get_response()
         if msg.media or msg.text.startswith("/"):
             return await conv.send_message(
-                "Terminated!", buttons=get_back_button("cbs_chatbot")
+                tr("ui_cancelled"), buttons=get_back_button("cbs_chatbot")
             )
         kvdb.set_key("BOT_INFO_START", msg.text)
-        await conv.send_message("Done!", buttons=get_back_button("cbs_chatbot"))
+        await conv.send_message(tr("ui_done"), buttons=get_back_button("cbs_chatbot"))
 
 
 @callback("pmfs", owner=True)
@@ -1115,22 +1111,22 @@ async def heheh(event):
     err = ""
     async with event.client.conversation(event.chat_id) as conv:
         await conv.send_message(
-            "• Send The Chat Id(s), which you want user to Join Before using Chat/Pm Bot\n\n• Send /clear to disable PmBot Force sub..\n• • Send /cancel to stop this process.."
+            tr("s_callbackstuffs_142")
         )
         await conv.send_message(
-            "Example : \n`-1001234567\n-100778888`\n\nFor Multiple Chat(s)."
+            tr("s_callbackstuffs_143")
         )
         try:
             msg = await conv.get_response()
         except AsyncTimeOut:
-            return await conv.send_message("**• TimeUp!**\nStart from /start back.")
+            return await conv.send_message(tr("s_callbackstuffs_162"))
         if not msg.text or msg.text.startswith("/"):
-            timyork = "Cancelled!"
+            timyork = tr("ui_cancelled")
             if msg.text == "/clear":
                 kvdb.del_key("PMBOT_FSUB")
-                timyork = "Done! Force Subscribe Stopped\nRestart your Bot!"
+                timyork = tr("s_callbackstuffs_123")
             return await conv.send_message(
-                "Cancelled!", buttons=get_back_button("cbs_chatbot")
+                tr("ui_cancelled"), buttons=get_back_button("cbs_chatbot")
             )
         for chat in msg.message.split("\n"):
             if chat.startswith("-") or chat.isdigit():
@@ -1144,7 +1140,7 @@ async def heheh(event):
             return await conv.send_message(err)
         kvdb.set_key("PMBOT_FSUB", str(Ll))
         await conv.send_message(
-            "Done!\nRestart Your Bot.", buttons=get_back_button("cbs_chatbot")
+            tr("s_callbackstuffs_144"), buttons=get_back_button("cbs_chatbot")
         )
 
 
@@ -1153,22 +1149,22 @@ async def name(event):
     await event.delete()
     pru = event.sender_id
     var = "STARTMSG"
-    name = "Bot Welcome Message:"
+    name = tr("s_callbackstuffs_124")
     async with event.client.conversation(pru) as conv:
         await conv.send_message(
-            "**BOT WELCOME MSG**\nEnter the msg which u want to show when someone start your assistant Bot.\nYou Can use `{me}` , `{mention}` Parameters Too\nUse /cancel to terminate the operation.",
+            tr("s_callbackstuffs_145"),
         )
         response = conv.wait_event(events.NewMessage(chats=pru))
         response = await response
         themssg = response.message.message
         if themssg == "/cancel":
             return await conv.send_message(
-                "Cancelled!!",
+                tr("ui_cancelled"),
                 buttons=get_back_button("cbs_chatbot"),
             )
         await setit(event, var, themssg)
         await conv.send_message(
-            f"{name} changed to {themssg}",
+            tr("s_callbackstuffs_146", p0=name, p1=themssg),
             buttons=get_back_button("cbs_chatbot"),
         )
 
@@ -1184,8 +1180,8 @@ async def chon(event):
         for i, e in AST_PLUGINS["pmbot"]:
             event.client.add_event_handler(i, events.NewMessage(**e))
     await event.edit(
-        "Done! Now u Can Chat With People Via This Bot",
-        buttons=[Button.inline("« Bᴀᴄᴋ", data="cbs_chatbot")],
+        tr("s_callbackstuffs_83"),
+        buttons=[Button.inline(tr("ui_back"), data="cbs_chatbot")],
     )
 
 
@@ -1197,8 +1193,8 @@ async def chon(event):
         for i, e in AST_PLUGINS["pmbot"]:
             event.client.remove_event_handler(i)
     await event.edit(
-        "Done! Chat People Via This Bot Stopped.",
-        buttons=[Button.inline("« Bᴀᴄᴋ", data="cbs_chatbot")],
+        tr("s_callbackstuffs_84"),
+        buttons=[Button.inline(tr("ui_back"), data="cbs_chatbot")],
     )
 
 
@@ -1207,17 +1203,17 @@ async def media(event):
     await event.delete()
     pru = event.sender_id
     var = "INLINE_PIC"
-    name = "Inline Media"
+    name = tr("s_callbackstuffs_125")
     async with event.client.conversation(pru) as conv:
         await conv.send_message(
-            "**Inline Media**\nSend me a pic/gif/ or link  to set as inline media.\n\nUse /cancel to terminate the operation.",
+            tr("s_callbackstuffs_147"),
         )
         response = await conv.get_response()
         try:
             themssg = response.message
             if themssg == "/cancel":
                 return await conv.send_message(
-                    "Operation cancelled!!",
+                    tr("s_callbackstuffs_164"),
                     buttons=get_back_button("setter"),
                 )
         except BaseException as er:
@@ -1241,7 +1237,7 @@ async def media(event):
                 )
         await setit(event, var, url)
         await conv.send_message(
-            f"{name} has been set.",
+            tr("s_callbackstuffs_148", p0=name),
             buttons=get_back_button("setter"),
         )
 
@@ -1254,8 +1250,8 @@ async def fdroid_dler(event):
     uri = event.data_match.group(1).decode("utf-8")
     if FD_MEDIA.get(uri):
         return await event.edit(file=FD_MEDIA[uri])
-    await event.answer("• Starting Download •", alert=True)
-    await event.edit("• Downloading.. •")
+    await event.answer(tr("s_callbackstuffs_85"), alert=True)
+    await event.edit(tr("s_callbackstuffs_86"))
     URL = f"https://f-droid.org/packages/{uri}"
     conte = await async_searcher(URL, re_content=True)
     BSC = bs(conte, "html.parser", from_encoding="utf-8")
@@ -1284,7 +1280,7 @@ async def fdroid_dler(event):
     n_file = await event.client.fast_uploader(
         file, show_progress=True, event=event, message="Uploading...", to_delete=True
     )
-    buttons = Button.switch_inline("Search Back", query="fdroid", same_peer=True)
+    buttons = Button.switch_inline(tr("s_callbackstuffs_87"), query="fdroid", same_peer=True)
     try:
         msg = await event.edit(
             f"**• [{title}]({URL}) •**", file=n_file, thumb=thumb, buttons=buttons
@@ -1303,7 +1299,7 @@ async def fdroid_dler(event):
         except Exception as er:
             os.remove(thumb)
             LOGS.exception(er)
-            return await event.edit(f"**ERROR**: `{er}`", buttons=buttons)
+            return await event.edit(tr("s_callbackstuffs_88", p0=er), buttons=buttons)
     if msg and hasattr(msg, "media"):
         FD_MEDIA.update({uri: msg.media})
     os.remove(thumb)

@@ -1,19 +1,9 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import tr
+from haikx.localization import get_help
 
-• `{i}poll <question> ; <option> ; <option>`
-    Get the Anonymous Poll with Given Options
-
-• `{i}poll <question> ; <option> ; <option> | <type>`
-    Get the poll specified with desired type!
-    type should be any of  `public`,  `multiple` or `quiz`
-
-• `{i}poll <question> ; <option> ; <option> | quiz_<answerno>`
-    Get the quiz poll where answerno is the number of option which is correct
-
-"""
+__doc__ = get_help("polls")
 from telethon.tl.types import InputMediaPoll, Poll, PollAnswer, TextWithEntities
 
 from .. import get_string, haikx_cmd
@@ -24,12 +14,12 @@ from .. import get_string, haikx_cmd
 )
 async def uri_poll(e):
     if not e.client._bot and e.is_private:
-        return await e.eor("`Use this in Group/Channel.`", time=15)
+        return await e.eor(tr("s_polls_1"), time=15)
     match = e.pattern_match.group(1).strip()
     if not match:
-        return await e.eor("`Give Proper Input...`", time=5)
+        return await e.eor(tr("s_polls_2"), time=5)
     if ";" not in match:
-        return await e.eor("`Unable to Determine Options.`.", time=5)
+        return await e.eor(tr("s_polls_3"), time=5)
     ques = match.split(";")[0]
     option = match.split(";")[1::]
     publ = None
@@ -43,7 +33,7 @@ async def uri_poll(e):
             karzo = [int(ptype.split("_")[1]) - 1]  # 0-based index into the options
             ptype = ptype.split("_")[0]
         if ptype not in ["public", "quiz", "multiple"]:
-            return await e.eor("`Invalid Poll Type...`", time=5)
+            return await e.eor(tr("s_polls_4"), time=5)
         if ptype == "multiple":
             mpp = True
         elif ptype == "public":
@@ -51,7 +41,7 @@ async def uri_poll(e):
         elif ptype == "quiz":
             quizo = True
     if len(option) <= 1:
-        return await e.eor("`Options Should be More than 1..`", time=5)
+        return await e.eor(tr("s_polls_5"), time=5)
     m = await e.eor(get_string("com_1"))
     OUT = [PollAnswer(TextWithEntities(option[on], entities=[]), str(on).encode()) for on in range(len(option))]
     await e.respond(

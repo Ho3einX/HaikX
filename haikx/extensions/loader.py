@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 import contextlib
 import glob
 import os
@@ -57,7 +58,7 @@ class Loader:
                 modl = func(plugin)
             except ModuleNotFoundError as er:
                 modl = None
-                self._logger.error(f"{plugin}: '{er.name}' not installed!")
+                self._logger.error(tr("s_loader_2", p0=plugin, p1=er.name))
                 continue
             except Exception as exc:
                 modl = None
@@ -65,7 +66,7 @@ class Loader:
                 self._logger.exception(exc)
                 continue
             if _single and log:
-                self._logger.info(f"Successfully Loaded {plugin}!")
+                self._logger.info(tr("s_loader_1", p0=plugin))
             if callable(after_load):
                 if func == import_module:
                     plugin = plugin.split(".")[-1]

@@ -1,12 +1,10 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import get_help
 
-• `{i}webupload`
-    Upload files on another server.
-"""
+__doc__ = get_help("webupload")
 
+from haikx.localization import tr
 import os
 
 from haikx.utilities.tools import _webupload_cache
@@ -22,7 +20,7 @@ async def _(event):
         _webupload_cache.update({int(event.chat_id): {}})
     if match:
         if not os.path.exists(match):
-            return await xx.eor("File doesn't exist.")
+            return await xx.eor(tr("s_webupload_6"))
         _webupload_cache[event.chat_id][event.id] = match
     elif event.reply_to_msg_id:
         reply = await event.get_reply_message()
@@ -35,7 +33,7 @@ async def _(event):
             )
             _webupload_cache[int(event.chat_id)][int(event.id)] = file.name
     else:
-        return await xx.eor("Reply to file or give file path...")
+        return await xx.eor(tr("s_webupload_7"))
     if not event.client._bot:
         results = await event.client.inline_query(
             asst.me.username, f"fl2lnk {event.chat_id}:{event.id}"
@@ -47,16 +45,16 @@ async def _(event):
         __cache = f"{event.chat_id}:{event.id}"
         buttons = [
             [
-                Button.inline("catbox", data=f"flcatbox//{__cache}"),
-                Button.inline("transfer", data=f"fltransfer//{__cache}"),
+                Button.inline(tr("s_webupload_1"), data=f"flcatbox//{__cache}"),
+                Button.inline(tr("s_webupload_2"), data=f"fltransfer//{__cache}"),
             ],
             [
-                Button.inline("filebin", data=f"flfilebin//{__cache}"),
+                Button.inline(tr("s_webupload_3"), data=f"flfilebin//{__cache}"),
                 Button.inline("0x0.st", data=f"fl0x0.st//{__cache}"),
             ],
             [
                 Button.inline("file.io", data=f"flfile.io//{__cache}"),
-                Button.inline("siasky", data=f"flsiasky//{__cache}"),
+                Button.inline(tr("s_webupload_4"), data=f"flsiasky//{__cache}"),
             ],
         ]
-        await xx.edit("Choose Server to Upload File...", buttons=buttons)
+        await xx.edit(tr("s_webupload_5"), buttons=buttons)

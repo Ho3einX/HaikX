@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 import ast
 import html
 import json
@@ -237,7 +238,7 @@ async def webuploader(chat_id: int, msg_id: int, uploader: str):
     if chat_id in _webupload_cache and msg_id in _webupload_cache[chat_id]:
         file = _webupload_cache[chat_id][msg_id]
     else:
-        return "File not found in cache."
+        return tr("s_tools_30")
 
     sites = {
         "siasky": {"url": "https://siasky.net/skynet/skyfile", "json": True},
@@ -252,7 +253,7 @@ async def webuploader(chat_id: int, msg_id: int, uploader: str):
         url = sites[uploader]["url"]
         json_format = sites[uploader]["json"]
     else:
-        return "Uploader not supported or invalid."
+        return tr("s_tools_31")
 
     files = {"file": open(file, "rb")}  # Adjusted for both formats
 
@@ -267,9 +268,9 @@ async def webuploader(chat_id: int, msg_id: int, uploader: str):
                     filebin_url = f"https://filebin.net/{bin_id}"
                     return filebin_url
                 else:
-                    return "Failed to extract bin ID from Filebin response"
+                    return tr("s_tools_32")
             else:
-                return f"Failed to upload file to Filebin: {response.stderr.strip()}"
+                return tr("s_tools_33", p0=response.stderr.strip())
         elif uploader == "catbox":
             cmd = f"curl -F reqtype=fileupload -F time=24h -F 'fileToUpload=@{file}' {url}"
         elif uploader == "0x0.st":
@@ -280,7 +281,7 @@ async def webuploader(chat_id: int, msg_id: int, uploader: str):
                     url, data=files, post=True, re_json=json_format
                 )
             except Exception as e:
-                return f"Failed to upload file: {e}"
+                return tr("s_tools_34", p0=e)
             if isinstance(status, dict):
                 if "skylink" in status:
                     return f"https://siasky.net/{status['skylink']}"
@@ -293,12 +294,12 @@ async def webuploader(chat_id: int, msg_id: int, uploader: str):
         if response.returncode == 0:
             return response.stdout.strip()
         else:
-            return f"Failed to upload file: {response.stderr.strip()}"
+            return tr("s_tools_34", p0=response.stderr.strip())
     except Exception as e:
-        return f"Failed to upload file: {e}"
+        return tr("s_tools_34", p0=e)
 
     del _webupload_cache.get(chat_id, {})[msg_id]
-    return "Failed to get valid URL for the uploaded file."
+    return tr("s_tools_35")
 
 
 def get_all_files(path, extension=None):
@@ -748,7 +749,7 @@ async def get_file_link(msg):
 
     msg_id = await msg.forward_to(kvdb.get_key("LOG_CHANNEL"))
     await msg_id.reply(
-        "**Message has been stored to generate a shareable link. Do not delete it.**"
+        tr("s_tools_11")
     )
     msg_id = msg_id.id
     msg_hash = secrets.token_hex(nbytes=8)
@@ -769,7 +770,7 @@ async def get_stored_file(event, hash):
         return
     if not msg or not msg.id:
         return await asst.send_message(
-            event.chat_id, "__Message was deleted by owner!__", reply_to=event.id
+            event.chat_id, tr("s_tools_12"), reply_to=event.id
         )
     await asst.send_message(
         event.chat_id, msg.text or "", file=msg.media, reply_to=event.id

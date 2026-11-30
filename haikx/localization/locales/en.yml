@@ -1,588 +1,709 @@
+# English fallback catalogue of HaikX.
 name: English
 natively: English
-
 authors:
-  - xditya
-  - rojserbest
-  - sppidy
-  - ProgrammingError
-  - aviskumar
+- xditya
+- rojserbest
+- sppidy
+- ProgrammingError
+- aviskumar
+py_c1: Wrong string session. Copy paste correctly!
+py_c2: No String Session found. Quitting...
+py_c3: 'Your VC_SESSION Expired. Deleting VC_SESSION from redis...
 
-# pyHaikX
-py_c1: "Wrong string session. Copy paste correctly!"
-py_c2: "No String Session found. Quitting..."
-py_c3: "Your VC_SESSION Expired. Deleting VC_SESSION from redis...\nRenew/Change it to Use Voice/Video Chat from VC Account..."
-py_d1: "`You cannot use this command now. Contact owner of this bot!`"
-py_d2: "`Full Sudo User Required...`"
-py_d3: "`Use this in group/channel.`"
-py_d4: "**⚠️ Developer Restricted!**\nIf you know what this does, and want to proceed, use\n`{}setdb I_DEV True`.\n\nThis Might Be Dangerous."
-py_d5: "`I am not an admin.`"
-py_d6: "This Command Can't be used by Bot!"
-py_d7: "Conversation Is Already On, Kindly Wait Sometime Then Try Again."
-py_d8: "`Sending media or sticker is not allowed in this chat.`"
+  Renew/Change it to Use Voice/Video Chat from VC Account...'
+py_d1: '`You cannot use this command now. Contact owner of this bot!`'
+py_d2: '`Full Sudo User Required...`'
+py_d3: '`Use this in group/channel.`'
+py_d4: '**⚠️ Developer Restricted!**
 
-# commons
-com_1: "`Processing...`"
-com_2: "`Searching...`"
-com_3: "`Invalid Input`"
-com_4: "`UnSupported Media..`"
-com_5: "Downloading..."
-com_6: "Uploading..."
-com_7: "`Something Went Wrong.`"
+  If you know what this does, and want to proceed, use
 
-#chatactions
-can_1: "#GBanned_User Joined.\n\n**User** : {}\n**Reason**: {}\n\n`User Banned.`"
-can_2: "∆ #UsernameUpdate\n\n@{} changed username to @{}"
-can_3: "∆ #UsernameUpdate\n\n{} removed its username. (@{})"
-can_4: "∆ #UsernameUpdate\n\n{}'s new username --> @{}"
+  `{}setdb I_DEV True`.
 
-# help
-help_1: "`{}` is not a valid plugin!"
-help_2: "The bot did not respond to the inline query.\nConsider using `{}restart`"
-help_3: "`Please turn on inline mode for your bot from` @Botfather."
-help_4: "• Plugins"
-help_5: "Addons •"
-help_6: "••Voice Chat"
-help_7: "Inline Plugins••"
-help_8: "⚙️ Owner Tools"
-help_9: "Settings ⚙️"
-help_10: "••Cʟᴏꜱᴇ••"
-help_11: "Plugin Name-{}\n✘ Commands Available -\n\n"
-help_12: "Voice Chat Bot is not active! Use .setdb VCBOT True to enable!"
-help_13: "Do '{}setdb ADDONS True' to Load Official Addons"
 
-# userlogs
-userlogs_1: "The Chat Id You Set In Tag Logger Is Wrong , Please Correct It"
-userlogs_2: "Add me to Your Tag Logger Chat to Log Tags"
-userlogs_3: "Leave Chat"
-userlogs_4: "Your Asst Bot Cant Send Messages in Tag Log Chat.\nAdd it to Get Your Tag Logs.."
-userlogs_5: "Left `{}`"
+  This Might Be Dangerous.'
+py_d5: '`I am not an admin.`'
+py_d6: This Command Can't be used by Bot!
+py_d7: Conversation Is Already On, Kindly Wait Sometime Then Try Again.
+py_d8: '`Sending media or sticker is not allowed in this chat.`'
+com_1: '`Processing...`'
+com_2: '`Searching...`'
+com_3: '`Invalid Input`'
+com_4: '`UnSupported Media..`'
+com_5: Downloading...
+com_6: Uploading...
+com_7: '`Something Went Wrong.`'
+can_1: '#GBanned_User Joined.
 
-# admintools
-adm_1: "`I couldn't get who he is!`"
-adm_2: "`Hmm.. Guess I have no rights here!`"
-adm_3: "`Provide a Time too..`"
-pro_1: "`Reply to a user to promote him!`"
-pro_2: "{} `is now an admin in {} with title {}.`"
-de_1: "`Reply to a user to demote him!`"
-de_2: "{} `is no longer an admin in {}`"
-ban_1: "`Reply to a user or give username to ban him!`"
-ban_2: " `Sorry, but I can't Ban my Developer 😂`"
-ban_3: "`I don't have the right to ban a user.`"
-ban_4: "{} **was banned by** {} **in** `{}`"
-ban_5: "\n**Reason**: `{}`"
-tban_1: "`Reply to someone or give its id...`"
-tban_2: "`Successfully Banned` {} `in {} for {}`"
-unban_1: "`Reply to a user or give username to unban him!`"
-unban_2: "`I don't have the right to unban a user.`"
-unban_3: "{} **was unbanned by** {} **in** `{}`"
-kick_1: "`I don't have the right to kick a user.`"
-kick_2: " `Sorry, but I can't Kick my Developer`😂"
-kick_3: "`I Cant kick him ever...`"
-kick_4: "{} **was kicked by** {} **in** `{}`"
-pin_1: "`Reply to a message to pin it!`"
-pinned_1: "No Pinned Message Found!"
-pinned_2: "Pinned Message in Current chat is [here]({})."
-unpin_1: "Either reply to a message, or, use `{}unpin all`"
-listpin_1: "There is no message pinned in this group!"
-purge_1: "`Reply to a message to purge from.`"
-purgeall_1: "`Reply to someone's msg to delete.`"
-purgeall_2: "Successfully Purged All Messages from {}"
 
-# akinator
-aki_1: "Game has been Terminated...."
-aki_2: "Start Game"
-aki_3: "Timeout !"
+  **User** : {}
 
-# antiflood
-antiflood_1: "`Antiflood Settings Disabled`"
-antiflood_2: "`No flood limits in this chat.`"
-antiflood_3: "`You have been muted.`"
-antiflood_4: "`Successfully Updated Antiflood Settings to {} in this chat.`"
-antiflood_5: "`Flood limit for this chat is {}.`"
+  **Reason**: {}
 
-# ascii
-ascii_1: "`Reply to image.`"
-ascii_2: "`Converting to html...`"
 
-# audiotools
-audiotools_1: "Reply To Audio or video.."
-audiotools_2: "Downloaded Successfully, Now Converting to voice"
-audiotools_3: "`Give time in format to trim`"
-audiotools_4: "`Incorrect Data`"
-audiotools_5: "`Trying To Download...`"
-audiotools_6: "`Wrong trim duration`"
-audiotools_7: "Trimmed Audio From `{}` To `{}`"
-audiotools_8: "`Reply to Video File..`"
-audiotools_9: "`No Audio Found...`"
-audiotools_10: "`Extracted Audio from Video...`"
+  `User Banned.`'
+can_2: '∆ #UsernameUpdate
 
-# asstcmd
-asstcmd_1: "`Use this Command with Reply and word to use a command.`"
-asstcmd_2: "`Give me the command which you want to remove.`"
-asstcmd_3: "Done Command: `/{}` Removed."
-asstcmd_4: "Done Command : `/{}` saved."
-asstcmd_5: "No commands found"
-asstcmd_6: "**ALL ASSISTANT CMDS**\n\n"
 
-# autocorrect
-act_1: "AUTOCORRECT Feature ON"
-act_2: "AUTOCORRECT Feature Off"
+  @{} changed username to @{}'
+can_3: '∆ #UsernameUpdate
 
-# autopic
-autopic_1: "`Give something to search...`"
-autopic_2: "No Results found for `{}`"
-autopic_3: "Got a Collection `{}` related to your search !\nStarting Autopic !"
-autopic_4: "AUTOPIC was not in use !!"
-autopic_5: "AUTOPIC Stopped!"
 
-# inline
-inline_1: "[Uʟᴛʀᴏɪᴅ Sᴜᴘᴘᴏʀᴛ](t.me/HaikXSupportChat)\n\n**Hᴇʟᴘ Mᴇɴᴜ Oғ {}.\n\nPʟᴜɢɪɴs ~ {}**"
-inline_2: "[Uʟᴛʀᴏɪᴅ Sᴜᴘᴘᴏʀᴛ](t.me/HaikXSupportChat)\n\n**Hᴇʟᴘ Mᴇɴᴜ Oғ {}.\n\nAᴅᴅᴏɴs ~ {}**"
-inline_3: "[Uʟᴛʀᴏɪᴅ Sᴜᴘᴘᴏʀᴛ](t.me/HaikXSupportChat)\n\n**Hᴇʟᴘ Mᴇɴᴜ Oғ {}.\n\nAᴅᴅᴏɴs ~ {}\n\nDᴏ **`.setdb ADDONS True`** ᴀɴᴅ ʀᴇsᴛᴀʀᴛ ᴛᴏ ɢᴇᴛ ᴀᴅᴅᴏɴs.**"
-inline_4: "** Bᴏᴛ Oғ {}\n\nMᴀɪɴ Mᴇɴᴜ\n\nPʟᴜɢɪɴs ~ {}\nAᴅᴅᴏɴs ~ {}\nTᴏᴛᴀʟ Cᴏᴍᴍᴀɴᴅs ~ {}**"
-inline_5: "**Mᴇɴᴜ Hᴀs Bᴇᴇɴ Cʟᴏsᴇᴅ**"
-inline_6: "**Voice Chat Help Menu for {}**\n**Available Commands:** `{}`\n\nHaikX"
-inline_7: "Do .help {} to get the list of commands."
-inline_8: "Click the below button to update!"
-inline_9: "You Are Already On Latest Version"
+  {} removed its username. (@{})'
+can_4: '∆ #UsernameUpdate
 
-# tagnotif
-tagnot_1: "{} tagged you in {}\n\n```{}```\n\n[📨 Message 📨]({})"
-tagnot_2: "{} tagged you in {}\n\n [📨 Message 📨]({})"
 
-# whisper
-wspr_1: "@{} secret msg for you.\nDelete your msg after reading.\nOr the next msg will not be updated."
-wspr_2: "Message deleted"
-wspr_3: "Add some id or username too"
-wspr_4: "User {} Not Found\nSearch Again"
-wspr_5: "You Can't do this"
+  {}''s new username --> @{}'
+help_1: '`{}` is not a valid plugin!'
+help_2: 'The bot did not respond to the inline query.
 
-# afk
-afk_1: "**No Longer Afk**\n\nWas away for ~ `{}`"
-afk_2: "#AFK\nSet AFK mode to False.\nWas AFK since ~ `{}`"
-afk_3: "**I'm currently AFK.**\nLast seen `{}` ago.\n\n**Reason:** `{}`"
-afk_4: "**I'm currently AFK.**\n\nLast seen `{}` ago."
-afk_5: "**I'm Going AFK.**\n\n**Reason:** `{}`"
-afk_6: "**I'm Going AFK.**"
+  Consider using `{}restart`'
+help_3: '`Please turn on inline mode for your bot from` @Botfather.'
+help_4: • Plugins
+help_5: Addons •
+help_6: ••Voice Chat
+help_7: Inline Plugins••
+help_8: ⚙️ Owner Tools
+help_9: Settings ⚙️
+help_10: ••Cʟᴏꜱᴇ••
+help_11: 'Plugin Name-{}
 
-# bot
-bot_1: "Hey,  I am alive."
-bot_2: "Stats"
-bot_3: "Repo"
-bot_4: "Support"
-bot_5: "• `Restarting...`"
-alive_1: "**The HaikX Userbot...**\n\n**{}**\n\n✵ **Owner** - `{}`\n✵ **HaikX** - `{}`\n✵ **HaikX** - `{}`\n✵ **UpTime** - `{}`\n✵ **Python** - `{}`\n✵ **Telethon** - `{}`\n✵ **Branch** - `{}`"
-log: "**Heroku** HaikX Logs.\nPasted [here]({}) too!"
-ping: "**Pong !!** `{}ms`\n**Uptime** - `{}`"
-usage: "**⚙️ Dyno Usage ⚙️**:\n\n-> **Dyno usage for** `{}`:\n  •  **{}h**  **{}m |** `[{}%]`\n-> **Dyno hours quota remaining this month**:\n  •  **{}h**  **{}m |** `[{}%]`\n\n**Total Disk Space**: `{}`\n**Used**: `{}`\n**Free**: `{}`\n\n**📊 Data Usage 📊**\n**Upload**: `{}`\n**Down**: `{}`\n\n**CPU**: `{}%`\n**RAM**: `{}%`\n**DISK**: `{}%`"
-usage_simple: "**Total Disk Space**: `{}`\n**Used**: `{}`\n**Free**: `{}`\n\n**📊 Data Usage 📊**\n**Upload**: `{}`\n**Down**: `{}`\n\n**CPU**: `{}%`\n**RAM**: `{}%`\n**DISK**: `{}%`"
-shutdown: "GoodBye {}.\n`Shutting down...`"
+  ✘ Commands Available -
 
-# blacklist
-blk_1: "`Give the word to blacklist..`"
-blk_2: "Done : `{}` Blacklisted here."
-blk_3: "`Give the word to remove from blacklist..`"
-blk_4: "Done : `{}` Removed from Blacklist."
-blk_5: "Blacklist Found In This Chats Are :\n\n"
-blk_6: "No Blacklist word Found Here"
 
-# broadcast
-bd_1: "`Adding to db...`"
-bd_2: "`Trying to add all admin channels to db...`"
-bd_3: "**Done.**\nChats already in Database: {}\nNewly Added: {}"
-bd_4: "Channels added!"
-bd_5: "`Added to database!`"
-bd_6: "`Channel is already is database!`"
-bd_7: "Removed from database"
-bd_8: "`Removing...`"
-bd_9: "Channel is already removed from database. "
+  '
+help_12: Voice Chat Bot is not active! Use .setdb VCBOT True to enable!
+help_13: Do '{}setdb ADDONS True' to Load Official Addons
+userlogs_1: The Chat Id You Set In Tag Logger Is Wrong , Please Correct It
+userlogs_2: Add me to Your Tag Logger Chat to Log Tags
+userlogs_3: Leave Chat
+userlogs_4: 'Your Asst Bot Cant Send Messages in Tag Log Chat.
 
-# calculator
-calc_1: "• HaikX Inline Calculator •"
-calc_2: "Open Calculator Again"
+  Add it to Get Your Tag Logs..'
+userlogs_5: Left `{}`
+adm_1: '`I couldn''t get who he is!`'
+adm_2: '`Hmm.. Guess I have no rights here!`'
+adm_3: '`Provide a Time too..`'
+pro_1: '`Reply to a user to promote him!`'
+pro_2: '{} `is now an admin in {} with title {}.`'
+de_1: '`Reply to a user to demote him!`'
+de_2: '{} `is no longer an admin in {}`'
+ban_1: '`Reply to a user or give username to ban him!`'
+ban_2: ' `Sorry, but I can''t Ban my Developer 😂`'
+ban_3: '`I don''t have the right to ban a user.`'
+ban_4: '{} **was banned by** {} **in** `{}`'
+ban_5: '
 
-# channel hacks
-cha_1: "invalid Channel given"
-cha_2: "Source added succesfully"
-cha_3: "Source channel already added"
-cha_4: "Source database cleared."
-cha_5: "Source removed from database"
-cha_6: "Source channel is already removed from database."
-cha_7: "Destination channels in database:"
-cha_8: "Source channels in database:"
+  **Reason**: `{}`'
+tban_1: '`Reply to someone or give its id...`'
+tban_2: '`Successfully Banned` {} `in {} for {}`'
+unban_1: '`Reply to a user or give username to unban him!`'
+unban_2: '`I don''t have the right to unban a user.`'
+unban_3: '{} **was unbanned by** {} **in** `{}`'
+kick_1: '`I don''t have the right to kick a user.`'
+kick_2: ' `Sorry, but I can''t Kick my Developer`😂'
+kick_3: '`I Cant kick him ever...`'
+kick_4: '{} **was kicked by** {} **in** `{}`'
+pin_1: '`Reply to a message to pin it!`'
+pinned_1: No Pinned Message Found!
+pinned_2: Pinned Message in Current chat is [here]({}).
+unpin_1: Either reply to a message, or, use `{}unpin all`
+listpin_1: There is no message pinned in this group!
+purge_1: '`Reply to a message to purge from.`'
+purgeall_1: '`Reply to someone''s msg to delete.`'
+purgeall_2: Successfully Purged All Messages from {}
+aki_1: Game has been Terminated....
+aki_2: Start Game
+aki_3: Timeout !
+antiflood_1: '`Antiflood Settings Disabled`'
+antiflood_2: '`No flood limits in this chat.`'
+antiflood_3: '`You have been muted.`'
+antiflood_4: '`Successfully Updated Antiflood Settings to {} in this chat.`'
+antiflood_5: '`Flood limit for this chat is {}.`'
+ascii_1: '`Reply to image.`'
+ascii_2: '`Converting to html...`'
+audiotools_1: Reply To Audio or video..
+audiotools_2: Downloaded Successfully, Now Converting to voice
+audiotools_3: '`Give time in format to trim`'
+audiotools_4: '`Incorrect Data`'
+audiotools_5: '`Trying To Download...`'
+audiotools_6: '`Wrong trim duration`'
+audiotools_7: Trimmed Audio From `{}` To `{}`
+audiotools_8: '`Reply to Video File..`'
+audiotools_9: '`No Audio Found...`'
+audiotools_10: '`Extracted Audio from Video...`'
+asstcmd_1: '`Use this Command with Reply and word to use a command.`'
+asstcmd_2: '`Give me the command which you want to remove.`'
+asstcmd_3: 'Done Command: `/{}` Removed.'
+asstcmd_4: 'Done Command : `/{}` saved.'
+asstcmd_5: No commands found
+asstcmd_6: '**ALL ASSISTANT CMDS**
 
-# carbon
-carbon_1: "Carbonised by [{}](tg://user?id={})"
-carbon_2: "`Reply to Message or readable file..`"
-carbon_3: "`Give Custom Color to Create Carbon...`"
 
-# chat_bot
-chab_1: "Reply to a user or give me his id/username to add an AI ChatBot!"
-chab_2: "`No user has AI added.`"
-chab_3: "**Total List Of AI Enabled Users In This Chat :**\n\n"
+  '
+act_1: AUTOCORRECT Feature ON
+act_2: AUTOCORRECT Feature Off
+autopic_1: '`Give something to search...`'
+autopic_2: No Results found for `{}`
+autopic_3: 'Got a Collection `{}` related to your search !
 
-# chats
-chats_1: "`Cant delete this chat.`"
-chats_2: "`I m not an admin`"
-chats_3: "#Deleted\nDeleted {}"
-chats_4: "Your [{}]({}) Group Made Boss!"
-chats_5: "Join HaikX"
-chats_6: "Your {} Group/Channel Has been made Boss!"
+  Starting Autopic !'
+autopic_4: AUTOPIC was not in use !!
+autopic_5: AUTOPIC Stopped!
+inline_1: '[Uʟᴛʀᴏɪᴅ Sᴜᴘᴘᴏʀᴛ](t.me/HaikXSupportChat)
 
-# clean action
-clan_1: "Added Clean Action Setting For this Chat"
-clan_2: "Removed Clean Action Setting For this Chat"
-clan_3: "`Invalid ID`"
-clan_4: "`No Chat Added`"
-clan_5: "Clean Actions are already enabled in this Chat."
 
-# converter
-cvt_1: "`Reply to any media/Document.`"
-cvt_2: "Give The name and extension of file"
-cvt_3: "`Reply to media..`"
-cvt_4: "`Reply to img or file with thumbnail.`"
-cvt_5: "Replied file has no thumbnail.`"
-cvt_6: "Added [This]({}) As Your Custom Thumbnail"
-cvt_7: "`Reply to a readable file`"
-cvt_8: "`Not A Readable File.`"
+  **Hᴇʟᴘ Mᴇɴᴜ Oғ {}.
 
-# eventsofday
-eod_1: "🎊 **Events of the Day**\n\n"
-eod_2: "• **Events for {}/2022**\n\n"
 
-# core
-core_1: "Module Found"
-core_2: "{}.py use .paste to paste in neko and raw.."
-core_3: "Search Again..?"
-core_4: "Module {} Found"
-core_5: "{}.py use .paste to paste in neko and raw.."
-core_6: "Module {}.py Not Found"
-core_7: "No Such Module"
-core_8: "No Module Named {}.py"
-core_9: "`Give name of plugin which u want to unload`"
-core_10: "**Uɴʟᴏᴀᴅᴇᴅ** `{}` **Sᴜᴄᴄᴇssғᴜʟʟʏ.**"
-core_11: "**Yᴏᴜ Cᴀɴ'ᴛ Uɴʟᴏᴀᴅ Oғғɪᴄɪᴀʟ Pʟᴜɢɪɴs**"
-core_12: "**Nᴏ Pʟᴜɢɪɴ Nᴀᴍᴇᴅ** `{}`"
-core_13: "`Give name of plugin which u want to uninstall`"
-core_14: "**Uɴɪɴsᴛᴀʟʟᴇᴅ** `{}` **Sᴜᴄᴄᴇssғᴜʟʟʏ.**"
-core_15: "**Yᴏᴜ Cᴀɴ'ᴛ Uɴɪɴsᴛᴀʟʟ Oғғɪᴄɪᴀʟ Pʟᴜɢɪɴs**"
-core_16: "`Give name of plugin which u want to load`"
-core_17: "**Sᴜᴄᴄᴇssғᴜʟʟʏ Lᴏᴀᴅᴇᴅ** `{}`"
-core_18: "**Could not load** `{}` **because of the following error.**\n`{}`"
+  Pʟᴜɢɪɴs ~ {}**'
+inline_2: '[Uʟᴛʀᴏɪᴅ Sᴜᴘᴘᴏʀᴛ](t.me/HaikXSupportChat)
 
-# devtools
-devs_1: "`No cmd given`"
-devs_2: "`Give some python cmd`"
-devs_3: "`Give Some C++ Code..`"
 
-# dm
-dm_1: "`Give Chat username or id where to send.`"
-dm_2: "`Give text to send or reply to msg`"
-dm_3: "⚜️ Message Delivered! ⚜️"
-dm_4: "Error : {}\nRead Usage : `{}help other`"
-dm_5: "`Check in Private.`"
-dm_6: "`No message found to deliver :(`"
+  **Hᴇʟᴘ Mᴇɴᴜ Oғ {}.
 
-# echo
-echo_1: "**Activated Echo For Users:**\n\n"
 
-# fake action
-fka_1: "Starting Fake Action For {} sec."
+  Aᴅᴅᴏɴs ~ {}**'
+inline_3: '[Uʟᴛʀᴏɪᴅ Sᴜᴘᴘᴏʀᴛ](t.me/HaikXSupportChat)
 
-# fedutils
-sf_1: "Starting a Mass-FedBan..."
-sf_2: "`No user designated!`"
-sf_3: "You can't ban my dev you noob!!"
-sf_4: "`Seems like rose isn't responding, or, the plugin is misbehaving`"
-sf_5: "You can only use fed commands once every 5 minutes"
-sf_6: "Try again after 5 mins."
-sf_7: "Unable to collect FedAdminList. Retrying ({}/3)..."
-sf_8: "Error"
-sf_9: "Unable to collect FedAdminList."
-sf_10: "FBaning in {} feds."
-sf_11: "Specified FBan Group ID is incorrect."
-sf_12: "{} Excluded."
-sf_13: "Error in removing FedAdmin file.\n{}"
+
+  **Hᴇʟᴘ Mᴇɴᴜ Oғ {}.
+
+
+  Aᴅᴅᴏɴs ~ {}
+
+
+  Dᴏ **`.setdb ADDONS True`** ᴀɴᴅ ʀᴇsᴛᴀʀᴛ ᴛᴏ ɢᴇᴛ ᴀᴅᴅᴏɴs.**'
+inline_4: '** Bᴏᴛ Oғ {}
+
+
+  Mᴀɪɴ Mᴇɴᴜ
+
+
+  Pʟᴜɢɪɴs ~ {}
+
+  Aᴅᴅᴏɴs ~ {}
+
+  Tᴏᴛᴀʟ Cᴏᴍᴍᴀɴᴅs ~ {}**'
+inline_5: '**Mᴇɴᴜ Hᴀs Bᴇᴇɴ Cʟᴏsᴇᴅ**'
+inline_6: '**Voice Chat Help Menu for {}**
+
+  **Available Commands:** `{}`
+
+
+  HaikX'
+inline_7: Do .help {} to get the list of commands.
+inline_8: Click the below button to update!
+inline_9: You Are Already On Latest Version
+tagnot_1: '{} tagged you in {}
+
+
+  ```{}```
+
+
+  [📨 Message 📨]({})'
+tagnot_2: "{} tagged you in {}\n\n [\U0001F4E8 Message \U0001F4E8]({})"
+wspr_1: '@{} secret msg for you.
+
+  Delete your msg after reading.
+
+  Or the next msg will not be updated.'
+wspr_2: Message deleted
+wspr_3: Add some id or username too
+wspr_4: 'User {} Not Found
+
+  Search Again'
+wspr_5: You Can't do this
+afk_1: '**No Longer Afk**
+
+
+  Was away for ~ `{}`'
+afk_2: '#AFK
+
+  Set AFK mode to False.
+
+  Was AFK since ~ `{}`'
+afk_3: '**I''m currently AFK.**
+
+  Last seen `{}` ago.
+
+
+  **Reason:** `{}`'
+afk_4: '**I''m currently AFK.**
+
+
+  Last seen `{}` ago.'
+afk_5: '**I''m Going AFK.**
+
+
+  **Reason:** `{}`'
+afk_6: '**I''m Going AFK.**'
+bot_1: Hey,  I am alive.
+bot_2: Stats
+bot_3: Repo
+bot_4: Support
+bot_5: • `Restarting...`
+alive_1: '**The HaikX Userbot...**
+
+
+  **{}**
+
+
+  ✵ **Owner** - `{}`
+
+  ✵ **HaikX** - `{}`
+
+  ✵ **HaikX** - `{}`
+
+  ✵ **UpTime** - `{}`
+
+  ✵ **Python** - `{}`
+
+  ✵ **Telethon** - `{}`
+
+  ✵ **Branch** - `{}`'
+log: '**Heroku** HaikX Logs.
+
+  Pasted [here]({}) too!'
+ping: '**Pong !!** `{}ms`
+
+  **Uptime** - `{}`'
+usage: "**⚙️ Dyno Usage ⚙️**:\n\n-> **Dyno usage for** `{}`:\n  •  **{}h**  **{}m |** `[{}%]`\n-> **Dyno hours quota remaining this month**:\n  •  **{}h**  **{}m |** `[{}%]`\n\n**Total Disk Space**: `{}`\n**Used**: `{}`\n**Free**: `{}`\n\n**\U0001F4CA Data Usage \U0001F4CA**\n**Upload**: `{}`\n**Down**: `{}`\n\n**CPU**: `{}%`\n**RAM**: `{}%`\n**DISK**: `{}%`"
+usage_simple: '**Total Disk Space**: `{}`
+
+  **Used**: `{}`
+
+  **Free**: `{}`
+
+
+  **📊 Data Usage 📊**
+
+  **Upload**: `{}`
+
+  **Down**: `{}`
+
+
+  **CPU**: `{}%`
+
+  **RAM**: `{}%`
+
+  **DISK**: `{}%`'
+shutdown: 'GoodBye {}.
+
+  `Shutting down...`'
+blk_1: '`Give the word to blacklist..`'
+blk_2: 'Done : `{}` Blacklisted here.'
+blk_3: '`Give the word to remove from blacklist..`'
+blk_4: 'Done : `{}` Removed from Blacklist.'
+blk_5: 'Blacklist Found In This Chats Are :
+
+
+  '
+blk_6: No Blacklist word Found Here
+bd_1: '`Adding to db...`'
+bd_2: '`Trying to add all admin channels to db...`'
+bd_3: '**Done.**
+
+  Chats already in Database: {}
+
+  Newly Added: {}'
+bd_4: Channels added!
+bd_5: '`Added to database!`'
+bd_6: '`Channel is already is database!`'
+bd_7: Removed from database
+bd_8: '`Removing...`'
+bd_9: 'Channel is already removed from database. '
+calc_1: • HaikX Inline Calculator •
+calc_2: Open Calculator Again
+cha_1: invalid Channel given
+cha_2: Source added succesfully
+cha_3: Source channel already added
+cha_4: Source database cleared.
+cha_5: Source removed from database
+cha_6: Source channel is already removed from database.
+cha_7: 'Destination channels in database:'
+cha_8: 'Source channels in database:'
+carbon_1: Carbonised by [{}](tg://user?id={})
+carbon_2: '`Reply to Message or readable file..`'
+carbon_3: '`Give Custom Color to Create Carbon...`'
+chab_1: Reply to a user or give me his id/username to add an AI ChatBot!
+chab_2: '`No user has AI added.`'
+chab_3: '**Total List Of AI Enabled Users In This Chat :**
+
+
+  '
+chats_1: '`Cant delete this chat.`'
+chats_2: '`I m not an admin`'
+chats_3: '#Deleted
+
+  Deleted {}'
+chats_4: Your [{}]({}) Group Made Boss!
+chats_5: Join HaikX
+chats_6: Your {} Group/Channel Has been made Boss!
+clan_1: Added Clean Action Setting For this Chat
+clan_2: Removed Clean Action Setting For this Chat
+clan_3: '`Invalid ID`'
+clan_4: '`No Chat Added`'
+clan_5: Clean Actions are already enabled in this Chat.
+cvt_1: '`Reply to any media/Document.`'
+cvt_2: Give The name and extension of file
+cvt_3: '`Reply to media..`'
+cvt_4: '`Reply to img or file with thumbnail.`'
+cvt_5: Replied file has no thumbnail.`
+cvt_6: Added [This]({}) As Your Custom Thumbnail
+cvt_7: '`Reply to a readable file`'
+cvt_8: '`Not A Readable File.`'
+eod_1: '🎊 **Events of the Day**
+
+
+  '
+eod_2: '• **Events for {}/2022**
+
+
+  '
+core_1: Module Found
+core_2: '{}.py use .paste to paste in neko and raw..'
+core_3: Search Again..?
+core_4: Module {} Found
+core_5: '{}.py use .paste to paste in neko and raw..'
+core_6: Module {}.py Not Found
+core_7: No Such Module
+core_8: No Module Named {}.py
+core_9: '`Give name of plugin which u want to unload`'
+core_10: '**Uɴʟᴏᴀᴅᴇᴅ** `{}` **Sᴜᴄᴄᴇssғᴜʟʟʏ.**'
+core_11: '**Yᴏᴜ Cᴀɴ''ᴛ Uɴʟᴏᴀᴅ Oғғɪᴄɪᴀʟ Pʟᴜɢɪɴs**'
+core_12: '**Nᴏ Pʟᴜɢɪɴ Nᴀᴍᴇᴅ** `{}`'
+core_13: '`Give name of plugin which u want to uninstall`'
+core_14: '**Uɴɪɴsᴛᴀʟʟᴇᴅ** `{}` **Sᴜᴄᴄᴇssғᴜʟʟʏ.**'
+core_15: '**Yᴏᴜ Cᴀɴ''ᴛ Uɴɪɴsᴛᴀʟʟ Oғғɪᴄɪᴀʟ Pʟᴜɢɪɴs**'
+core_16: '`Give name of plugin which u want to load`'
+core_17: '**Sᴜᴄᴄᴇssғᴜʟʟʏ Lᴏᴀᴅᴇᴅ** `{}`'
+core_18: '**Could not load** `{}` **because of the following error.**
+
+  `{}`'
+devs_1: '`No cmd given`'
+devs_2: '`Give some python cmd`'
+devs_3: '`Give Some C++ Code..`'
+dm_1: '`Give Chat username or id where to send.`'
+dm_2: '`Give text to send or reply to msg`'
+dm_3: ⚜️ Message Delivered! ⚜️
+dm_4: 'Error : {}
+
+  Read Usage : `{}help other`'
+dm_5: '`Check in Private.`'
+dm_6: '`No message found to deliver :(`'
+echo_1: '**Activated Echo For Users:**
+
+
+  '
+fka_1: Starting Fake Action For {} sec.
+sf_1: Starting a Mass-FedBan...
+sf_2: '`No user designated!`'
+sf_3: You can't ban my dev you noob!!
+sf_4: '`Seems like rose isn''t responding, or, the plugin is misbehaving`'
+sf_5: You can only use fed commands once every 5 minutes
+sf_6: Try again after 5 mins.
+sf_7: Unable to collect FedAdminList. Retrying ({}/3)...
+sf_8: Error
+sf_9: Unable to collect FedAdminList.
+sf_10: FBaning in {} feds.
+sf_11: Specified FBan Group ID is incorrect.
+sf_12: '{} Excluded.'
+sf_13: 'Error in removing FedAdmin file.
+
+  {}'
 sf_14: "SuperFBan Completed.\nTotal Feds - {}.\nExcluded - {}.\n Affected {} feds.\n#TB"
-sf_15: "Starting a Mass-UnFedBan..."
+sf_15: Starting a Mass-UnFedBan...
 sf_16: "SuperUnFBan Completed.\nTotal Feds - {}.\nExcluded - {}.\n Affected {} feds.\n#TB"
-sf_17: "`Give me someones id, or reply to somones message to check his/her fedstat.`"
-sf_18: "List of feds {} has been banned in.\n\nCollected using HaikX."
+sf_17: '`Give me someones id, or reply to somones message to check his/her fedstat.`'
+sf_18: 'List of feds {} has been banned in.
+
+
+  Collected using HaikX.'
 sf_19: "**Error**\n `Unblock` @MissRose_Bot `and try again!"
-sf_20: "`Extracting information...`"
-sf_21: "\n\nFedInfo Extracted by HaikX"
-sf_22: "No user was designated."
+sf_20: '`Extracting information...`'
+sf_21: '
+
+
+  FedInfo Extracted by HaikX'
+sf_22: No user was designated.
 sf_23: "**Error**\n `Unblock` @MissRose_Bot `and try again!"
+flr_1: '`Use this command word to set as filter and reply...`'
+flr_2: 'Filters Found In This Chats Are
 
-# filter
-flr_1: "`Use this command word to set as filter and reply...`"
-flr_2: "Filters Found In This Chats Are\n\n"
-flr_3: "`Give the filter to remove..`"
-flr_4: "Done : Filter `{}` Saved."
-flr_5: "Done : Filter `{}` Removed."
-flr_6: "No Filters Found Here"
 
-# fontgen
-fgn_1: "**Available Fonts**\n\n"
+  '
+flr_3: '`Give the filter to remove..`'
+flr_4: 'Done : Filter `{}` Saved.'
+flr_5: 'Done : Filter `{}` Removed.'
+flr_6: No Filters Found Here
+fgn_1: '**Available Fonts**
 
-# force subscribe
-fsub_1: "Give Channel where you want User to Join !"
-fsub_2: "Give Correct Channel Username or id"
-fsub_3: "ForceSub was not Active in this Chat !"
-fsub_4: "Join Channel"
-fsub_5: "Unmute Me"
-fsub_6: "Please Join That Channel !\nThen Click This Button !"
-fsub_7: "This Message is Not for You"
-fsub_8: "Thanks For Joining ! "
 
-# extra
-ex_1: "`Reply to message..`"
+  '
+fsub_1: Give Channel where you want User to Join !
+fsub_2: Give Correct Channel Username or id
+fsub_3: ForceSub was not Active in this Chat !
+fsub_4: Join Channel
+fsub_5: Unmute Me
+fsub_6: 'Please Join That Channel !
 
-# gdrive
-gdrive_1: "`You have already authorised with Google Drive`"
-gdrive_2: "Go [here](https://console.developers.google.com/flows/enableapi?apiid=drive) and get your `GDRIVE_CLIENT_ID` and `GDRIVE_CLIENT_SECRET`\n\nSend your GDRIVE_CLIENT_ID and GDRIVE_CLIENT_SECRET as this.\n`GDRIVE_CLIENT_ID GDRIVE_CLIENT_SECRET` separated by space."
-gdrive_3: "`Wrong Client Id`"
-gdrive_4: "`Something went wrong! Authorise again.\nIf the same happens, contact `HaikX"
-gdrive_5: "`Success!\nYou are all set to use Google Drive with HaikX Userbot.`"
-gdrive_6: "`Go `[here](t.me/{}?start=set)` and setup G-Drive`"
-gdrive_7: "Successfully uploaded [{}]({}) on G-Drive"
+  Then Click This Button !'
+fsub_7: This Message is Not for You
+fsub_8: 'Thanks For Joining ! '
+ex_1: '`Reply to message..`'
+gdrive_1: '`You have already authorised with Google Drive`'
+gdrive_2: 'Go [here](https://console.developers.google.com/flows/enableapi?apiid=drive) and get your `GDRIVE_CLIENT_ID` and `GDRIVE_CLIENT_SECRET`
 
-# get addons
-gas_1: "Please provide a raw link!"
 
-# greetings
-grt_1: "`Welcome note saved`"
-grt_2: "Please use this in a group and not PMs!"
-grt_3: "`Reply to message which u want to set as welcome`"
-grt_4: "`No welcome was set!`"
-grt_5: "`Welcome Note Deleted`"
-grt_6: "`No goodbye was set!`"
-grt_7: "`Reply to message which u want to set as goodbye`"
+  Send your GDRIVE_CLIENT_ID and GDRIVE_CLIENT_SECRET as this.
 
-# glitch
-glitch_1: "`Glitching...`"
+  `GDRIVE_CLIENT_ID GDRIVE_CLIENT_SECRET` separated by space.'
+gdrive_3: '`Wrong Client Id`'
+gdrive_4: '`Something went wrong! Authorise again.
 
-# mediainfo
-mdi_1: "More Explained Info"
+  If the same happens, contact `HaikX'
+gdrive_5: '`Success!
 
-# nightmode
-nightm_1: "Give Time in correct format"
-nightm_2: "Setted time successfully"
-nightm_3: "Done, Added Current Chat To Night Mode"
-nightm_4: "Done, Removed Current Chat from Night Mode"
-nightm_5: "Something Went Wrong"
+  You are all set to use Google Drive with HaikX Userbot.`'
+gdrive_6: '`Go `[here](t.me/{}?start=set)` and setup G-Drive`'
+gdrive_7: Successfully uploaded [{}]({}) on G-Drive
+gas_1: Please provide a raw link!
+grt_1: '`Welcome note saved`'
+grt_2: Please use this in a group and not PMs!
+grt_3: '`Reply to message which u want to set as welcome`'
+grt_4: '`No welcome was set!`'
+grt_5: '`Welcome Note Deleted`'
+grt_6: '`No goodbye was set!`'
+grt_7: '`Reply to message which u want to set as goodbye`'
+glitch_1: '`Glitching...`'
+mdi_1: More Explained Info
+nightm_1: Give Time in correct format
+nightm_2: Setted time successfully
+nightm_3: Done, Added Current Chat To Night Mode
+nightm_4: Done, Removed Current Chat from Night Mode
+nightm_5: Something Went Wrong
+pmperm_1: Please wait for me to respond or you will be blocked and reported as spam!!
+pmperm_2: 'Eyy, I told you not to spam!
 
-# pmpermit
-pmperm_1: "Please wait for me to respond or you will be blocked and reported as spam!!"
-pmperm_2: "Eyy, I told you not to spam!\nYou've been blocked and reported, for now."
-pmperm_3: "Reply to someone's message or try this command in private."
+  You''ve been blocked and reported, for now.'
+pmperm_3: Reply to someone's message or try this command in private.
+schdl_1: '`Scheduled msg Succesfully`'
+schdl_2: '`Incorrect Format`'
+srch_1: '`Search for whom? Give me a user name!!`'
+srch_2: '`No such user found...`'
+srch_3: '`Song not found...`'
+snip_1: Give word to set as snip and reply to a message.
+snip_2: Give the word to remove...
+snip_3: No Snips Found Here.
+spcltool_1: Reply To Audio or video.
+spcltool_2: '`Done.. Now reply to video In which u want to add this Audio`'
+spcltool_3: Reply To video
+spcltool_4: '`First reply an audio with .raw`'
+spcltool_5: Downloaded Successfully, Now Adding Your Audio to video
+spcltool_6: '`Put input in dd/mm/yyyy format`'
+spcltool_7: '`Happy Birthday To U🎉🎊`'
+spcltool_8: Give something to search..
+spcltool_9: Found Nothing
+sudo_1: '`Reply to a msg or add it''s id/username.`'
+sudo_2: You cant add yourself as Sudo User...
+sudo_3: '`No SUDO User was assigned ...`'
+sudo_4: '`Bots can''t be added as Sudo Users.`'
+unspl_1: No Results Found !
+upd_1: '`Checking for updates...`'
+upd_2: '`Oops.. Updater cannot continue due to some problems.`
 
-# schedule_msg
-schdl_1: "`Scheduled msg Succesfully`"
-schdl_2: "`Incorrect Format`"
 
-# searches
-srch_1: "`Search for whom? Give me a user name!!`"
-srch_2: "`No such user found...`"
-srch_3: "`Song not found...`"
+  **LOGTRACE:**
 
-# snip
-snip_1: "Give word to set as snip and reply to a message."
-snip_2: "Give the word to remove..."
-snip_3: "No Snips Found Here."
+  '
+upd_3: '**New UPDATE available for [[{}]]({}/tree/{}):
 
-# specialtools
-spcltool_1: "Reply To Audio or video."
-spcltool_2: "`Done.. Now reply to video In which u want to add this Audio`"
-spcltool_3: "Reply To video"
-spcltool_4: "`First reply an audio with .raw`"
-spcltool_5: "Downloaded Successfully, Now Adding Your Audio to video"
-spcltool_6: "`Put input in dd/mm/yyyy format`"
-spcltool_7: "`Happy Birthday To U🎉🎊`"
-spcltool_8: "Give something to search.."
-spcltool_9: "Found Nothing"
 
-# sudo
-sudo_1: "`Reply to a msg or add it's id/username.`"
-sudo_2: "You cant add yourself as Sudo User..."
-sudo_3: "`No SUDO User was assigned ...`"
-sudo_4: "`Bots can't be added as Sudo Users.`"
+  CHANGELOG**
 
-# unsplash
-unspl_1: "No Results Found !"
 
-# updater
-upd_1: "`Checking for updates...`"
-upd_2: "`Oops.. Updater cannot continue due to some problems.`\n\n**LOGTRACE:**\n"
-upd_3: "**New UPDATE available for [[{}]]({}/tree/{}):\n\nCHANGELOG**\n\n{}"
-upd_4: "`Changelog is too big, view the file to see it.`"
-upd_5: "Click the below button to update."
-upd_6: "\n`Your BOT is`  **up-to-date**  `with`  **[[{}]]({}/tree/{})**\n"
-upd_7: "`Fast Soft Updating...`"
+  {}'
+upd_4: '`Changelog is too big, view the file to see it.`'
+upd_5: Click the below button to update.
+upd_6: '
 
-# upload download
-udl_1: "`Reply to the file/media you want to download...`"
-udl_2: "Download Successful..\nTo\n`{}`\nin `{}`"
-udl_3: "`Give a specific path to file`"
-udl_4: "`Trying to download...`"
-udl_5: "`You forgot to give link :(`"
-udl_6: "`This Directory is Empty.`"
-udl_7: "`You can't do that!`"
+  `Your BOT is`  **up-to-date**  `with`  **[[{}]]({}/tree/{})**
 
-# vctools
-vct_1: "`Voice Chat Started...`"
-vct_2: "**Successfully Changed VC Title to** `{}`"
-vct_3: "`Inviting Members to Voice Chat...`"
-vct_4: "`Voice Chat Stopped...`"
-vct_5: "`Invited {} users`"
-vct_6: "No input Found!"
+  '
+upd_7: '`Fast Soft Updating...`'
+udl_1: '`Reply to the file/media you want to download...`'
+udl_2: 'Download Successful..
 
-# words
-wrd_1: "• **Word :** `{}`\n• **Meaning :** __{}__\n\n• **Example :** __{}__"
+  To
+
+  `{}`
+
+  in `{}`'
+udl_3: '`Give a specific path to file`'
+udl_4: '`Trying to download...`'
+udl_5: '`You forgot to give link :(`'
+udl_6: '`This Directory is Empty.`'
+udl_7: '`You can''t do that!`'
+vct_1: '`Voice Chat Started...`'
+vct_2: '**Successfully Changed VC Title to** `{}`'
+vct_3: '`Inviting Members to Voice Chat...`'
+vct_4: '`Voice Chat Stopped...`'
+vct_5: '`Invited {} users`'
+vct_6: No input Found!
+wrd_1: '• **Word :** `{}`
+
+  • **Meaning :** __{}__
+
+
+  • **Example :** __{}__'
 wrd_2: "**Word** - `{}`\n\n**Synonyms** - \n"
 wrd_3: "**Word** - `{}`\n\n**Antonyms** - \n"
-wrd_4: "`Give a Word to Find Its Meaning..`"
-wrd_5: "Synonyms"
-wrd_6: "Antonyms"
-wrd_7: "No synonym found!!\n\n`{}`"
-wrd_8: "No Antonyms found!!\n\n`{}`"
+wrd_4: '`Give a Word to Find Its Meaning..`'
+wrd_5: Synonyms
+wrd_6: Antonyms
+wrd_7: 'No synonym found!!
 
-# profanitY
-prof_1: "`Added This Chat for Profanity Filtering!`"
-prof_2: "`Removed This Chat from Profanity Filtering!`"
 
-# notes
-notes_1: "`Use this Command with Reply and word to use a note.`"
-notes_2: "Done Note : `#{}` saved."
-notes_3: "`Give me the note handler which you want to remove.`"
-notes_4: "Notes Found In This Chats Are\n\n"
-notes_5: "No Notes Found Here"
+  `{}`'
+wrd_8: 'No Antonyms found!!
 
-# stickertools
-sts_1: "`You haven't written any article, Waifu is going away.`"
-sts_2: "`Reply to an Animated Sticker...`"
-sts_3: "**Please select from {} **"
-sts_4: "`Reply to Non Animated Sticker.`"
-sts_5: "**Pack Kanged Successfully**.\n**Kanged Pack:** [link]({})"
-sts_6: "`Reply to message/media...`"
-sts_7: "`Sticker added in a Different Pack !\nThis Pack is Newly created!\nYour pack can be found` [here](t.me/addstickers/{})"
-sts_8: "`Failed to add sticker, use` @Stickers `bot to add the sticker manually.`"
-sts_9: "`Ooo Animated Sticker 👀...`"
-sts_10: "`Reply to any media...`"
-sts_11: "Kanging this Sticker..."
-sts_12: "`Kanged!`\n`Emoji-` {}\n`Sticker Pack` [here](t.me/addstickers/{})"
-sts_13: "`Switching to Pack {} due to insufficient space`"
 
-# whichsong
-whs_1: "<• Reply to Audio File •>"
-whs_2: "`Trying to identify the song....`"
-whs_3: "Failed to Identify song :("
-whs_4: "**Song Recognised!**\nName: __{}__"
+  `{}`'
+prof_1: '`Added This Chat for Profanity Filtering!`'
+prof_2: '`Removed This Chat from Profanity Filtering!`'
+notes_1: '`Use this Command with Reply and word to use a note.`'
+notes_2: 'Done Note : `#{}` saved.'
+notes_3: '`Give me the note handler which you want to remove.`'
+notes_4: 'Notes Found In This Chats Are
 
-# webupload
-wbl_1: "`Provide a File Name pls..`"
 
-# writer
-writer_1: "`Give Some Text Too`"
+  '
+notes_5: No Notes Found Here
+sts_1: '`You haven''t written any article, Waifu is going away.`'
+sts_2: '`Reply to an Animated Sticker...`'
+sts_3: '**Please select from {} **'
+sts_4: '`Reply to Non Animated Sticker.`'
+sts_5: '**Pack Kanged Successfully**.
 
-# webshot
-wbs_1: "`Give a URL please!`"
-wbs_2: "Invalid URL!"
-wbs_3: "**WebShot Generated**\n**URL**: {}"
+  **Kanged Pack:** [link]({})'
+sts_6: '`Reply to message/media...`'
+sts_7: '`Sticker added in a Different Pack !
 
-# youtube
-youtube_1: "Give me a (youtube) URL to download audio from!"
-youtube_2: "`Give A Direct Audio Link To Download`"
-youtube_3: "Give me a (youtube) URL to download video from!"
-youtube_4: "`Give A Direct Video Link To Download`"
-youtube_5: "Give me a (youtube) search query to download audio from!"
-youtube_6: "`Downloading audio song...`"
-youtube_7: "Give me a (youtube) search query to download video from!"
-youtube_8: "`Downloading video song...`"
+  This Pack is Newly created!
 
-# ziptools
-zip_1: "Reply to any media/Document."
-zip_2: "First add All Files Via `{}addzip` then doZip to zip all files at one."
-zip_3: "`Reply to zip file only`"
+  Your pack can be found` [here](t.me/addstickers/{})'
+sts_8: '`Failed to add sticker, use` @Stickers `bot to add the sticker manually.`'
+sts_9: '`Ooo Animated Sticker 👀...`'
+sts_10: '`Reply to any media...`'
+sts_11: Kanging this Sticker...
+sts_12: '`Kanged!`
 
-# file share
-fsh_1: "**List of files stored.:**"
-fsh_2: "**File has been stored!**\n\n**Shareable link:** {}"
-fsh_3: "`Reply to a message to make a shareable link!`"
-fsh_4: "**No files stored!**"
+  `Emoji-` {}
 
-# getmsgs
-gms_1: "Provide a valid message link!"
-ls1: "`File doesn't exist or path is incorrect!`"
-th_1: "`Please reply to a file to download its thumbnail!`"
-th_2: "`Replied file has no thumbnail.`"
+  `Sticker Pack` [here](t.me/addstickers/{})'
+sts_13: '`Switching to Pack {} due to insufficient space`'
+whs_1: <• Reply to Audio File •>
+whs_2: '`Trying to identify the song....`'
+whs_3: Failed to Identify song :(
+whs_4: '**Song Recognised!**
 
-# ------------------------- assistant --------------------------#
+  Name: __{}__'
+wbl_1: '`Provide a File Name pls..`'
+writer_1: '`Give Some Text Too`'
+wbs_1: '`Give a URL please!`'
+wbs_2: Invalid URL!
+wbs_3: '**WebShot Generated**
 
-ast_1: "Choose which API you want to set."
-ast_2: "**remove.bg API**\nEnter your API key from remove.bg.\n\nUse /cancel to terminate the operation."
-ast_3: "Hey {}. Please browse through the options"
-ast_4: "List Of Available Languages."
+  **URL**: {}'
+youtube_1: Give me a (youtube) URL to download audio from!
+youtube_2: '`Give A Direct Audio Link To Download`'
+youtube_3: Give me a (youtube) URL to download video from!
+youtube_4: '`Give A Direct Video Link To Download`'
+youtube_5: Give me a (youtube) search query to download audio from!
+youtube_6: '`Downloading audio song...`'
+youtube_7: Give me a (youtube) search query to download video from!
+youtube_8: '`Downloading video song...`'
+zip_1: Reply to any media/Document.
+zip_2: First add All Files Via `{}addzip` then doZip to zip all files at one.
+zip_3: '`Reply to zip file only`'
+fsh_1: '**List of files stored.:**'
+fsh_2: '**File has been stored!**
 
-# inlinestuff
-instu_1: "App search. Enter app name!"
-instu_2: "Recent Searches.."
-instu_3: "Enter Query to Search"
-instu_4: "Success"
 
-# games
-games_1: "Choose The Game 🎮"
-games_2: "Choose Category!"
-games_3: "Choose Difficulty Level"
-games_4: "Choose Number of Questions.."
-games_5: "Choose Time Interval..."
+  **Shareable link:** {}'
+fsh_3: '`Reply to a message to make a shareable link!`'
+fsh_4: '**No files stored!**'
+gms_1: Provide a valid message link!
+ls1: '`File doesn''t exist or path is incorrect!`'
+th_1: '`Please reply to a file to download its thumbnail!`'
+th_2: '`Replied file has no thumbnail.`'
+ast_1: Choose which API you want to set.
+ast_2: '**remove.bg API**
+
+  Enter your API key from remove.bg.
+
+
+  Use /cancel to terminate the operation.'
+ast_3: Hey {}. Please browse through the options
+ast_4: List Of Available Languages.
+instu_1: App search. Enter app name!
+instu_2: Recent Searches..
+instu_3: Enter Query to Search
+instu_4: Success
+games_1: Choose The Game 🎮
+games_2: Choose Category!
+games_3: Choose Difficulty Level
+games_4: Choose Number of Questions..
+games_5: Choose Time Interval...
 games_6: "**• Starting Quiz in 5 secs.** \n**• Level :** {}\n**• Qs :** {}"
+clst_1: '`Userbot dyno build in progress, please wait for it to complete.`'
+clst_2: '`Successfully Updated!
 
-# callbackstuffs
-clst_1: "`Userbot dyno build in progress, please wait for it to complete.`"
-clst_2: "`Successfully Updated!\nRestarting, please wait...`"
-clst_3: "■ Generating Changelogs..."
-clst_4: "Something went wrong..."
-clst_5: "Done!"
+  Restarting, please wait...`'
+clst_3: ■ Generating Changelogs...
+clst_4: Something went wrong...
+clst_5: Done!
+pmbot_1: '**You need to join below chat(s) in order to chat with my master!
 
-# pmbot
-pmbot_1: "**You need to join below chat(s) in order to chat with my master!\n\n**"
-pmbot_2: "Please reply to someone to ban him."
-pmbot_3: "User is already banned!"
-pmbot_4: "`GoodBye! You have been banned.`\n**Further messages you send will not be forwarded.**"
-pmbot_5: "Please reply to someone to Unban him."
-pmbot_6: "User was never banned!"
-pmbot_7: "`Congrats! You have been unbanned.`"
 
-# -------------------------- VcBot ------------------------------- #
+  **'
+pmbot_2: Please reply to someone to ban him.
+pmbot_3: User is already banned!
+pmbot_4: '`GoodBye! You have been banned.`
 
-vcbot_1: "`Left the voice chat.`"
-vcbot_2: "**ERROR:**\n{}"
-vcbot_3: "• Volume Changed to `{}%` •"
-vcbot_4: "`Please specify a volume from 1 to 200!`"
-vcbot_5: "`Re-joining this voice chat.`"
-vcbot_6: "You haven't connected to a voice chat!"
-vcbot_7: "`Keep patience... It'll take some time.`"
-vcbot_8: "Give only youtube playlist"
-vcbot_9: "Are You Kidding Me?\nWhat to Play?"
-vcbot_10: "Removed Chat from Vc AUTH Groups!"
-vcbot_11: "`Getting Voice Chat Bot Users List...`"
-vcbot_12: "`Muted playback in this chat.`"
-vcbot_13: "`Resumed playback in this chat.`"
-vcbot_14: "`Paused playback in this chat.`"
-vcbot_15: "Please specify a song name or reply to a video file !"
-vcbot_16: "Chat is Not in Vc Auth list..."
-vcbot_17: "`Reply to user's msg or add it's id/username...`"
-vcbot_18: "• Vc Auth List is Empty.."
-vcbot_19: "Already Authed This Chat!"
-vcbot_20: "`Downloading and converting...`"
-vcbot_21: "• Nothing in queue!"
-vcbot_22: "`Cleaned All Queues In Chat`"
+  **Further messages you send will not be forwarded.**'
+pmbot_5: Please reply to someone to Unban him.
+pmbot_6: User was never banned!
+pmbot_7: '`Congrats! You have been unbanned.`'
+vcbot_1: '`Left the voice chat.`'
+vcbot_2: '**ERROR:**
 
-# Help Menus
+  {}'
+vcbot_3: • Volume Changed to `{}%` •
+vcbot_4: '`Please specify a volume from 1 to 200!`'
+vcbot_5: '`Re-joining this voice chat.`'
+vcbot_6: You haven't connected to a voice chat!
+vcbot_7: '`Keep patience... It''ll take some time.`'
+vcbot_8: Give only youtube playlist
+vcbot_9: 'Are You Kidding Me?
 
-cmda: "✘ Commands Available"
+  What to Play?'
+vcbot_10: Removed Chat from Vc AUTH Groups!
+vcbot_11: '`Getting Voice Chat Bot Users List...`'
+vcbot_12: '`Muted playback in this chat.`'
+vcbot_13: '`Resumed playback in this chat.`'
+vcbot_14: '`Paused playback in this chat.`'
+vcbot_15: Please specify a song name or reply to a video file !
+vcbot_16: Chat is Not in Vc Auth list...
+vcbot_17: '`Reply to user''s msg or add it''s id/username...`'
+vcbot_18: • Vc Auth List is Empty..
+vcbot_19: Already Authed This Chat!
+vcbot_20: '`Downloading and converting...`'
+vcbot_21: • Nothing in queue!
+vcbot_22: '`Cleaned All Queues In Chat`'
+cmda: ✘ Commands Available
 help_admintools: "-\n\n• `.promote <reply to user/userid/username>`\n• `.demote`\n    Promote/Demote the user in the chat.\n\n• `.ban <reply to user/userid/username> <reason>`\n• `.unban`\n    Ban/Unban the user from the chat.\n\n• `.kick <reply to user/userid/username> <reason>`\n    Kick the user from the chat.\n\n• `.pin <reply to message>`\n    Pin the message in the chat\n• `.tpin <time> <temp pin message>`\n• `.unpin (all) <reply to message>`\n    Unpin the messages in the chat.\n\n• `.pinned`\n   Get pinned message in the current chat.\n• `.listpinned`\n   Get all pinned messages in current chat\n\n• `.autodelete <24h/7d/1m/off>`\n   Enable Auto Delete Messages in Chat.\n\n• `.purge <reply to message>`\n    Purge all messages from the replied message.\n\n• `.purgeme <reply to message>`\n    Purge Only your messages from the replied message.\n\n• `.purgeall`\n    Delete all msgs of replied user.\n"
 help_afk: " -\n\n• `{i}afk <optional reason>`\n    AFK means away from keyboard,\n    After this is activated, if someone tags or messages you, he/she would get an automated reply from the bot.\n\n    (Note : Set a media file in afk messages by replying to any media with `{i}afk <reason>`).\n\n"
 help_antiflood: " -\n\n• `{i}setflood <integer>`\n    Set flood limit in a chat.\n\n• `{i}remflood`\n    Remove flood limit from a chat.\n\n• `{i}getflood`\n    Get flood limit of a chat.\n"
@@ -593,9 +714,16 @@ help_beautify: " -\n\n• `{i}carbon <text/reply to msg/reply to document>`\n   
 help_blacklist: " -\n\n• `{i}blacklist <word/all words with a space>`\n    blacklist the choosen word in that chat.\n\n• `{i}remblacklist <word>`\n    Remove the word from blacklist..\n\n• `{i}listblacklist`\n    list all blacklisted words.\n\n  'if a person uses blacklist Word his/her msg will be deleted'\n  'And u Must be Admin in that Chat'\n"
 help_bot: "\n\n• `{i}alive` | `{i}alive inline`\n    Check if your bot is working.\n\n• `{i}ping`\n    Check HaikX's response time.\n\n• `{i}update`\n    See changelogs if any update is available.\n\n• `{i}cmds`\n    View all plugin names.\n\n• `{i}restart`\n    To restart your bot.\n\n• `{i}logs (sys)`\n    Get the full terminal logs.\n• `{i}logs carbon`\n    Get the carbonized sys logs.\n• `{i}logs heroku`\n   Get the latest 100 lines of heroku logs.\n\n• `{i}shutdown`\n    Turn off your bot.\n"
 help_broadcast: "\n\n• `{i}addch <id/reply to list/none>`\n    Add chat to database. Adds current chat if no id specified.\n\n• `{i}remch <all/id/none>`\n    Removes the specified chat (current chat if none specified), or all chats.\n\n• `{i}broadcast <reply to msg>`\n    Send the replied message to all chats in database.\n\n• `{i}forward <reply to msg>`\n     Forward the message to all chats in database.\n\n• `{i}listchannels`\n    To get list of all added chats.\n"
-help_button: " -\n\n• `{i}button <text with button format`\n   create button u can reply to pic also\n\nFormat:- `{i}button Hey There! @UseHaikX 😎.\n[HaikX | t.me/theHaikX][Support | t.me/HaikXSupportChat | same]\n[HaikX | t.me/HaikX]`\n"
-help_calculator: " -\n\n•`{i}calc` - Inline Calculator\n\n"
-help_channelhacks: "\n\n🔹 `{i}shift <from channel> | <to channel>`\n     This will transfer all old post from channel A to channel B.\n      (u can use username or id of channel too)\n      example : `{i}shift @abc | @xyz`\n      [note - this (' | ') sign is nessesary]\n      `{i}shift -m @abc | @xyz` - only photos, videos and files\n      `{i}shift t.me/abc/150 | @xyz` - start from post 150\n\n🔹 For auto-posting/forwarding all new message from any source channel to any destination channel.\n\n   `{i}asource <channel username or id>`\n      This add source channel to database\n   `{i}dsource <channel username or id>`\n      This remove source channels from database\n   `{i}listsource <channel username or id>`\n      Show list of source channels\n\n\n   `{i}adest <channel username or id>`\n      This add Ur channels to database\n   `{i}ddest <channel username or id>`\n      This Remove Ur channels from database\n   `{i}listdest <channel username or id>`\n      Show List of Ur channels\n\n   'you can set many channels in database'\n   'For activating auto-post use `{i}setdb AUTOPOST True` '\n"
+help_button: " -\n\n• `{i}button <text with button format`\n   create button u can reply to pic also\n\nFormat:- `{i}button Hey There! @UseHaikX \U0001F60E.\n[HaikX | t.me/theHaikX][Support | t.me/HaikXSupportChat | same]\n[HaikX | t.me/HaikX]`\n"
+help_calculator: ' -
+
+
+  •`{i}calc` - Inline Calculator
+
+
+  '
+help_channelhacks: "\n\n\U0001F539 `{i}shift <from channel> | <to channel>`\n     This will transfer all old post from channel A to channel B.\n      (u can use username or id of channel too)\n      example : `{i}shift @abc | @xyz`\n      [note - this (' | ') sign is nessesary]\n      `{i}shift -m @abc | @xyz` - only photos, videos and files\n      `{i}shift t.me/abc/150 | @xyz` - start from post 150\n\n\U0001F539 For auto-posting/forwarding all new message from any source channel to any destination channel.\n\n   `{i}asource <channel username or id>`\n      This add source channel to database\n   `{i}dsource <channel username or id>`\n      This remove source channels from database\n   `{i}listsource <channel username or id>`\n      Show list of source channels\n\n\n   `{i}adest <channel username or id>`\n      This add Ur channels to database\n   `{i}ddest <channel username or id>`\n      This Remove Ur channels from database\n   `{i}listdest <channel username or id>`\n      Show List\
+  \ of Ur channels\n\n   'you can set many channels in database'\n   'For activating auto-post use `{i}setdb AUTOPOST True` '\n"
 help_chatbot: " -\n\n• `{i}addai <reply to user/give username/userid>`\n   Add a AI ChatBot to reply to that user.\n   Give it a personality: `{i}addai @user | sarcastic pirate`, or reply with `{i}addai sarcastic pirate`.\n\n• `{i}remai <reply to user/give username/userid>`\n   Remove the AI ChatBot.\n\n• `{i}repai <reply to user/give a message>`\n   Reply to the user with a message by an AI.\n\n• `{i}listai`\n   List the currently AI added users.\n\nOptional BYOK: `setdb GEMINI_API_KEY <key>` or `setdb ANTHROPIC_KEY <key>`.\nIf both are set, `setdb CHATBOT_PROVIDER claude` puts Claude first.\nModels: `GEMINI_MODEL`, `ANTHROPIC_MODEL`. Falls back to a free keyless AI.\n"
 help_chats: " -\n\n• `{i}delchat <optional- username/id>`\n    Delete the group this cmd is used in.\n\n• `{i}getlink`\n• `{i}getlink r` - `create link with admin approval`\n• `{i}getlink r title_here` - `admin approval with link title`\n• `{i}getlink 10` - `usage limit in new link`\n    Get link of group this cmd is used in.\n\n• `{i}create (g|b|c) <group_name> ; <optional-username>`\n    Create group woth a specific name.\n    g - megagroup/supergroup\n    b - small group\n    c - channel\n\n• `{i}setgpic <reply to Photo><chat username>`\n    Set Profile photo of Group.\n\n• `{i}delgpic <chat username -optional>`\n    Delete Profile photo of Group.\n\n• `{i}unbanall`\n    Unban all Members of a group.\n\n• `{i}rmusers`\n    Remove users specifically.\n"
 help_cleanaction: " -\n\n•`{i}addclean`\n    Clean all Upcoming action msg in added chat like someone joined/left/pin etc.\n\n•`{i}remclean`\n    Remove chat from database.\n\n•`{i}listclean`\n   To get list of all chats where its activated.\n\n"
@@ -612,9 +740,11 @@ help_fileshare: " -\n\n• `{i}store <reply_to_message>`\n   Store the replied m
 help_filter: " -\n\n• `{i}addfilter <word><reply to a message>`\n    add the used word as filter relating to replied message.\n\n• `{i}remfilter <word>`\n    Remove the filtered user..\n\n• `{i}listfilter`\n    list all filters.\n"
 help_fontgen: "\n• `{i}font <font name> : <text>`\n    Generate different fonts for the text.\n\n• `{i}font`\n    To get list of fonts\n"
 help_giftools: "\n\n•`{i}invertgif`\n  Make Gif Inverted(negative).\n\n•`{i}bwgif`\n  Make Gif black and white\n\n•`{i}rvgif`\n  Reverse a gif\n\n•`{i}vtog`\n  Reply To Video , It will Create Gif\n  Video to Gif\n\n•`{i}gif <query>`\n   Send video regarding to query.\n"
-help_globaltools: " -\n\n• `{i}gban <reply user/ username>`\n• `{i}ungban`\n    Ban/Unban Globally.\n\n• `{i}gstat <reply to user/userid/username>`\n   Check if user is GBanned.\n\n• `{i}listgban` : List all GBanned users.\n\n• `{i}gmute` | `{i}ungmute` <reply user/ username>\n    Mute/UnMute Globally.\n\n• `{i}gkick <reply/username>` `Globally Kick User`\n• `{i}gcast <text/reply>` `Globally Send msg in all grps`\n\n• `{i}gadmincast <text/reply>` `Globally broadcast in your admin chats`\n• `{i}gucast <text/reply>` `Globally send msg in all pm users`\n\n• `{i}gblacklist <chat id/username/nothing (for current chat)`\n   Add chat to blacklist and ignores global broadcast.\n• `{i}ungblacklist` `Remove the chat from blacklist.`\n\n• `{i}gpromote <reply to user> <channel/group/all> <rank>`\n    globally promote user where you are admin\n    - Set whether To promote only in groups/channels/all.\n    Eg- `gpromote group boss` ~ promotes user in all grps.\n        `gpromote @username all sar` ~ promote the user in all group & channel\n• `{i}gdemote` - `demote user globally`\n"
+help_globaltools: " -\n\n• `{i}gban <reply user/ username>`\n• `{i}ungban`\n    Ban/Unban Globally.\n\n• `{i}gstat <reply to user/userid/username>`\n   Check if user is GBanned.\n\n• `{i}listgban` : List all GBanned users.\n\n• `{i}gmute` | `{i}ungmute` <reply user/ username>\n    Mute/UnMute Globally.\n\n• `{i}gkick <reply/username>` `Globally Kick User`\n• `{i}gcast <text/reply>` `Globally Send msg in all grps`\n\n• `{i}gadmincast <text/reply>` `Globally broadcast in your admin chats`\n• `{i}gucast <text/reply>` `Globally send msg in all pm users`\n\n• `{i}gblacklist <chat id/username/nothing (for current chat)`\n   Add chat to blacklist and ignores global broadcast.\n• `{i}ungblacklist` `Remove the chat from blacklist.`\n\n• `{i}gpromote <reply to user> <channel/group/all> <rank>`\n    globally promote user where you are admin\n    - Set whether To promote only in groups/channels/all.\n    Eg- `gpromote group boss` ~ promotes user in all grps.\n        `gpromote @username all sar` ~ promote\
+  \ the user in all group & channel\n• `{i}gdemote` - `demote user globally`\n"
 help_greetings: " -\n\n---- Welcomes ----\n• `{i}setwelcome <message/reply to message>`\n    Set welcome message in the current chat.\n\n• `{i}clearwelcome`\n    Delete the welcome in the current chat.\n\n• `{i}getwelcome`\n    Get the welcome message in the current chat.\n\n---- GoodByes ----\n• `{i}setgoodbye <message/reply to message>`\n    Set goodbye message in the current chat.\n\n• `{i}cleargoodbye`\n    Delete the goodbye in the current chat.\n\n• `{i}getgoodbye`\n    Get the goodbye message in the current chat.\n\n• `{i}thankmembers on/off`\n    Send a thank you sticker on hitting a members count of 100*x in your groups.\n"
-help_imagetools: " -\n\n• `{i}border <reply to photo/sticker>`\n    To create border around that media..\n    Ex - `{i}border 12,22,23`\n       - `{i}border 12,22,23 ; width (in number)`\n\n• `{i}grey <reply to any media>`\n    To make it black nd white.\n\n• `{i}color <reply to any Black nd White media>`\n    To make it Colorfull.\n\n• `{i}toon <reply to any media>`\n    To make it toon.\n\n• `{i}danger <reply to any media>`\n    To make it look Danger.\n\n• `{i}negative <reply to any media>`\n    To make negative image.\n\n• `{i}blur <reply to any media>`\n    To make it blurry.\n\n• `{i}quad <reply to any media>`\n    create a Vortex.\n\n• `{i}mirror <reply to any media>`\n    To create mirror pic.\n\n• `{i}flip <reply to any media>`\n    To make it flip.\n\n• `{i}sketch <reply to any media>`\n    To draw its sketch.\n\n• `{i}blue <reply to any media>`\n    just cool.\n\n• `{i}csample <color name /color code>`\n   example : `{i}csample red`\n             `{i}csample #ffffff`\n\n• `{i}pixelator <reply image>`\n    Create a Pixelated Image..\n"
+help_imagetools: " -\n\n• `{i}border <reply to photo/sticker>`\n    To create border around that media..\n    Ex - `{i}border 12,22,23`\n       - `{i}border 12,22,23 ; width (in number)`\n\n• `{i}grey <reply to any media>`\n    To make it black nd white.\n\n• `{i}color <reply to any Black nd White media>`\n    To make it Colorfull.\n\n• `{i}toon <reply to any media>`\n    To make it toon.\n\n• `{i}danger <reply to any media>`\n    To make it look Danger.\n\n• `{i}negative <reply to any media>`\n    To make negative image.\n\n• `{i}blur <reply to any media>`\n    To make it blurry.\n\n• `{i}quad <reply to any media>`\n    create a Vortex.\n\n• `{i}mirror <reply to any media>`\n    To create mirror pic.\n\n• `{i}flip <reply to any media>`\n    To make it flip.\n\n• `{i}sketch <reply to any media>`\n    To draw its sketch.\n\n• `{i}blue <reply to any media>`\n    just cool.\n\n• `{i}csample <color name /color code>`\n   example : `{i}csample red`\n             `{i}csample #ffffff`\n\n• `{i}pixelator\
+  \ <reply image>`\n    Create a Pixelated Image..\n"
 help_instagram: " -\n\n• `{i}instadl <Instagram Url>`\n  `Download Instagram Media...`\n\n• `{i}instadata <username>`\n  `Get Instagram Data of someone or self`\n\n• `{i}instaul <reply video/photo> <caption>`\n  `Upload Media to Instagram...`\n\n• `{i}igtv <reply video> <caption>`\n  `Upload Media to Igtv...`\n\n• `{i}reels <reply video> <caption>`\n  `Upload Media to Instagram reels...`\n\n• Go Inline with Your Assistant with query `instatm`\n   To get home page's posts...\n\n• Fill `INSTA_USERNAME` and `INSTA_PASSWORD`\n  before using it..\n"
 help_locks: " -\n\n• `{i}lock <msgs/media/sticker/gif/games/inline/polls/invites/pin/changeinfo>`\n    Lock the Used Setting in Used Group.\n\n• `{i}unlock <msgs/media/sticker/gif/games/inline/polls/invites/pin/changeinfo>`\n    UNLOCK the Used Setting in Used Group.\n"
 help_logo: " -\n\n• `{i}logo <text>`\n   Generate a logo of the given Text\n   Or Reply To image , to write ur text on it.\n   Or Reply To Font File, To write with that font.\n\n"
@@ -639,7 +769,8 @@ help_tag: " -\n\n• `{i}tagall`\n    Tag Top 100 Members of chat.\n\n• `{i}ta
 help_tools: " -\n\n• `{i}circle`\n    Reply to a audio song or gif to get video note.\n\n• `{i}ls`\n    Get all the Files inside a Directory.\n\n• `{i}bots`\n    Shows the number of bots in the current chat with their perma-link.\n\n• `{i}hl <a link> <text-optional>`\n    Embeds the link with a whitespace as message.\n\n• `{i}id`\n    Reply a Sticker to Get Its Id\n    Reply a User to Get His Id\n    Without Replying You Will Get the Chat's Id\n\n• `{i}sg <reply to a user><username/id>`\n    Get His Name History of the replied user.\n\n• `{i}tr <dest lang code> <(reply to) a message>`\n    Get translated message.\n\n• `{i}webshot <url>`\n    Get a screenshot of the webpage.\n\n• `{i}shorturl <url> <id-optional>`\n    shorten any url...\n"
 help_unsplash: " -\n\n• {i}unsplash <search query> ; <no of pics>\n    Unsplash Image Search.\n"
 help_usage: "\n\n• `{i}usage`\n    Get overall usage.\n\n• `{i}usage heroku`\n   Get heroku stats.\n\n• `{i}usage db`\n   Get database storage usage.\n"
-help_utilities: " -\n\n• `{i}kickme` : Leaves the group.\n\n• `{i}date` : Show Calender.\n\n• `{i}listreserved`\n    List all usernames (channels/groups) you own.\n\n• `{i}stats` : See your profile stats.\n\n• `{i}paste` - `Include long text / Reply to text file.`\n\n• `{i}info <username/userid/chatid>`\n    Reply to someone's msg.\n\n• `{i}invite <username/userid>`\n    Add user to the chat.\n\n• `{i}rmbg <reply to pic>`\n    Remove background from that picture.\n\n• `{i}telegraph <reply to media/text>`\n    Upload media/text to telegraph.\n\n• `{i}json <reply to msg>`\n    Get the json encoding of the message.\n\n• `{i}suggest <reply to message> or <poll title>`\n    Create a Yes/No poll for the replied suggestion.\n\n• `{i}ipinfo <ipAddress>` : Get info about that IP address.\n\n• `{i}cpy <reply to message>`\n   Copy the replied message, with formatting. Expires in 24hrs.\n• `{i}pst`\n   Paste the copied message, with formatting.\n\n• `{i}thumb <reply file>` : Download the thumbnail of the replied file.\n\n• `{i}getmsg <message link>`\n  Get messages from chats with forward/copy restrictions.\n"
+help_utilities: " -\n\n• `{i}kickme` : Leaves the group.\n\n• `{i}date` : Show Calender.\n\n• `{i}listreserved`\n    List all usernames (channels/groups) you own.\n\n• `{i}stats` : See your profile stats.\n\n• `{i}paste` - `Include long text / Reply to text file.`\n\n• `{i}info <username/userid/chatid>`\n    Reply to someone's msg.\n\n• `{i}invite <username/userid>`\n    Add user to the chat.\n\n• `{i}rmbg <reply to pic>`\n    Remove background from that picture.\n\n• `{i}telegraph <reply to media/text>`\n    Upload media/text to telegraph.\n\n• `{i}json <reply to msg>`\n    Get the json encoding of the message.\n\n• `{i}suggest <reply to message> or <poll title>`\n    Create a Yes/No poll for the replied suggestion.\n\n• `{i}ipinfo <ipAddress>` : Get info about that IP address.\n\n• `{i}cpy <reply to message>`\n   Copy the replied message, with formatting. Expires in 24hrs.\n• `{i}pst`\n   Paste the copied message, with formatting.\n\n• `{i}thumb <reply file>` : Download the thumbnail of\
+  \ the replied file.\n\n• `{i}getmsg <message link>`\n  Get messages from chats with forward/copy restrictions.\n"
 help_variables: " -\n\n• `{i}get var <variable name>`\n   Get value of the given variable name.\n\n• `{i}get type <variable name>`\n   Get variable type.\n\n• `{i}get db <key>`\n   Get db value of the given key.\n\n• `{i}get keys`\n   Get all redis keys.\n"
 help_vctools: " -\n\n• `{i}startvc`\n    Start Group Call in a group.\n\n• `{i}stopvc`\n    Stop Group Call in a group.\n\n• `{i}vctitle <title>`\n    Change the title Group call.\n\n• `{i}vcinvite`\n    Invite all members of group in Group Call.\n    (You must be joined)\n"
 help_videotools: " -\n\n•`{i}sample <duration in seconds>`\n   Creates Short sample of video..\n\n• `{i}vshots <number of shots>`\n   Creates screenshot of video..\n\n• `{i}vtrim <start time> - <end time> in seconds`\n    Crop a Lengthy video..\n"
@@ -647,3 +778,2324 @@ help_warn: "\n\n•`{i}warn <reply to user> <reason>`\n    Gives Warn.\n\n•`{i
 help_webupload: " -\n\n• `{i}webupload`\n    Upload files on another server.\n"
 help_words: " -\n\n• `{i}meaning <word>`\n    Get the meaning of the word.\n\n• `{i}synonym <word>`\n    Get all synonyms.\n\n• `{i}antonym <word>`\n    Get all antonyms.\n\n• `{i}ud <word>`\n    Fetch word defenition from urbandictionary.\n"
 help_ziptools: "\n\n• `{i}zip <reply to file>`\n    zip the replied file\n    To set password on zip: `{i}zip <password>` reply to file\n\n• `{i}unzip <reply to zip file>`\n    unzip the replied file.\n\n• `{i}azip <reply to file>`\n   add file to batch for batch upload zip\n\n• `{i}dozip`\n   upload batch zip the files u added from `{i}azip`\n   To set Password: `{i}dozip <password>`\n\n"
+s_userlogs_1: '`[CANT_ACCESS_CHAT]` `Maybe already left or got banned.`'
+s_userlogs_2: Replied to
+s_profile_1: 'Profile bio changed to
+
+  `{p0}`'
+s_profile_2: 'Error occured.
+
+  `{p0}`'
+s_profile_3: Name changed to `{p0}`
+s_profile_4: '`My Profile Photo has Successfully Changed !`'
+s_profile_5: '`Successfully deleted {p0} profile picture(s).`'
+s_profile_6: '`Pfp Not Found...`'
+s_profile_7: Downloaded pfp to [ `{p0}` ].
+s_stories_1: '__ERROR: {p0}__'
+s_admintools_1: '**ERROR:**`{p0}`'
+s_admintools_2: '`Unpinned!`'
+s_admintools_3: 'Purged {p0} Messages! '
+s_admintools_4: Purged {p0} Messages!
+s_admintools_5: '`Reply to a message to purge from or use it like ``purgeme <num>`'
+s_admintools_6: '**KickAll Done!**
+
+  **Kicked:** `{p0}`
+
+  **Failed:** `{p1}`'
+s_antiflood_1: '#AntiFlood
+
+
+  {p0}'
+s_antiflood_2: '#Antiflood
+
+
+  `Muted `[{p0}](tg://user?id={p1})` in {p2}`'
+s_antiflood_3: Unmute
+s_antiflood_4: '#Antiflood
+
+
+  `Unmuted `[{p0}](tg://user?id={p1})` in {p2}`'
+s_forcesubscribe_1: forcesub
+s_forcesubscribe_2: 'Please Join That Channel !
+
+  Then Click This Button !'
+s_globaltools_1: 'Promoted The Replied Users in Total : {p0} {p1} chats'
+s_globaltools_2: '`Give someone''s username/id or replied to user.'
+s_globaltools_3: 'Promoted {p0} in Total : {p1} {p2} chats.'
+s_globaltools_4: 'Demoted The Replied Users in Total : {p0} {p1} chats'
+s_globaltools_5: 'Demoted {p0} in Total : {p1} {p2} chats.'
+s_globaltools_6: 'Failed to get User...
+
+  Error: {p0}'
+s_globaltools_7: '`User/Channel is not Gbanned...`'
+s_globaltools_8: '`Ungbaned` {p0} in {p1} `chats.
+
+  Removed from gbanwatch.`'
+s_globaltools_9: '`User is already gbanned and added to gbanwatch.`'
+s_globaltools_10: '`Give some text to Globally Broadcast or reply a message..`'
+s_globaltools_11: Done in {p0} chats, error in {p1} chat(s)
+s_globaltools_12: '`Reply to some msg or add their id.`'
+s_globaltools_13: '`Gkicked` [{p0}](tg://user?id={p1}) `in {p2} chats.`'
+s_globaltools_14: '`Gmuted` {p0} `in {p1} chats.`'
+s_globaltools_15: '`Ungmuted` {p0} `in {p1} chats.`'
+s_globaltools_16: '`You haven''t GBanned anyone!`'
+s_globaltools_17: List of users GBanned by {p0}
+s_mute_1: '`Successfully Muted` [{p0}](tg://user?id={p1}) `in {p2} for {p3}`'
+s_mute_2: '`Successfully Unmuted` [{p0}](tg://user?id={p1}) `in {p2}`'
+s_mute_3: '`Successfully Muted` {p0} `in {p1}`'
+s_nightmode_1: '**NightMode Off**
+
+
+  Group Opened 🥳.'
+s_nightmode_2: '**NightMode : Group Closed**
+
+
+  Group Will Open At `{p0}:{p1}`'
+s_nsfwfilter_1: Get Api from deepai.org and Add It `{p0}setdb DEEP_API your-api`
+s_nsfwfilter_2: '**NSFW Warn {p0}/3** To [{p1}](tg://user?id={p2})
+
+  NSFW prohibited! Repeated violation would lead to {p3}'
+s_nsfwfilter_3: 'NSFW Warn 3/3 to [{p0}](tg://user?id={p1})
+
+
+  **Action Taken** : {p2}'
+s_nsfwfilter_4: 'NSFW Warn 3/3 to [{p0}](tg://user?id={p1})
+
+
+  Unable to {p2}.'
+s_nsfwfilter_5: '**NSFW Warn 1/3** To [{p0}](tg://user?id={p1})
+
+  NSFW prohibited! Repeated violation would lead to {p2}'
+s_warn_1: '**WARNING :** {p0}/{p1}
+
+  **To :**{p2}
+
+  **Be Careful !!!**
+
+
+  **Reason** : {p3}'
+s_about_1: Addons
+s_about_2: Support Group
+s_about_3: Start >>
+s_about_4: '**[Click Here]({p0})**'
+s_help_1: • Manager Help •
+s_inline_1: • Repo •
+s_inline_2: • Support •
+s_inline_3: HaikX Userbot
+s_inline_4: Userbot | Telethon
+s_inline_5: 👥 HAIKX PORTAL
+s_inline_6: HaikX Help Menu
+s_inline_7: Paste
+s_inline_8: Pasted to Spacebin 🌌
+s_inline_9: SpaceBin
+s_inline_10: Raw
+s_inline_11: •Stats•
+s_inline_12: Do '{p0}update' to update..
+s_inline_13: Update Now
+s_inline_14: HaikX Op
+s_inline_15: HaikX
+s_bot_1: '**HaikX Logs.**'
+s_bot_2: Inline Alive
+s_bot_3: HaikX
+s_bot_4: • **Update Available** •
+s_bot_5: Changelogs
+s_bot_6: <strong><a href="{p0}">[ChangeLogs]</a></strong>
+s_bot_7: <code>Your BOT is </code><strong>up-to-date</strong><code> with </code><strong><a href="https://github.com/Ho3einX/HaikX/tree/{p0}">[{p1}]</a></strong>
+s_calculator_1: cleared
+s_calculator_2: 'Answer : {p0}'
+s_calculator_3: None
+s_core_1: Packing the codes...
+s_core_2: Packed. Now loading the plugin..
+s_database_1: '**DB Key Rename Successful
+
+  Old Key :** `{p0}`
+
+  **New Key :** `{p1}`'
+s_devtools_1: 'Error: `{p0}`'
+s_devtools_2: '`neofetch` is not installed or printed nothing.'
+s_devtools_3: 'Unknown Response from Carbon: `{p0}`
+
+
+  stdout`:{p1}`
+
+  stderr: `{p2}`'
+s_devtools_4: Malicious Activities suspected by {p0}
+s_devtools_5: '`Malicious Activities suspected⚠️!
+
+  Reported to owner. Aborted this request!`'
+s_tools_1: '`{p0}tr LanguageCode` as reply to a message'
+s_tools_2: '`Creating video note...`'
+s_tools_3: '`Uploading...`'
+s_tools_4: '`Reply to  user''s text message to get name/username history or give userid/username`'
+s_tools_5: '`Can''t fetch the user...`'
+s_tools_6: '`Processing...`'
+s_tools_7: '`Please unblock @SangMata_beta_bot and try again`'
+s_tools_8: '`Bot can''t fetch results`'
+s_tools_9: '`The user doesn''t have any record`'
+s_tools_10: 'Error with playwright:
+
+  `{p0}`'
+s_utilities_1: '**ERROR :** {p0}'
+s_utilities_2: 'ERROR : {p0}'
+s_utilities_3: Successfully invited `{p0}` to `{p1}`
+s_utilities_4: 'Bots can only be added as Admins in Channel.
+
+  Better Use `{p0}promote {p1}`'
+s_utilities_5: Use `{p0}rmbg` as reply to a pic to remove its background.
+s_utilities_6: '**ERROR ~** `{p0}`,
+
+  `{p1}`'
+s_utilities_7: '`Please reply to a message to make a suggestion poll!`'
+s_utilities_8: '`Oops, you can''t send polls here!
+
+
+  {p0}`'
+s_utilities_9: Nothing was copied! Use `{p0}cpy` as reply to a message first!
+s_variables_1: Such a var doesn't exist!
+s_variables_2: '**Variable** - `{p0}`
+
+  **Value**: `{p1}`
+
+  **Type**: Redis Key.'
+s_variables_3: '**Variable** - `{p0}`
+
+  **Value**: `{p1}`
+
+  **Type**: Env Var.'
+s_variables_4: '**Variable** - `{p0}`
+
+  **Type**: Redis Key.'
+s_variables_5: '**Variable** - `{p0}`
+
+  **Type**: Env Var.'
+s_variables_6: '**Key** - `{p0}`
+
+  **Value**: `{p1}`'
+s_variables_7: No such key!
+s_variables_8: '**List of DB Keys :**
+
+  {p0}'
+s_misc_1: Pin:- {p0}
+s_search_1: '`Dimension ~ {p0} : {p1}`
+
+  Sauce ~ [{p2}](google.com{p3})'
+s_search_2: Similar Images Realted to Search
+s_search_3: '`{p0}`
+
+  `From Saavn`'
+s_twitter_1: '✨ **Successfully Posted!**
+
+
+  🔗 https://x.com/{p0}/status/{p1}'
+s_twitter_2: '❌ **Error:**
+
+  `{p0}`'
+s_twitter_3: 😕 `No media found in tweet!`
+s_twitter_4: ✅ Successfully downloaded {p0} media items!
+s_twitter_5: 😕 `No media could be downloaded!`
+s_unsplash_1: Uploaded {p0} Images!
+s_weather_1: '{p0}, {p1}
+
+
+  ╭────────────────•
+
+  ╰➢ **𝖶𝖾𝖺𝗍𝗁𝖾𝗋:** {p2}
+
+  ╰➢ **𝖳𝗂𝗆𝖾𝗓𝗈𝗇𝖾:** {p3}
+
+  ╰➢ **𝖲𝗎𝗇𝗋𝗂𝗌𝖾:** {p4}
+
+  ╰➢ **𝖲𝗎𝗇𝗌𝖾𝗍:** {p5}
+
+  ╰➢ **𝖶𝗂𝗇𝖽:** {p6}
+
+  ╰➢ **𝖳𝖾𝗆𝗉𝖾𝗋𝖺𝗍𝗎𝗋𝖾:** {p7}°C
+
+  ╰➢ **𝖥𝖾𝖾𝗅𝗌 𝗅𝗂𝗄𝖾:** {p8}°C
+
+  ╰➢ **𝖬𝗂𝗇𝗂𝗆𝗎𝗆:** {p9}°C
+
+  ╰➢ **𝖬𝖺𝗑𝗂𝗆𝗎𝗆:** {p10}°C
+
+  ╰➢ **𝖯𝗋𝖾𝗌𝗌𝗎𝗋𝖾:** {p11} hPa
+
+  ╰➢ **𝖧𝗎𝗆𝗂𝖽𝗂𝗍𝗒:** {p12}%
+
+  ╰➢ **𝖵𝗂𝗌𝗂𝖻𝗂𝗅𝗂𝗍𝗒:** {p13} m
+
+  ╰➢ **𝖢𝗅𝗈𝗎𝖽𝗌:** {p14}%
+
+  ╰────────────────•
+
+
+  '
+s_weather_2: '{p0}, {p1}
+
+
+  ╭────────────────•
+
+  ╰➢ **𝖠𝖰𝖨:** {p2}
+
+  ╰➢ **𝖢𝖺𝗋𝖻𝗈𝗇 𝖬𝗈𝗇𝗈𝗑𝗂𝖽𝖾:** {p3}µg/m³
+
+  ╰➢ **𝖭𝗈𝗂𝗍𝗋𝗈𝗀𝖾𝗇 𝖬𝗈𝗇𝗈𝗑𝗂𝖽𝖾:** {p4}µg/m³
+
+  ╰➢ **𝖭𝗂𝗍𝗋𝗈𝗀𝖾𝗇 𝖣𝗂𝗈𝗑𝗂𝖽𝖾:** {p5}µg/m³
+
+  ╰➢ **𝖮𝗓𝗈𝗇𝖾:** {p6}µg/m³
+
+  ╰➢ **𝖲𝗎𝗅𝗉𝗁𝗎𝗋 𝖣𝗂𝗈𝗑𝗂𝖽𝖾:** {p7}µg/m³
+
+  ╰➢ **𝖠𝗆𝗆𝗈𝗇𝗂𝖺:** {p8}µg/m³
+
+  ╰➢ **𝖥𝗂𝗇𝖾 𝖯𝖺𝗋𝗍𝗂𝖼𝗅𝖾𝗌 (PM₂.₅):** {p9}
+
+  ╰➢ **𝖢𝗈𝖺𝗋𝗌𝖾 𝖯𝖺𝗋𝗍𝗂𝖼𝗅𝖾𝗌 (PM₁₀):** {p10}
+
+  ╰────────────────•
+
+
+  '
+s_wspr_1: Give Username
+s_wspr_2: You Didn't Type Username or id.
+s_wspr_3: User Not Found
+s_wspr_4: Make sure username or id is correct.
+s_wspr_5: Type ur msg
+s_wspr_6: You Didn't Type Your Msg
+s_wspr_7: Secret Msg
+s_wspr_8: Delete Msg
+s_wspr_9: New
+s_wspr_10: Private
+s_wspr_11: Secret msg
+s_wspr_12: Not For You
+s_broadcast_1: Database cleared.
+s_broadcast_2: No chats were added.
+s_broadcast_3: Channels in Database
+s_broadcast_4: Please add channels by using `{p0}add` in them.
+s_broadcast_5: 'Sent : {p0}
+
+  Error : {p1}
+
+  Total : {p2}'
+s_broadcast_6: Error in sending at {p0}.
+s_broadcast_7: '{p0} messages sent with {p1} errors.'
+s_broadcast_8: '{p0} Errors'
+s_broadcast_9: Reply `{p0}forward` for polls.
+s_broadcast_10: 'Error in sending at {p0}.
+
+
+  {p1}'
+s_channelhacks_1: Done
+s_channelhacks_2: 'Source channel is already removed from database. '
+s_channelhacks_3: No chats were added.
+s_channelhacks_4: Channels in database
+s_channelhacks_5: Destinations database cleared.
+s_channelhacks_6: Destination removed from database
+s_channelhacks_7: 'Destination channel is already removed from database. '
+s_channelhacks_8: Destination channels in database
+s_fileshare_1: • File Store •
+s_greetings_1: '**Welcome Note in this chat**
+
+
+  `{p0}`'
+s_greetings_2: '`Goodbye note saved`'
+s_greetings_3: '**Goodbye Note in this chat**
+
+
+  `{p0}`'
+s_greetings_4: '**Current Chat Settings:**
+
+  **Thanking Members:** `{p0}`
+
+
+  Use `{p1}thankmembers on` or `{p2}thankmembers off` to toggle current settings!'
+s_greetings_5: '**Done! Thank you members has been turned** `{p0}` **for this chat**!'
+s_other_1: Reply to Any Message to save it to ur saved messages
+s_pmpermit_1: '#AutoApproved : <b>OutGoing Message.
+
+  User : {p0}</b> [<code>{p1}</code>]'
+s_pmpermit_2: Approve PM
+s_pmpermit_3: Block PM
+s_pmpermit_4: Incoming PM from **{p0}** [`{p1}`] with **1/{p2}** warning!
+s_pmpermit_5: 'This is a developer account.
+
+  Automatically approved.'
+s_pmpermit_6: <b>{p0}</b> <code>approved to PM!</code>
+s_pmpermit_7: Disapprove PM
+s_pmpermit_8: Block
+s_pmpermit_9: '#APPROVED
+
+
+  <b>{p0}</b> [<code>{p1}</code>] <code>was approved to PM you!</code>'
+s_pmpermit_10: '`This is a developer account.
+
+  Cannot be disapproved.`'
+s_pmpermit_11: <b>{p0}</b> <code>Disapproved to PM!</code>
+s_pmpermit_12: '#DISAPPROVED
+
+
+  <b>{p0}</b> [<code>{p1}</code>] <code>was disapproved to PM you.</code>'
+s_pmpermit_13: <b>{p0}</b> <code>was never approved!</code>
+s_pmpermit_14: UnBlock
+s_pmpermit_15: '#BLOCKED
+
+
+  {p0} [`{p1}`] has been **blocked**.'
+s_pmpermit_16: __You have not blocked Anyone...__
+s_pmpermit_17: __Unblocked {p0} Users!__
+s_pmpermit_18: __Unblocked {p0} users.__
+s_pmpermit_19: '#UNBLOCKED
+
+
+  {p0} [`{p1}`] has been **unblocked**.'
+s_pmpermit_20: List of users approved by [{p0}](tg://user?id={p1})
+s_pmpermit_21: It's a dev! Approved!
+s_pmpermit_22: '`User may already be approved.`'
+s_pmpermit_23: '#DISAPPROVED
+
+
+  <b>{p0}</b> [<code>{p1}</code>] <code>was disapproved to PM you!</code>'
+s_pmpermit_24: '`User was never approved!`'
+s_pmpermit_25: 'BLOCKED
+
+
+  <b>{p0}</b> [<code>{p1}</code>] <code>was blocked!</code>'
+s_pmpermit_26: '#UNBLOCKED
+
+
+  <b>{p0}</b> [<code>{p1}</code>] <code>was unblocked!</code>'
+s_pmpermit_27: Warns
+s_pmpermit_28: Inline PmPermit
+s_pmpermit_29: HaikX
+s_pmpermit_30: Inline PMPermit.
+s_pmpermit_31: • HaikX •
+s_pmpermit_32: « Back
+s_words_1: Meanings of {p0}
+s_writer_1: '`Either reply to any file or give any text`'
+s_audiotools_1: '`Failed to convert in Voice...`'
+s_audiotools_2: 'Downloaded `{p0}` of `{p1}` in `{p2}`.
+
+
+  Now Trimming Audio from `{p3}` to `{p4}`...'
+s_beautify_1: Carbonised by {p0}
+s_compressor_1: '`Downloaded {p0} of {p1} in {p2}.
+
+  Now Compressing...`'
+s_compressor_2: 'ERROR: `{p0}`'
+s_compressor_3: '`Compressed {p0} to {p1} in {p2}
+
+  Trying to Upload...`'
+s_converter_1: '`Failed to convert`'
+s_converter_2: '**Packing into** `{p0}`'
+s_converter_3: '**MESSAGE EXCEEDS TELEGRAM LIMITS**
+
+
+  So Pasted It On [SPACEBIN]({p0})'
+s_downloadupload_1: '`You can''t do this...`'
+s_downloadupload_2: '`Uploaded` `{p0}` `in {p1}`'
+s_fontgen_1: '`Give font dude :/`'
+s_gdrive_1: '`Give file id or Gdrive link to download from!`'
+s_gdrive_2: '`Downloaded ``{p0}`` in {p1}`'
+s_gdrive_3: '`Reply to file or give its location.`'
+s_gdrive_4: '`Downloaded to ``{p0}`.`'
+s_gdrive_5: File Not found in local server. Give me a file path :((
+s_gdrive_6: '`Requested directory is empty. Can''t create empty directory.`'
+s_gdrive_7: Exception occurred while uploading to gDrive {p0}
+s_gdrive_8: '`Uploaded `[{p0}](https://drive.google.com/folderview?id={p1})` with {p2} files.`'
+s_gdrive_9: 'Set FOLDERID from your Assistant bot''s Settings '
+s_giftools_1: '- **Reversed Video/GIF**'
+s_imagetools_1: Colour Sample for `{p0}` !
+s_imagetools_2: • Pixelated by HaikX
+s_logo_1: '`Done!`'
+s_logo_2: Logo by [{p0}](tg://user?id={p1})
+s_mediatools_1: '`Unsupported Media..
+
+  Reply to Photo/Video`'
+s_pdftools_1: '`Installing Scikit-Image...
+
+  This may take some long...`'
+s_pdftools_2: '`Reply to Images/pdf which u want to merge as a single pdf..`'
+s_pdftools_3: Done, Now Reply Another Image/pdf if completed then use {p0}pdsend to merge nd send all as pdf
+s_pdftools_4: first select pages by replying .pdsave of which u want to make multi page pdf file
+s_qrcode_1: '`Reply To Media in Which Qr image present.`'
+s_resize_1: 'Dimension Of This Image Is
+
+  `{p0} x {p1}`'
+s_resize_2: 'Give Some Size To Resize, Like `{p0}resize 720 1080` '
+s_specialtools_1: '`First reply an audio with {p0}addaudio`'
+s_specialtools_2: "\n    Name -: {p0}\n\nD.O.B -:  {p1}\n\nLived -:  {p2}yr, {p3}m, {p4}d, {p5}hr, {p6}min, {p7}sec\n\nBirthday -: {p8}\n\nZodiac -: {p9}\n\n**Horoscope On {p10} -**\n\n`{p11}`\n\n    Lucky Time :-        {p12}\n    Lucky Number :-   {p13}\n    Lucky Color :-        {p14}\n    Mood :-                   {p15}\n    "
+s_specialtools_3: '`Failed to fetch stickers after multiple retries`'
+s_specialtools_4: '`Error: {p0}`
+
+  Try again later.'
+s_specialtools_5: Quotly by HaikX
+s_stickertools_1: '`Uploaded {p0} files.`'
+s_stickertools_2: '`Brewing a new Pack...`'
+s_videotools_1: Generating Sample of `{p0}` seconds...
+s_videotools_2: Generating `{p0}` screenshots...
+s_videotools_3: Trimming Video from `{p0}` to `{p1}`...
+s_webupload_1: catbox
+s_webupload_2: transfer
+s_webupload_3: filebin
+s_webupload_4: siasky
+s_webupload_5: Choose Server to Upload File...
+s_ziptools_1: 'Downloaded `{p0}` succesfully
+
+  Now Reply To Other Files To Add And Zip all at once'
+s_init___1: '`Something Went Wrong`'
+s_callbackstuffs_1: Sudo Mode
+s_callbackstuffs_2: Handler
+s_callbackstuffs_3: Extra Plugins
+s_callbackstuffs_4: Addons
+s_callbackstuffs_5: Emoji in Help
+s_callbackstuffs_6: Set gDrive
+s_callbackstuffs_7: Inline Pic
+s_callbackstuffs_8: Sudo HNDLR
+s_callbackstuffs_9: Dual Mode
+s_callbackstuffs_10: « Back
+s_callbackstuffs_11: FBᴀɴ Gʀᴏᴜᴘ
+s_callbackstuffs_12: Exᴄʟᴜᴅᴇ Fᴇᴅs
+s_callbackstuffs_13: Aᴜᴛᴏ Aᴘᴘʀᴏᴠᴇ ON
+s_callbackstuffs_14: Aᴜᴛᴏ Aᴘᴘʀᴏᴠᴇ OFF
+s_callbackstuffs_15: Aʟɪᴠᴇ Tᴇxᴛ
+s_callbackstuffs_16: Dᴇʟᴇᴛᴇ Aʟɪᴠᴇ Mᴇᴅɪᴀ
+s_callbackstuffs_17: Pᴍ Tᴇxᴛ
+s_callbackstuffs_18: PMLOGGER
+s_callbackstuffs_19: Sᴇᴛ Wᴀʀɴs
+s_callbackstuffs_20: Dᴇʟᴇᴛᴇ Pᴍ Mᴇᴅɪᴀ
+s_callbackstuffs_21: PMPermit Type
+s_callbackstuffs_22: Inline
+s_callbackstuffs_23: Normal
+s_callbackstuffs_24: Tᴜʀɴ PMPᴇʀᴍɪᴛ Oɴ
+s_callbackstuffs_25: Tᴜʀɴ PMPᴇʀᴍɪᴛ Oғғ
+s_callbackstuffs_26: Cᴜsᴛᴏᴍɪᴢᴇ PMPᴇʀᴍɪᴛ
+s_callbackstuffs_27: Cʜᴀᴛ Bᴏᴛ  Oɴ
+s_callbackstuffs_28: Cʜᴀᴛ Bᴏᴛ  Oғғ
+s_callbackstuffs_29: Bᴏᴛ Wᴇʟᴄᴏᴍᴇ Mᴇᴅɪᴀ
+s_callbackstuffs_30: Bᴏᴛ Iɴғᴏ Tᴇxᴛ
+s_callbackstuffs_31: Fᴏʀᴄᴇ Sᴜʙsᴄʀɪʙᴇ
+s_callbackstuffs_32: VC Sᴇssɪᴏɴ
+s_callbackstuffs_33: Dᴜᴀʟ Mᴏᴅᴇ Oɴ
+s_callbackstuffs_34: Dᴜᴀʟ Mᴏᴅᴇ Oғғ
+s_callbackstuffs_35: Dᴜᴀʟ Mᴏᴅᴇ Hɴᴅʟʀ
+s_callbackstuffs_36: Remove.bg API
+s_callbackstuffs_37: DEEP API
+s_callbackstuffs_38: OCR API
+s_callbackstuffs_39: ■ Sending ■
+s_callbackstuffs_40: '`Wrong HEROKU_API.`'
+s_callbackstuffs_41: '`Wrong HEROKU_APP_NAME.`'
+s_callbackstuffs_42: '`Here is the error log:
+
+  {p0}`'
+s_callbackstuffs_43: '`Successfully Updated!
+
+  Restarting, please wait...`'
+s_callbackstuffs_44: Update Now
+s_callbackstuffs_45: View Complete
+s_callbackstuffs_46: • Writing Changelogs 📝 •
+s_callbackstuffs_47: '**• HaikX Userbot •**{p0}'
+s_callbackstuffs_48: Go to the below link and send the code!
+s_callbackstuffs_49: Main Menu
+s_callbackstuffs_50: '`Success.`'
+s_callbackstuffs_51: 'Click Authorise and send the code.
+
+
+  You can use your own CLIENT ID and SECRET by [this](https://github.com/Ho3einX/HaikX/tree/main/documentation)'
+s_callbackstuffs_52: Folder ID
+s_callbackstuffs_53: Authorise
+s_callbackstuffs_54: SET TAG LOG
+s_callbackstuffs_55: DELETE TAG LOG
+s_callbackstuffs_56: Choose Options
+s_callbackstuffs_57: Done!!! Tag Logger has been turned Off
+s_callbackstuffs_58: Aᴅᴅᴏɴs  Oғғ
+s_callbackstuffs_59: Aᴅᴅᴏɴs  Oɴ
+s_callbackstuffs_60: 'ADDONS~ Extra Plugins:'
+s_callbackstuffs_61: "Done! ADDONS has been turned on!!\n\n After Setting All Things Do Restart"
+s_callbackstuffs_62: Done! ADDONS has been turned off!! After Setting All Things Do Restart
+s_callbackstuffs_63: Sᴜᴅᴏ Mᴏᴅᴇ  Oғғ
+s_callbackstuffs_64: Sᴜᴅᴏ Mᴏᴅᴇ  Oɴ
+s_callbackstuffs_65: SUDO MODE ~ Some peoples can use ur Bot which u selected. To know More use `{p0}help sudo`
+s_callbackstuffs_66: "Done! SUDO MODE has been turned on!!\n\n After Setting All Things Do Restart"
+s_callbackstuffs_67: Done! SUDO MODE has been turned off!! After Setting All Things Do Restart
+s_callbackstuffs_68: Done!! PMPermit type has been set to inline!
+s_callbackstuffs_69: Done!! PMPermit type has been set to normal!
+s_callbackstuffs_70: Select the number of warnings for a user before getting blocked in PMs.
+s_callbackstuffs_71: 'PM Warns Set to {p0}.
+
+  New users will have {p1} chances in PMs before getting banned.'
+s_callbackstuffs_72: Something went wrong, please check your {p0}logs!
+s_callbackstuffs_73: Done!! AUTOAPPROVE  Started!!
+s_callbackstuffs_74: Done! AUTOAPPROVE Stopped!!
+s_callbackstuffs_75: PMLOGGER OFF
+s_callbackstuffs_76: PMLOGGER ON
+s_callbackstuffs_77: PMLOGGER This Will Forward Ur Pm to Ur Private Group -
+s_callbackstuffs_78: PᴍLᴏɢɢᴇʀ Gʀᴏᴜᴘ
+s_callbackstuffs_79: Done!! PMLOGGER  Started!!
+s_callbackstuffs_80: Done! PMLOGGER Stopped!!
+s_callbackstuffs_81: Done! PMPermit has been turned on!!
+s_callbackstuffs_82: Done! PMPermit has been turned off!!
+s_callbackstuffs_83: Done! Now u Can Chat With People Via This Bot
+s_callbackstuffs_84: Done! Chat People Via This Bot Stopped.
+s_callbackstuffs_85: • Starting Download •
+s_callbackstuffs_86: • Downloading.. •
+s_callbackstuffs_87: Search Back
+s_callbackstuffs_88: '**ERROR**: `{p0}`'
+s_games_1: Invalid data received.
+s_games_2: Akinator
+s_games_3: Trivia Quiz
+s_games_4: Cancel ❌
+s_games_5: Wait {p0} seconds..
+s_games_6: Sorry, No Question Found for the given Criteria..
+s_games_7: 'No-One Got Any Score in the Quiz!
+
+  Better Luck Next Time!'
+s_games_8: Cancelled!
+s_initial_1: << Back
+s_initial_2: Start Back >>
+s_inlinestuff_1: • Repo •
+s_inlinestuff_2: • Support •
+s_inlinestuff_3: Enter Device Codename
+s_inlinestuff_4: '**OFᴏx🦊Rᴇᴄᴏᴠᴇʀʏ**
+
+
+  You didn''t search anything'
+s_inlinestuff_5: OrangeFox Recovery Search.
+s_inlinestuff_6: anonfiles
+s_inlinestuff_7: transfer
+s_inlinestuff_8: bayfiles
+s_inlinestuff_9: siasky
+s_inlinestuff_10: Upload {p0}
+s_inlinestuff_11: '**File:**
+
+  {p0}'
+s_inlinestuff_12: fl2lnk
+s_inlinestuff_13: File not found
+s_inlinestuff_14: File to Link.
+s_inlinestuff_15: Uploading `{p0}` on {p1}
+s_inlinestuff_16: Uploaded `{p0}` on {p1}.
+s_inlinestuff_17: View
+s_inlinestuff_18: HaikX Userbot
+s_inlinestuff_19: Userbot | Telethon
+s_inlinestuff_20: • **HAIKX USERBOT** •
+s_inlinestuff_21: HaikX Repo.
+s_inlinestuff_22: Google Search. Enter a query!
+s_inlinestuff_23: '**Google Search**
+
+
+  **• Title •**
+
+  `{p0}`
+
+
+  **• Description •**
+
+  `{p1}`'
+s_inlinestuff_24: Link
+s_inlinestuff_25: Search Again
+s_inlinestuff_26: Share
+s_inlinestuff_27: Google Search.
+s_inlinestuff_28: Mod Apps Search. Enter app name!
+s_inlinestuff_29: Mᴏʀᴇ Mᴏᴅs
+s_inlinestuff_30: Search Mod Applications.
+s_inlinestuff_31: Application Searcher.
+s_inlinestuff_32: More Apps
+s_inlinestuff_33: Bad Query
+s_inlinestuff_34: 'Usage: [Language] [code]'
+s_inlinestuff_35: '**Inline Usage**
+
+
+  `@{p0} run python print("hello world")`
+
+
+  [Language List](https://github.com/Ho3einX/HaikX/tree/main/documentation)'
+s_inlinestuff_36: Unsupported Language
+s_inlinestuff_37: Result
+s_inlinestuff_38: '• **Language:**
+
+  `{p0}`
+
+
+  • **Code:**
+
+  `{p1}`
+
+
+  • **Result:**
+
+  `{p2}`'
+s_inlinestuff_39: Fork
+s_inlinestuff_40: • Piston •
+s_inlinestuff_twitter_token: Set TWITTER_BEARER_TOKEN to search Twitter
+s_inlinestuff_41: Enter Query to Search
+s_inlinestuff_42: • Results for {p0}
+s_inlinestuff_43: • Download •
+s_inlinestuff_44: • Share •
+s_inlinestuff_45: • Twitter Search •
+s_inlinestuff_46: Enter Query to search 🔍
+s_inlinestuff_47: Showing Results for {p0}
+s_inlinestuff_48: Search Again 🔍
+s_inlinestuff_49: How to Use?
+s_inlinestuff_50: Tl Searcher by HaikX
+s_inlinestuff_51: Tl Search 🔍
+s_localization_1: « Back
+s_localization_2: Your language has been set to {p0} [{p1}].
+s_help_2: Add me to Group
+s_help_3: Contact me in PM for help!
+s_help_4: Click me for Help
+s_help_5: << Back
+s_admins_1: Join the Group First!
+s_admins_2: You are not an Admin!
+s_admins_3: Verification Done!
+s_misc_2: '`I will Not Kick You, my Developer..`'
+s_stickermanager_1: '**Kanged Successfully!
+
+  Emoji :** {p0}
+
+  **Link :** [Click Here](https://t.me/addstickers/{p1})'
+s_stickermanager_2: '**Created New Kang Pack!
+
+  Emoji :** {p0}
+
+  **Link :** [Click Here](https://t.me/addstickers/{p1})'
+s_stickermanager_3: 'Sticker Added to Pack Successfully
+
+  **Link :** [Click Here](https://t.me/addstickers/{p0})'
+s_stickermanager_4: No Sticker Pack Found!
+s_pmbot_1: From {p0} [`{p1}`]
+s_pmbot_2: '• **Name :** {p0}
+
+  • **ID :** `{p1}`
+
+  • **Link :** {p2}'
+s_pmbot_3: '**ERROR : **{p0}'
+s_pmbot_4: '#BAN
+
+  User : {p0}'
+s_pmbot_5: '#UNBAN
+
+  User : {p0}'
+s_start_1: API Keys
+s_start_2: PM Bot
+s_start_3: Alive
+s_start_4: PMPermit
+s_start_5: Features
+s_start_6: VC Song Bot
+s_start_7: « Back
+s_start_8: Language 🌐
+s_start_9: Settings ⚙️
+s_start_10: Close
+s_start_11: MESSAGE_TOO_OLD
+s_start_12: Info
+s_start_13: 'Hey there {p0}, this is HaikX Assistant of {p1}!
+
+
+  {p2}'
+s_start_14: Choose from the below options -
+s_start_15: • Broadcast to {p0} users.
+s_start_16: '`pytz` is not installed, TimeZone feature is unavailable.
+
+
+  Install it via `{p0}update` or `{p1}bash pip install pytz`.'
+s_ytdl_1: Search Something
+s_ytdl_2: '**YᴏᴜTᴜʙᴇ Sᴇᴀʀᴄʜ**
+
+
+  You didn''t search anything'
+s_ytdl_3: Audio
+s_ytdl_4: Video
+s_ytdl_5: Search More
+s_ytdl_6: Query Expired! Search again 🔍
+s_assistant_1: Repository
+s_assistant_2: Support
+s_assistant_3: Not for You!
+s_assistant_4: This is {p0}'s bot!!
+s_assistant_5: HaikX Userbot
+s_assistant_6: HaikX
+s_assistant_7: '🤖: Assistant of {p0}'
+s_assistant_8: Unhandled Exception has Occured!
+s_assistant_9: Report
+s_decorators_1: Command '{p0}' executed by user ID {p1} in chat {p2} ({p3})
+s_decorators_2: '`FloodWaitError:
+
+  {p0}
+
+
+  Sleeping for {p1}`'
+s_decorators_3: '`Bot is working again`'
+s_decorators_4: '`Inline Locked In This Chat.`'
+s_decorators_5: Session String expired, create new session from 👇
+s_decorators_6: Bot
+s_decorators_7: Repl
+s_decorators_8: '**HaikX Client Error:** `Forward this to` the HaikX issue tracker
+
+
+  '
+s_decorators_9: <b><a href="{p0}">[An error occurred]</a></b>
+s_admins_4: Click Below Button to prove self as Admin!
+s_admins_5: Click Me
+s_admins_6: You need to join this chat First!
+s_helper_1: Please use `{p0}install` as reply to a .py file.
+s_helper_2: '`Installing...`'
+s_helper_3: '`Please reply to any python plugin`'
+s_helper_4: Plugin `{p0}` is already installed.
+s_helper_5: '**Installation Aborted.**
+
+  **Reason:** Occurance of `{p0}` in `{p1}`.
+
+
+  If you trust the provider and/or know what you''re doing, use `{p2}install f` to force install.'
+s_helper_6: '**ERROR**
+
+
+  `{p0}`'
+s_helper_7: '✓ `HaikX - Installed`: `{p0}` ✓
+
+
+  {p1}'
+s_helper_8: '✓ `HaikX - Installed`: `{p0}` ✓
+
+
+  `{p1}`'
+s_helper_9: '✓ `HaikX - Installed`: `{p0}` ✓'
+s_helper_10: '`Processing...`'
+s_helper_11: Please set `HEROKU_APP_NAME` and `HEROKU_API` in vars.
+s_helper_12: '`HEROKU_API` and `HEROKU_APP_NAME` is wrong! Kindly re-check in config vars.'
+s_helper_13: '`Downloading Logs...`'
+s_helper_14: '**HaikX Heroku Logs.**'
+s_helper_15: '**HaikX Logs.**'
+s_helper_16: '`Restarting your app, please wait for a minute!`'
+s_helper_17: '`HEROKU_API` or `HEROKU_APP_NAME` is wrong! Kindly re-check in config vars.'
+s_helper_18: Shutting Down
+s_helper_19: Please Fill `HEROKU_APP_NAME` and `HEROKU_API`
+s_helper_20: '`Shutting Down your app, please wait for a minute!`'
+s_misc_3: HaikX All Cmds
+s_misc_4: 'All HaikX Cmds : [Click Here]({p0})'
+s_tools_11: '**Message has been stored to generate a shareable link. Do not delete it.**'
+s_tools_12: __Message was deleted by owner!__
+s_lifecycle_1: '**Do not delete this file.**'
+s_lifecycle_2: My Assistant Bot
+s_lifecycle_3: HaikX logs
+s_lifecycle_4: Assistant customisation started at BotFather.
+s_lifecycle_5: HaikX assistant bot for {p0}
+s_lifecycle_6: Search
+help_stories: "• `{i}setstory <reply media>`\n    Set replied media as your story.\n\n• `{i}storydl <username/reply user/story link>`\n    Download and upload user stories or specific story from link!\n"
+help_forcesubscribe: "• `{i}fsub <chat username><id>`\n    Enable ForceSub in Used Chat !\n\n• `{i}checkfsub`\n    Check/Get Active ForceSub Setting of Used Chat.\n\n• `{i}remfsub`\n    Remove ForceSub from Used Chat !\n\n    Note - You Need to be Admin in Both Channel/Chats\n        in order to Use ForceSubscribe.\n"
+help_nightmode: "At Night it will turn off everyone permission to send message in  an all groups which you added via `{i}addnight`\nAnd Turn On auto at morning\n\n• `{i}addnm`\n   Add NightMode\n   To Add Group To Auto Night Mode.\n\n• `{i}remnm`\n   Remove NightMode\n   To remove Group From Auto Night Mode\n\n• `{i}listnm`\n   List NightMode\n   To Get All List of Groups where NightMode Active.\n\n• `{i}nmtime <close hour> <close min> <open hour> <open min>`\n   NightMode Time\n   By Default Its close 00:00 , open 07:00\n   Use 24hr format\n   Ex- `nmtime 01 00 06 30`\n"
+help_nsfwfilter: "•`{i}addnsfw <ban/mute/kick>`\n   If someone sends 18+ content it will be deleted and action will be taken.\n\n•`{i}remnsfw`\n   Remove Chat from nsfw filtering.\n"
+help_aiwrapper: "• `{i}gemini <prompt>`\n    Get response from Google Gemini.\n\n• `{i}antr <prompt>`\n    Get response from Anthropic Claude.\n\n• `{i}gpt <prompt>`\n    Get response from OpenAI GPT.\n\n• `{i}deepseek <prompt>`\n    Get response from DeepSeek AI.\n\nSet custom models using:\n    • OPENAI_MODEL: default: gpt-4o-mini\n    • ANTHROPIC_MODEL: claude-haiku-5-5\n    • GEMINI_MODEL: gemini-flash-latest\n    • DEEPSEEK_MODEL: deepseek-chat\n"
+help_twitter: "• `{i}tw <tweet text>`\n    Tweet the text.\n\n• `{i}twr <tweet id/link>`\n    Get tweet details with reply/quote/comment count.\n\n• `{i}twuser <username>`\n    Get user details of the Twitter account.\n\n• `{i}twl <tweet link>`\n    Upload the tweet media to telegram.\n"
+help_weather: "**Get Weather Data using OpenWeatherMap API**\n❍  Commands Available -\n\n• `{i}weather` <city name>\n    Shows the Weather of Cities\n\n• `{i}air` <city name>\n    Shows the Air Condition of Cities\n"
+help_writer: "• `{i}write <text or reply to text>`\n   It will write on a paper.\n\n• `{i}image <text or reply to html or any doc file>`\n   Write a image from html or any text.\n"
+help_gdrive: "• `{i}gdul <reply/file name>`\n    Reply to file to upload on Google Drive.\n    Add file name to upload on Google Drive.\n\n• `{i}gdown <file id/link> | <filename>`\n    Download from Gdrive link or file id.\n\n• `{i}gdsearch <file name>`\n    Search file name on Google Drive and get link.\n\n• `{i}gdlist`\n    List all GDrive files.\n\n• `{i}gdfolder`\n    Link to your Google Drive Folder.\n    If added then all files will be uploaded in this folder.\n"
+help_glitch: "•`{i}glitch <reply to media>`\n    gives a glitchy gif.\n"
+help_pdftools: "• `{i}pdf <page num> <reply to pdf file>`\n    Extract & send page as an Image.(note-: For extracting all pages, just use .pdf)\n    to upload selected range `{i}pdf 1-7`\n\n• `{i}pdtext <page num> <reply to pdf file>`\n    Extract Text From the Pdf.(note-: For Extraction all text just use .pdtext)\n    to extract selected pages `{i}pdf 1-7`\n\n• `{i}pdscan <reply to image>`\n    It scan, crop & send image(s) as pdf.\n\n• `{i}pdsave <reply to image/pdf>`\n    It scan, crop & save file to merge.\n    you can merge many pages in a single pdf.\n\n• `{i}pdsend `\n    Merge & send the pdf, collected from .pdsave.\n"
+help_youtube: "• `{i}yta <(youtube/any) link>`\n   Download audio from the link.\n\n• `{i}ytv <(youtube/any) link>`\n   Download video  from the link.\n\n• `{i}ytsa <(youtube) search query>`\n   Search and download audio from youtube.\n\n• `{i}ytsv <(youtube) search query>`\n   Search and download video from youtube.\n"
+deploy_first: '**HaikX has been deployed.**
+
+  Here are a few basics to get you started.'
+deploy_start_button: Start
+deploy_ready: '**HaikX is up.**
+
+
+  **Account:** {}
+
+  **Assistant:** @{}'
+deploy_update_button: Update available
+restart_done: Restarted successfully.
+global_ban_feed_hit: '{} is listed in the global ban feed and was banned.
+
+  **Reason:** {}'
+google_keys_missing: Set GOOGLE_API_KEY and GOOGLE_CSE_ID to use search.
+s_profile_8: '`Reply to a Media..`'
+s_stories_2: Please reply to a photo or video!
+s_stories_3: 🔥 **Story is Live!**
+s_stories_4: 'ERROR: Story not found or expired!'
+s_stories_5: '**Uploaded Story!**'
+s_stories_6: 'ERROR while fetching story: __{p0}__'
+s_stories_7: Please reply to a user, provide username or story link!
+s_stories_8: 'ERROR: __{p0}__'
+s_stories_9: 'ERROR: Stories not found!'
+s_stories_10: '**Uploaded Stories!**'
+s_admintools_7: '`Use this in Group/Channel.`'
+s_admintools_8: '`Reply to message..`'
+s_admintools_9: '`Please provide time..`'
+s_admintools_10: '`pinned for time` `{p0}`'
+s_admintools_11: __Fast purge complete!__
+s_admintools_12: '`Please Use in Proper Format..`'
+s_admintools_13: Auto Delete Setting is Already same to `{p0}`
+s_admintools_14: Auto Delete Status Changed to `{p0}` !
+s_admintools_15: '`Use this in a Group.`'
+s_admintools_16: '`Are you sure? This will kick ALL non-admin members!
+
+  Use` `{p0}kickall confirm` `to proceed.`'
+s_admintools_17: '`Starting KickAll...`'
+s_antiflood_5: '`What?`'
+s_autoban_1: '`Chat already in do not disturb mode.`'
+s_autoban_2: '`Do not disturb mode activated for this chat.`'
+s_autoban_3: '`Chat is not in do not disturb mode.`'
+s_autoban_4: '`Do not disturb mode deactivated for this chat.`'
+s_chats_1: 'Username: @{p0}'
+s_chats_2: Link:- {p0}
+s_chats_3: '`Failed to getlink!
+
+  Seems like link is inaccessible to you...`'
+s_chats_4: '`Reply to a Media..`'
+s_chats_5: Reply to a Photo or Video..
+s_chats_6: '`Group Photo has Successfully Changed !`'
+s_chats_7: 'Error occured.
+
+  `{p0}`'
+s_chats_8: Searching Participant Lists.
+s_chats_9: '{p0}: {p1} unbanned'
+s_forcesubscribe_3: Added ForceSub in This Chat !
+s_forcesubscribe_4: Removed ForceSub...
+s_forcesubscribe_5: ForceSub is Not Active In This Chat !
+s_forcesubscribe_6: '**ForceSub Status** : `Active`
+
+  - **{p0}** `({p1})`'
+s_globaltools_18: '`Promoting Replied User Globally`'
+s_globaltools_19: '`No User Found Regarding {p0}`'
+s_globaltools_20: '`Promoting {p0} globally.`'
+s_globaltools_21: '`Demoting Replied User Globally`'
+s_globaltools_22: '`Demoting {p0} globally.`'
+s_globaltools_23: '`UnGbanning...`'
+s_globaltools_24: '`Gbanning...`'
+s_globaltools_25: '`I can''t gban myself.`'
+s_globaltools_26: '`I can''t gban my Developers.`'
+s_globaltools_27: '`Globally Broadcasting Msg...`'
+s_globaltools_28: '`Gkicking...`'
+s_globaltools_29: '`I can''t gkick myself.`'
+s_globaltools_30: '`I can''t gkick my Developers.`'
+s_globaltools_31: '`Gmuting...`'
+s_globaltools_32: '`I can''t gmute myself.`'
+s_globaltools_33: '`I can''t gmute my Developers.`'
+s_globaltools_34: '`User is already gmuted.`'
+s_globaltools_35: '`UnGmuting...`'
+s_globaltools_36: '`User is not gmuted.`'
+s_globaltools_37: '**ERROR**
+
+  `{p0}`'
+s_globaltools_38: "Global Broadcasts: \n{p0}ed {p1}"
+s_locks_1: '`Give some Proper Input..`'
+s_locks_2: '`Incorrect Input`'
+s_mute_4: '`Muting...`'
+s_mute_5: '`You cannot mute yourself or your assistant bot.`'
+s_mute_6: '`Reply to a user or add their userid.`'
+s_mute_7: '`No proper admin rights...`'
+s_mute_8: '`This user is already muted in this chat.`'
+s_mute_9: '`Successfully muted...`'
+s_mute_10: '`Unmuting...`'
+s_mute_11: '`This user is not muted in this chat.`'
+s_mute_12: '`Successfully unmuted...`'
+s_mute_13: '`Time till mute?`'
+s_mute_14: '`I can''t mute myself.`'
+s_nightmode_3: Done, Added {p0} To Night Mode.
+s_nightmode_4: Done, Removed {p0} To Night Mode.
+s_nsfwfilter_6: Added This Chat To Nsfw Filter
+s_nsfwfilter_7: Removed This Chat from Nsfw Filter.
+s_sudo_1: '**SUDO MODE : {p0}
+
+
+  List of SUDO Users :**
+
+  {p1}'
+s_warn_2: Reply To A User
+s_warn_3: '`Something Went Wrong.`'
+s_warn_4: Reply To user
+s_warn_5: Cleared All Warns of {p0}.
+s_warn_6: '`No Warnings`'
+s_warn_7: 'Invalid format. Correct usage: .setwarns <number>|<action>'
+s_warn_8: Only mute / ban / kick options are supported
+s_warn_9: Done. Your Warn Count is now {p0} and Action is {p1}
+s_aiwrapper_1: ❌ Please provide a prompt!
+s_aiwrapper_2: ⚠️ Please set Gemini API key using `setdb GEMINI_API_KEY your_api_key`
+s_aiwrapper_3: 🤔 Thinking...
+s_aiwrapper_4: ⚠️ Please set Anthropic API key using `setdb ANTHROPIC_KEY your_api_key`
+s_aiwrapper_5: ⚠️ Please set GPT API key using `setdb OPENAI_API_KEY your_api_key`
+s_aiwrapper_6: ⚠️ Please set DeepSeek API key using `setdb DEEPSEEK_API_KEY your_api_key`
+s_help_6: Error 🤔 occured.
+s_bot_8: Pong !
+s_core_3: '**Uɴʟᴏᴀᴅᴇᴅ** `{p0}` **Sᴜᴄᴄᴇssғᴜʟʟʏ.**'
+s_core_4: '**No Plugin Named** `{p0}`'
+s_core_5: '**Uninstalled** `{p0}` **successfully.**'
+s_database_2: Provide key and value to set!
+s_database_3: '**DB Key Value Pair Updated
+
+  Key :** `{p0}`
+
+  **Value :** `{p1}`'
+s_database_4: Give me a key name to delete!
+s_database_5: '`No Such Key.`'
+s_database_6: '`Successfully deleted key {p0}`'
+s_database_7: '`Provide Keys name to rename..`'
+s_database_8: Key not found
+s_devtools_6: ->> Wrong Format <<-
+s_tools_13: '**Chat ID:**  `{p0}`
+
+  **User ID:**  `{p1}`'
+s_tools_14: '`Input some link`'
+s_tools_15: '`Reply to a gif or audio file only.`'
+s_tools_16: '`Downloading...`'
+s_tools_17: '**Creating video note**'
+s_tools_18: '`Directory Empty or Incorrect.`'
+s_utilities_10: '`{p0} has left this group, bye!!.`'
+s_utilities_11: '`No username Reserved`'
+s_utilities_12: '`Collecting stats...`'
+s_utilities_13: '` 《 Pasting... 》 `'
+s_utilities_14: '`Reply to a Message/Document or Give me Some Text !`'
+s_utilities_15: Get your API key from [here](https://www.remove.bg/) for this plugin to work.
+s_utilities_16: '`Sending to remove.bg`'
+s_utilities_17: '`Reply to Message.`'
+s_utilities_18: 'Pasted to Telegraph : [Telegraph]({p0})'
+s_utilities_19: 'ERROR:
+
+  {p0}
+
+  {p1}'
+s_utilities_20: Use `{p0}cpy` as reply to a message!
+s_utilities_21: Copied. Use `{p0}pst` to paste!
+s_utilities_22: '`Please provide a link!`'
+s_utilities_23: '`Loading...`'
+s_utilities_24: 'Invalid link!
+
+  Examples:
+
+  `https://github.com/Ho3einX/HaikX`
+
+  `https://t.me/c/1313492028/3`
+
+  `tg://openmessage?user_id=1234567890&message_id=1`'
+s_utilities_25: '**ERROR**
+
+  `{p0}`'
+s_utilities_26: '`Message not found or may not exist.`'
+s_utilities_27: '`Cannot process this type of media.`'
+s_utilities_28: '`No media found in the message.`'
+s_variables_9: 'what to get?
+
+  Read `{p0}help variables`'
+s_misc_5: '`Give pinterest link.`'
+s_misc_6: '`Wrong link or private pin.`'
+s_misc_7: Please Give a Mobile Name to look for.
+s_misc_8: No Results Found!
+s_misc_9: '''img2html-converter'' not installed!'
+s_search_4: '`Reply to an Image`'
+s_search_5: '`Give me Something to Search'
+s_search_6: '`Searching for {p0} on Saavn...`'
+s_search_7: '`{p0} not found on saavn.`'
+s_search_8: '`Something went wrong.`'
+s_twitter_6: 🚫 `Give some text to tweet!`
+s_twitter_7: 🕊 `Tweeting...`
+s_twitter_8: 🚫 `Give tweet ID/link to get details!`
+s_twitter_9: 🔍 `Getting tweet details...`
+s_twitter_10: 🚫 `Give username to get details!`
+s_twitter_11: 🔍 `Getting user details...`
+s_twitter_12: 🚫 `Give tweet link to download media!`
+s_twitter_13: 📥 `Downloading media...`
+s_unsplash_2: Give me Something to Search
+s_weather_3: 'No API found. Get One from [Here](https://api.openweathermap.org)
+
+  And Add it in OPENWEATHER_API Redis Key'
+s_weather_4: No Location was Given...
+s_weather_5: search butler,au for australila
+s_weather_6: 'An unexpected error occurred: {p0}'
+s_weather_7: '`No Location was Given...`'
+s_weather_8: '`Unable to find coordinates for the given location.`'
+s_weather_9: '`Unable to find city for the given coordinates.`'
+s_weather_10: '`Unable to fetch air pollution data for the given location.`'
+s_afk_1: '`Done`'
+s_broadcast_11: '`Already in broadcast blacklist.`'
+s_broadcast_12: '`Added {p0} to broadcast blacklist.`'
+s_broadcast_13: '`Not in broadcast blacklist.`'
+s_broadcast_14: '`Removed {p0} from broadcast blacklist.`'
+s_broadcast_15: '`Broadcast blacklist is empty.`'
+s_button_1: '**Please give some text in correct format.**
+
+
+  `{p0}help button`'
+s_channelhacks_9: Destination added succesfully
+s_channelhacks_10: Destination channel already added
+s_echo_1: Reply To A user.
+s_echo_2: Echo already activated for this user.
+s_echo_3: Activated Echo For {p0}.
+s_echo_4: Reply To A User.
+s_echo_5: Deactivated Echo For {p0}.
+s_echo_6: Echo not activated for this user
+s_echo_7: '`List is Empty, For echo`'
+s_extra_1: '`You have previously sent no message to reply again...`'
+s_extra_2: '**ERROR:** `{p0}`'
+s_fileshare_2: '`Give stored film''s link to delete.`'
+s_fileshare_3: '`Message/Media of provided link was not stored by this bot.`'
+s_fileshare_4: '`Message/Media of provided link was already deleted.`'
+s_fileshare_5: __Deleted__
+s_greetings_6: '`Goodbye Note Deleted`'
+s_notes_1: 'Done Note: `#{p0}` Removed.'
+s_other_2: Message saved to Your Pm/Saved Messages.
+s_pmpermit_33: '`Use me in Private.`'
+s_pmpermit_34: '`Wasn''t logging msgs from here.`'
+s_pmpermit_35: '`Now I Will log msgs from here.`'
+s_pmpermit_36: '`Now I Won''t log msgs from here.`'
+s_pmpermit_37: '`PMPermit enabled.`'
+s_pmpermit_38: '`PMPermit disabled.`'
+s_pmpermit_39: '`PMPermit is currently {p0}.
+
+  Use {p1}pmpermit on/off to toggle.`'
+s_pmpermit_40: Now I will move new Unapproved DM's to archive
+s_pmpermit_41: Now I won't move new Unapproved DM's to archive
+s_pmpermit_42: Unarchived all chats
+s_pmpermit_43: '{p0} [`{p1}`] `has been blocked!`'
+s_pmpermit_44: '{p0} [`{p1}`] `has been UnBlocked!`'
+s_pmpermit_45: ERROR - {p0}
+s_pmpermit_46: '`You haven''t approved anyone yet!`'
+s_polls_1: '`Use this in Group/Channel.`'
+s_polls_2: '`Give Proper Input...`'
+s_polls_3: '`Unable to Determine Options.`.'
+s_polls_4: '`Invalid Poll Type...`'
+s_polls_5: '`Options Should be More than 1..`'
+s_snips_1: 'Done : snip `${p0}` Saved.'
+s_snips_2: 'Done : snip `${p0}` Removed.'
+s_snips_3: No Snips Found Here
+s_words_2: Give Something to search..
+s_beautify_2: '`playwright` is not installed!
+
+  Please install it to use this command..'
+s_beautify_3: No text to beautify!
+s_beautify_4: Failed to find the editor within 60 seconds.
+s_beautify_5: An error occurred during the operation.
+s_beautify_6: Failed to send the file.
+s_beautify_7: Failed to save the file.
+s_converter_4: '`Reply to Photo or media with thumb...`'
+s_downloadupload_3: '`Invalid URL provided :(`'
+s_downloadupload_4: '`{p0}` `downloaded in {p1}.`'
+s_fontgen_2: '`{p0} not in font list`.'
+s_gdrive_10: '`Give filename to search on GDrive...`'
+s_gdrive_11: '`Searching for {p0} in G-Drive...`'
+s_giftools_2: '`Reply To gif only`'
+s_giftools_3: '`Reply To Gif Only`'
+s_giftools_4: '`Reply To Video only`'
+s_giftools_5: '`{p0}gif <query>`'
+s_giftools_6: '`Reply To video only`'
+s_giftools_7: '`Reply To Video Only`'
+s_imagetools_3: '`Reply To a Black and White Image`'
+s_imagetools_4: '`Coloring image 🎨🖌️...`'
+s_imagetools_5: Umm! Sending Media is disabled here!
+s_imagetools_6: Wrong Color Name/Hex Code specified!
+s_imagetools_7: '`Reply to Sticker or Photo..`'
+s_imagetools_8: '`Not a Valid Input...`'
+s_imagetools_9: '`Reply to a photo`'
+s_logo_3: '`Give a name too!`'
+s_mediatools_2: '{p0}`Loading More...`'
+s_mediatools_3: '`Reply to a media...`'
+s_mediatools_4: '`Please provide a valid angle to rotate media..`'
+s_pdftools_5: '`Reply The pdf u Want to Download..`'
+s_pdftools_6: '`Reply to a Image only...`'
+s_pdftools_7: '`Reply to a Image/pdf only...`'
+s_qrcode_2: '`Give Some Text or Reply'
+s_qrcode_3: '`Reply Any Media and Give Text`'
+s_qrcode_4: '`Reply to Qrcode Media`'
+s_specialtools_6: '`Give something to search`'
+s_specialtools_7: '`Give me something to search..`'
+s_specialtools_8: '`Reply to Message..`'
+s_stickertools_3: Hey {p0} send `/start` to @{p1} and later try this command again..
+s_webupload_6: File doesn't exist.
+s_webupload_7: Reply to file or give file path...
+s_games_9: 'ERROR : {p0}'
+s_admins_7: Reply to a message...
+s_admins_8: '{p0} Successfully!'
+s_misc_10: What to Echo?
+s_misc_11: Yes, You are right, get out.
+s_stickermanager_5: '`Reply to a sticker/photo..`'
+s_stickermanager_6: '`Reply to sticker or text to add it in your pack...`'
+s_admins_9: Only Admins can use this command!
+s_admins_10: You are missing the right of `{p0}`
+s_info_1: '`Use this for Group/Channel.`'
+s_init___2: Using Witchery to kang this sticker...
+s_init___3: Plagiarising hehe...
+s_init___4: Inviting this sticker over to my pack...
+s_init___5: Kanging this sticker...
+s_init___6: 'Hey that''s a nice sticker!
+
+  Mind if I kang?!..'
+s_init___7: Hehe me stel ur stiker...
+s_init___8: 'Ay look over there (☉｡☉)!→
+
+  While I kang this...'
+s_init___9: Roses are red violets are blue, kanging this sticker so my pack looks cool
+s_init___10: Imprisoning this sticker...
+s_init___11: 'Mr.Steal-Your-Sticker is stealing this sticker... '
+s_userlogs_3: '**#Edited & #Mentioned**
+
+
+  {p0}'
+s_userlogs_4: '
+
+
+  🖋 **Later Edited to !**'
+s_userlogs_5: '
+
+
+  • __Only the first 10 Edits are shown.__'
+s_userlogs_6: '#ADD_LOG
+
+
+  {p0} just added {p1} to {p2}.'
+s_userlogs_7: '#APPROVAL_LOG
+
+
+  {p0} just got Chat Join Approval to {p1}.'
+s_userlogs_8: '#JOIN_LOG
+
+
+  {p0} just joined {p1}.'
+s_admintools_18: Not Admin
+s_admintools_19: Pinned [This Message]({p0}) !
+s_admintools_20: Go to message.
+s_admintools_21: '{p0}. <a href=https://t.me/c/{p1}/{p2}>{p3}</a>
+
+  '
+s_admintools_22: '<b>The pinned message in {p0}:</b>
+
+
+  '
+s_admintools_23: '<b>List of pinned message(s) in {p0}:</b>
+
+
+  '
+s_chats_10: Created by HaikX
+s_chats_11: '`Removed Chat Photo..`'
+s_chats_12: '**>> Kicked** `{p0} / {p1}` **users**
+
+
+  '
+s_chats_13: '**>> Total** `{p0}` **users**
+
+
+  '
+s_chats_14: '  `{p0}rmusers deleted`  **••**  `{p1}`
+
+  '
+s_chats_15: '  `{p0}rmusers empty`  **••**  `{p1}`
+
+  '
+s_chats_16: '  `{p0}rmusers month`  **••**  `{p1}`
+
+  '
+s_chats_17: '  `{p0}rmusers week`  **••**  `{p1}`
+
+  '
+s_chats_18: '  `{p0}rmusers offline`  **••**  `{p1}`
+
+  '
+s_chats_19: '  `{p0}rmusers online`  **••**  `{p1}`
+
+  '
+s_chats_20: '  `{p0}rmusers recently`  **••**  `{p1}`
+
+  '
+s_chats_21: '  `{p0}rmusers bot`  **••**  `{p1}`
+
+  '
+s_chats_22: '  `{p0}rmusers none`  **••**  `{p1}`'
+s_forcesubscribe_7: Hi {p0}, You Need to Join
+s_forcesubscribe_8: ' {p0} in order to Chat in this Group.'
+s_globaltools_39: Not AdMin
+s_globaltools_40: '**#Gbanned** {p0} `in {p1} chats and added to gbanwatch!`'
+s_globaltools_41: '
+
+  You can do `{p0}ul gcast-error.log` to know error report.'
+s_globaltools_42: '<strong>List of users GBanned by {p0}</strong>:
+
+
+  {p1}'
+s_globaltools_43: Globally Banned
+s_globaltools_44: ' with reason** `{p0}`'
+s_globaltools_45: not Globally Banned.**
+s_nightmode_5: 'NightMode Groups Are-:
+
+
+  '
+s_sudo_2: '{p0} `is already a SUDO User ...`'
+s_sudo_3: '**Added** {p0} **as SUDO User**'
+s_sudo_4: '{p0} `wasn''t a SUDO User ...`'
+s_sudo_5: '**Removed** {p0} **from SUDO User(s)**'
+s_sudo_6: '• `{p0}` -> Invalid User
+
+  '
+s_warn_10: 'User {p0} Got {p1} Due to {p2} Warns.
+
+
+  '
+s_warn_11: 'User {p0} Got {p1} Warns.
+
+
+  '
+s_aiwrapper_7: ⚠️ Rate limit exceeded. Please try again in {p0} seconds.
+s_aiwrapper_8: '
+
+  Consider upgrading to a paid tier for higher quotas.'
+s_aiwrapper_9: '🤖 **Google Gemini**
+
+  **Model:** `{p0}`
+
+  ➖➖➖➖➖➖➖➖➖➖
+
+
+  **🔍 Prompt:**
+
+  {p1}
+
+
+  **💡 Response:**
+
+  '
+s_aiwrapper_10: '🧠 **Anthropic Claude**
+
+  **Model:** `{p0}`
+
+  ➖➖➖➖➖➖➖➖➖➖
+
+
+  **🔍 Prompt:**
+
+  {p1}
+
+
+  **💡 Response:**
+
+  '
+s_aiwrapper_11: '🌟 **OpenAI GPT**
+
+  **Model:** `{p0}`
+
+  ➖➖➖➖➖➖➖➖➖➖
+
+
+  **🔍 Prompt:**
+
+  {p1}
+
+
+  **💡 Response:**
+
+  '
+s_aiwrapper_12: '🤖 **DeepSeek AI**
+
+  **Model:** `{p0}`
+
+  ➖➖➖➖➖➖➖➖➖➖
+
+
+  **🔍 Prompt:**
+
+  {p1}
+
+
+  **💡 Response:**
+
+  '
+s_chatbot_1: '**Total List Of AI Enabled Users In This Chat :**
+
+
+  '
+s_about_5: '
+
+  • **HAIKX USERBOT** •
+
+
+  • Repo - [Click Here](https://github.com/Ho3einX/HaikX)
+
+  • Addons - [Click Here](https://github.com/Ho3einX/HaikX)
+
+  • Support - the HaikX issue tracker
+
+  '
+s_about_6: '🎇 **Thanks for Deploying HaikX Userbot!**
+
+
+  • Here, are the Some Basic stuff from, where you can Know, about its Usage.'
+s_help_7: '`{p0}` is not a valid plugin!'
+s_help_8: '
+
+  Did you mean `{p0}`?'
+s_help_9: '**Command** `{p0}` **found in plugin** - `{p1}`
+
+  '
+s_inline_16: • **HaikX Userbot •**
+s_inline_17: 'Plugin Name - `{p0}`
+
+  '
+s_inline_18: '{p0} has no Detailed Help!'
+s_inline_19: Do `{p0}help {p1}` to get list of commands.
+s_bot_9: "\nThe HaikX Userbot\n\n  ◍ Version - {{}}\n  ◍ HaikX core - {{}}\n  ◍ Telethon - {{}}\n"
+s_bot_10: '{{}}
+
+
+  <b>HaikX:</b> <code>{{}}</code>
+
+  <b>HaikX core:</b> <code>{{}}</code>
+
+  <b>Python:</b> <code>{{}}</code>
+
+  <b>Uptime:</b> <code>{{}}</code>
+
+  <b>Branch:</b> [ {{}} ]'
+s_devtools_7: "**☞ BASH\n\n• COMMAND:**\n`{p0}` \n\n"
+s_devtools_8: '**• OUTPUT:**
+
+  `Success`'
+s_devtools_9: '• <b>EVAL ERROR
+
+
+  • CHAT:</b> <code>{p0}</code> [<code>{p1}</code>]'
+s_devtools_10: '
+
+
+  ∆ <b>CODE:</b>
+
+  <code>{p0}</code>
+
+
+  ∆ <b>ERROR:</b>
+
+  <code>{p1}</code>'
+s_devtools_11: '• **Eval-Cpp**
+
+  `{p0}`'
+s_tools_19: '**TRANSLATED** to {p0}
+
+  {p1}'
+s_tools_20: '**Current Chat ID:**  `{p0}`'
+s_tools_21: '
+
+  **From User ID:**  `{p0}`'
+s_tools_22: '
+
+  **Bot API File ID:**  `{p0}`'
+s_tools_23: '
+
+  **Msg ID:**  `{p0}`'
+s_tools_24: "• **Bots in this Chat**: \n"
+s_tools_25: "• **Bots in **{p0}: \n"
+s_tools_26: '
+
+
+  `Folders` :  `{p0}` :   `{p1}`
+
+  `Files` :       `{p2}` :   `{p3}`
+
+  `Total` :       `{p4}` :   `{p5}`'
+s_tools_27: No Names Found
+s_tools_28: No Usernames Found
+s_tools_29: '**➜ User Info :**  {p0}
+
+  **➜ {p1} History :**
+
+  {p2}'
+s_usage_1: Install 'psutil' to use this...
+s_usage_2: '''psutil'' not installed!
+
+  Please Install it to use this.
+
+  `pip3 install psutil`'
+s_usage_3: Please fill `HEROKU_API` and `HEROKU_APP_NAME`
+s_usage_4: '`This command is only for Heroku Users, You are using {p0}`'
+s_usage_5: '**{p0}**
+
+
+  **Storage Used**: `{p1}`
+
+  **Usage percentage**: **{p2}**'
+s_utilities_29: ' (`@{p0}` | [Profile](https://t.me/{p1}))'
+s_utilities_30: '🔸 **Stats for {p0}**{p1}
+
+
+  '
+s_utilities_31: "**Private Chats:** {p0} \n"
+s_utilities_32: "**Admin in Groups:** {p0} \n"
+s_utilities_33: "**  •• **`Admin Rights: {p0}` \n"
+s_utilities_34: "**Admin in Channels:** {p0} \n"
+s_utilities_35: "**Unread Mentions:** {p0} \n"
+s_utilities_36: '**Blocked Users:** {p0}
+
+  '
+s_utilities_37: '**Total Stickers Pack Installed :** `{p0}`
+
+
+  '
+s_utilities_38: "**__It Took:__** {p0:.02f}s \n"
+s_utilities_39: '• **Pasted to SpaceBin :** [Space]({p0})
+
+  • **Raw Url :** : [Raw]({p1})'
+s_utilities_40: '
+
+  •<b> Is Gbanned:</b> <code>True</code>'
+s_utilities_41: Last Name not found
+s_utilities_42: Need a Profile Picture to check this
+s_utilities_43: '<b>••Gʟᴏʙᴀʟʟʏ Bᴀɴɴᴇᴅ</b>: <code>True</code>
+
+  <b>••Rᴇᴀsᴏɴ</b>: <code>{p0}</code>'
+s_utilities_44: Uploaded to [Telegraph]({p0}) !
+s_utilities_45: Do you Agree to Replied Suggestion ?
+s_misc_12: '🎊 **Events of the Day**
+
+
+  '
+s_misc_13: '**📱 Mobile / Gadgets Search**
+
+
+  '
+s_search_9: '
+
+  **[GITHUB]({p0})**
+
+  **Name** - {p1}
+
+  **UserName** - {p2}
+
+  **ID** - {p3}
+
+  **Company** - {p4}
+
+  **Blog** - {p5}
+
+  **Location** - {p6}
+
+  **Bio** - {p7}
+
+  **Repos** - {p8}
+
+  **Followers** - {p9}
+
+  **Following** - {p10}
+
+  '
+s_search_10: '**Google Search Query:**
+
+  `{p0}`
+
+
+  **Results:**
+
+  {p1}'
+s_twitter_14: '🐦 **Tweet Details**
+
+
+  '
+s_twitter_15: '👤 **Twitter User Details**
+
+
+  '
+s_twitter_16: '🐦 **Total Tweets:** `{p0}`
+
+  '
+s_twitter_17: '🐦 **Tweet by @{p0}**
+
+
+  '
+s_twitter_18: '
+
+  🎥 Video Quality: {p0:.0f}kbps'
+s_twitter_19: '🎥 Video Quality: {p0:.0f}kbps'
+s_weather_11: Timezone not found
+s_wspr_13: Touch me
+s_wspr_14: Last Seen Recently
+s_wspr_15: Last seen months ago
+s_wspr_16: Last seen weeks ago
+s_wspr_17: Can't Tell
+s_broadcast_16: '**Broadcast Blacklist:**
+
+  {p0}'
+s_broadcast_17: 'Channels in database:
+
+  '
+s_broadcast_18: '
+
+  Total {p0} channels.'
+s_channelhacks_11: '**Error on AUTOPOST**
+
+
+  `{p0}`'
+s_channelhacks_12: '
+
+  Total {p0} channels.'
+s_echo_8: '**Activated Echo For Users:**
+
+
+  '
+s_fileshare_6: '**Stored files:**
+
+  '
+s_fileshare_7: '`{p0}`. https://t.me/{p1}?start={p2}
+
+  '
+s_fileshare_8: You have no stored file :(
+s_fileshare_9: '{p0}
+
+
+  Read `{p1}help fileshare` to know how to store.'
+s_filter_1: 'Filters Found In This Chats Are
+
+
+  '
+s_greetings_7: '
+
+
+  Note: `{{mention}}`, `{{group}}`, `{{count}}`, `{{name}}`, `{{fullname}}`, `{{username}}`, `{{userid}}` can be used as formatting parameters.
+
+
+  '
+s_notes_2: 'Notes Found In This Chats Are
+
+
+  '
+s_pmpermit_47: '**PMSecurity of {{ON}}!**
+
+
+  {{UND}}
+
+
+  You have {{warn}}/{{twarn}} warnings!'
+s_pmpermit_48: '**PMSecurity of {{ON}}!**
+
+
+  {p0}
+
+
+  You have {{warn}}/{{twarn}} warnings!'
+s_pmpermit_49: '**PMSecurity of {{OWNER_NAME}}**'
+s_pmpermit_50: '👮‍♂ Warn Count : {p0}'
+s_pmpermit_51: '
+
+  🤖 Total Warn Count : {p0}'
+s_snips_4: 'SNIPS Found :
+
+
+  '
+s_compressor_4: '`Compressing {p0} at {p1} CRF.
+
+  `'
+s_compressor_5: '**Original Size: **`{p0}`
+
+  '
+s_compressor_6: '**Compressed Size: **`{p0}`
+
+  '
+s_compressor_7: '**Compression Ratio: **`{p0:.2f}%`
+
+  '
+s_compressor_8: '
+
+  **Time Taken To Compress: **`{p0}`'
+s_fontgen_3: '**Available Fonts**
+
+
+  '
+s_gdrive_12: '{p0} files found in gdrive.
+
+
+  '
+s_gdrive_13: Nothing in Gdrive
+s_gdrive_14: '{p0} files with {p1} in title found in GDrive.
+
+
+  '
+s_gdrive_15: '`No files with title {p0}`'
+s_mediatools_5: <img src='{p0}'><br>
+s_pdftools_8: Scanned {p0}.pdf
+s_pdftools_9: My PDF File.pdf
+s_specialtools_9: '`Happy BirthDay To U🎉🎊`'
+s_specialtools_10: '{p0} Days Left 🥳'
+s_videotools_4: A Sample Video Of `{p0}` seconds
+s_videotools_5: Uploaded {p0}/{p1} screenshots
+s_videotools_6: '`Failed to Take Screenshots..`'
+s_videotools_7: Trimmed Video From `{p0}` To `{p1}`
+s_callbackstuffs_89: 'Other Variables to set for @HaikX:'
+s_callbackstuffs_90: 'SuperFban Settings:'
+s_callbackstuffs_91: This'll auto approve on outgoing messages
+s_callbackstuffs_92: Customise your {p0}alive. Choose from the below options -
+s_callbackstuffs_93: Customise your PMPERMIT Settings -
+s_callbackstuffs_94: Select the type of PMPermit needed.
+s_callbackstuffs_95: 'PMPermit Settings:'
+s_callbackstuffs_96: Remove.bg API Key
+s_callbackstuffs_97: Deep AI Api Key
+s_callbackstuffs_98: Get Your Deep Api from deepai.org and send here.
+s_callbackstuffs_99: Ocr Api Key
+s_callbackstuffs_100: Get Your OCR api from ocr.space and send that Here.
+s_callbackstuffs_101: Pm Log Group
+s_callbackstuffs_102: Send chat id of chat which you want to save as Pm log Group.
+s_callbackstuffs_103: Vc Session
+s_callbackstuffs_104: '**Vc session**
+
+  Enter the New session u generated for vc bot.
+
+
+  Use /cancel to terminate the operation.'
+s_callbackstuffs_105: Tag Log Group
+s_callbackstuffs_106: 'Make a group, add your assistant and make it admin.
+
+  Get the `{p0}id` of that group and send it here for tag logs.
+
+
+  Use /cancel to cancel.'
+s_callbackstuffs_107: Alive Text
+s_callbackstuffs_108: '**Alive Text**
+
+  Enter the new alive text.
+
+
+  Use /cancel to terminate the operation.'
+s_callbackstuffs_109: Excluded Fed
+s_callbackstuffs_110: 'Send the Fed IDs you want to exclude in the ban. Split by a space.
+
+  eg`id1 id2 id3`
+
+  Set is as `None` if you dont want any.
+
+  Use /cancel to go back.'
+s_callbackstuffs_111: '
+
+
+  Click the below button to update!'
+s_callbackstuffs_112: 'Send your FOLDER ID
+
+
+  For FOLDER ID:
+
+  1. Open Google Drive App.
+
+  2. Create Folder.
+
+  3. Make that folder public.
+
+  4. Send link of that folder.'
+s_callbackstuffs_113: 'Dual Mode : {p0}'
+s_callbackstuffs_114: Dual Handler
+s_callbackstuffs_115: Emoji in `{p0}help` menu
+s_callbackstuffs_116: Plugin Channel
+s_callbackstuffs_117: Handler/ Trigger
+s_callbackstuffs_118: Sudo Handler
+s_callbackstuffs_119: FBan Group ID
+s_callbackstuffs_120: Alive Media
+s_callbackstuffs_121: PM Text
+s_callbackstuffs_122: PM Media
+s_callbackstuffs_123: 'Done! Force Subscribe Stopped
+
+  Restart your Bot!'
+s_callbackstuffs_124: 'Bot Welcome Message:'
+s_callbackstuffs_125: Inline Media
+s_games_11: '🎯 **Scoreboard of the Quiz.**
+
+
+  '
+s_initial_3: '🎇 **Thanks for Deploying HaikX Userbot!**
+
+
+  • Here, are the Some Basic stuff from, where you can Know, about its Usage.'
+s_initial_4: '🎉** About HaikX**
+
+
+  🧿 HaikX is Pluggable and powerful Telethon Userbot, made in Python from Scratch. It is Aimed to Increase Security along with Addition of Other Useful Features.
+
+  '
+s_initial_5: '**💡• FAQs •**
+
+
+  -> [Username Tracker](https://github.com/Ho3einX/HaikX/tree/main/documentation)
+
+  -> [Keeping Custom Addons Repo](https://github.com/Ho3einX/HaikX/tree/main/documentation)
+
+  -> [Disabling Deploy message](https://github.com/Ho3einX/HaikX/tree/main/documentation)
+
+  -> [Setting up TimeZone](https://github.com/Ho3einX/HaikX/tree/main/documentation)
+
+  -> [About Inline PmPermit](https://github.com/Ho3einX/HaikX/tree/main/documentation)
+
+  -> [About Dual Mode](https://github.com/Ho3einX/HaikX/tree/main/documentation)
+
+  -> [Custom Thumbnail](https://github.com/Ho3einX/HaikX/tree/main/documentation)
+
+  -> [About FullSudo](https://github.com/Ho3einX/HaikX/tree/main/documentation)
+
+  -> [Setting Up PmBot](https://github.com/Ho3einX/HaikX/tree/main/documentation)
+
+  -> [Also Check](https://github.com/Ho3einX/HaikX/tree/main/documentation)
+
+
+  **• To Know About Updates**'
+s_initial_6: "• `To Know All Available Commands`\n\n  - `{p0}help`\n  - `{p1}cmds`"
+s_initial_7: "• **For Any Other Query or Suggestion**\n  - Move to **the HaikX issue tracker**.\n\n• Thanks for Reaching till END."
+s_inlinestuff_52: '[­]({p0})**OrangeFox Recovery For**
+
+
+  '
+s_inlinestuff_53: '`  Full Name: {p0}`
+
+  '
+s_inlinestuff_54: '`  Build Type: {p0}`
+
+  '
+s_inlinestuff_55: '`  Build Date: {p0}`'
+s_inlinestuff_56: '**• App Name •** [{p0}]({p1})
+
+  '
+s_inlinestuff_57: Showing {p0} Results!
+s_inlinestuff_58: No Results Found
+s_inlinestuff_59: '• **Followers :** `{p0}`    • **Following :** `{p1}`
+
+  '
+s_inlinestuff_60: '• **Link :** [Click Here]({p0})
+
+  _'
+s_inlinestuff_61: 🐦 Showing {p0} Results!
+s_inlinestuff_62: No User Found :(
+s_inlinestuff_63: 🎵 Saavn Search
+s_inlinestuff_64: No Results Found!
+s_inlinestuff_65: '
+
+  • **Release Date :** {p0}'
+s_inlinestuff_66: '**Telegram TlObjects Searcher.**
+
+  __(Don''t use if you don''t know what it is!)__
+
+
+  • Example Usage
+
+  `@{p0} tl GetFullUserRequest`'
+s_inlinestuff_67: '
+
+  `from {p0} import {p1}`
+
+
+  '
+s_inlinestuff_68: Showing {p0} results!
+s_inlinestuff_69: No Results for {p0}!
+s_help_10: '
+
+  🪅 **Help Menu** 🪅
+
+
+  ✘  /start : Check I am Alive or not.
+
+  ✘  /help : Get This Message.
+
+  ✘  /repo : Get Bot''s Repo..
+
+
+  '
+s_help_11: '✘ **AdminTools** ✘
+
+
+  • /pin : Pins the Replied Message
+
+  • /pinned : Get Pinned message in chat.
+
+  • /unpin : Unpin the Replied message
+
+  • /unpin all : Unpin all Pinned Messages.
+
+
+  • /ban (username/id/reply) : Ban the User
+
+  • /unban (username/id/reply) : UnBan the User.
+
+
+  • /mute (username/id/reply) : Mute the User.
+
+  • /unmute (username/id/reply) : Unmute the User.
+
+
+  • /tban (username/id/reply) (time) : Temporary ban a user
+
+  • /tmute (username/id/reply) (time) : temporary Mutes a User.
+
+
+  • /purge (purge messages)
+
+
+  • /setgpic (reply photo) : keep Chat Photo of Group.
+
+  • /delgpic : remove current chat Photo.'
+s_help_12: '
+
+  ✘ ** Utilities ** ✘
+
+
+  • /info (reply/username/id) : get detailed info of user.
+
+  • /id : get chat/user id.
+
+  • /tr : Translate Languages..
+
+  • /q : Create Quotes.
+
+
+  • /paste (reply file/text) : paste content on Spaceb.in
+
+  • /meaning (text) : Get Meaning of that Word.
+
+  • /google (query) : Search Something on Google..
+
+
+  • /suggest (query/reply) : Creates a Yes / No Poll.
+
+  '
+s_help_13: '
+
+  ✘ ** Locks ** ✘
+
+
+  • /lock (query) : lock particular content in chat.
+
+  • /unlock (query) : Unlock some content.
+
+
+  • All Queries
+
+  - `msgs` : for messages.
+
+  - `inlines` : for inline queries.
+
+  - `media` : for all medias.
+
+  - `games` : for games.
+
+  - `sticker` : for stickers.
+
+  - `polls` : for polls.
+
+  - `gif` : for gifs.
+
+  - `pin` : for pins.
+
+  - `changeinfo` : for change info right.
+
+  '
+s_help_14: '
+
+  ✘  **Misc**  ✘
+
+
+  • /joke : Get Random Jokes.
+
+  • /decide : Decide Something..
+
+
+  **✘ Stickertools ✘**
+
+  • /kang : add sticker to your pack.
+
+  • /listpack : get all of yours pack..
+
+  '
+s_on_adds_1: Thanks for Adding me :)
+s_afk_2: '**{p0} went AFK Now!**'
+s_afk_3: '**{p0}** is No Longer AFK!
+
+  **Was AFK for** {p1}'
+s_afk_4: '**{p0}** is AFK Currently!
+
+  **From :** {p1}'
+s_stickermanager_7: '{p0}''s Kang Pack'
+s_stickermanager_8: '• **Stickers Owned by You!**
+
+
+  '
+s_stickermanager_9: '• [{p0}](https://t.me/addstickers/{p1})
+
+  '
+s_start_17: '
+
+  **Owner** - {p0}
+
+  **OwnerID** - `{p1}`
+
+
+  **Message Forwards** - {p2}
+
+
+  '
+s_start_18: '{p0} `[{p1}]` started your [Assistant bot](@{p2}).'
+s_start_19: 'You can contact my master using this bot!!
+
+
+  Send your Message, I will Deliver it To Master.'
+s_start_20: 'When New Visitor will visit your Assistant Bot. You will get this log message!
+
+
+  To Disable : {p0}setdb OFF_START_LOG True'
+s_ytdl_7: '`Select Your Format.`'
+s_ytdl_8: '`Error downloading from YouTube.
+
+  Try Restarting your bot.`'
+s_assistant_10: '
+
+  **HaikX - UserBot**
+
+  ➖➖➖➖➖➖➖➖➖➖
+
+  **Owner**: [{p0}](tg://user?id={p1})
+
+  **Support**: @HaikX
+
+  ➖➖➖➖➖➖➖➖➖➖
+
+  '
+s_assistant_11: '**#ERROR #INLINE**
+
+
+  Query: `{p0} {p1}`
+
+
+  **Traceback:**
+
+  `{p2}`'
+s_decorators_10: '**HaikX core Version:** `{p0}'
+s_decorators_11: '`
+
+  **HaikX Version:** `{p0}'
+s_decorators_12: '`
+
+  **Telethon Version:** `{p0}'
+s_decorators_13: '`
+
+  **Hosted At:** `{p0}`
+
+
+  '
+s_decorators_14: '
+
+  **Sender ID:** `{p0}'
+s_decorators_15: '`
+
+
+  **Event Trigger:**`
+
+  '
+s_decorators_16: '`
+
+
+  **Traceback info:**`
+
+  '
+s_decorators_17: '`
+
+
+  **Error text:**`
+
+  '
+s_decorators_18: '`
+
+
+  --------END HAIKX CRASH LOG--------'
+s_decorators_19: '
+
+
+
+  **Last 5 commits:**`
+
+  '
+s_decorators_20: '
+
+  **Replied :** `{p0}`
+
+  **Command :** {p1}
+
+
+  **Error :** `{p2}`'
+s_helper_21: <a href="tg://user?id={p0}">{p1}</a>
+s_helper_22: <a href="https://t.me/{p0}">{p1}</a>
+s_helper_23: 'Plugin Name-{p0}
+
+
+  ✘ Commands Available-
+
+
+  '
+s_helper_24: <b>HaikX {p0} updates for <a href={p1}/tree/{p2}>[{p3}]</a>:</b>
+s_helper_25: 'HaikX {p0} updates for {p1}:'
+s_helper_26: '
+
+
+  💬 <b>{p0}</b> 🗓 <b>[{p1}]</b>
+
+  <b><a href={p2}/commit/{p3}>[{p4}]</a></b> 👨‍💻 <code>{p5}</code>'
+s_info_2: Deleted Account
+s_info_3: 'ℹ️ <b>[<u>CHAT INFO</u>]</b>
+
+  '
+s_info_4: '🆔 <b>ID:</b> <code>{p0}</code>
+
+  '
+s_info_5: '📛 <b>{p0} name:</b> <code>{p1}</code>
+
+  '
+s_info_6: '🗳 <b>{p0} type:</b> Private
+
+  '
+s_info_7: '🖌 <b>Creator:</b> <a href="tg://user?id={p0}">{p1}</a>
+
+  '
+s_info_8: '🖌 <b>Created:</b> <code>{p0} - {p1}</code>
+
+  '
+s_info_9: '🖌 <b>Created:</b> <code>{p0} - {p1}</code> ⚠
+
+  '
+s_info_10: '🗡 <b>Data Centre ID:</b> {p0}
+
+  '
+s_info_11: '⭐️ <b>{p0} level:</b> <code>{p1}</code>
+
+  '
+s_info_12: '💬 <b>Viewable messages:</b> <code>{p0}</code>
+
+  '
+s_info_13: '💬 <b>Messages sent:</b> <code>{p0}</code>
+
+  '
+s_info_14: '💬 <b>Messages sent:</b> <code>{p0}</code> ⚠
+
+  '
+s_info_15: '👥 <b>Members:</b> <code>{p0}</code>
+
+  '
+s_info_16: '👮 <b>Administrators:</b> <code>{p0}</code>
+
+  '
+s_info_17: '🤖 <b>Bots:</b> <code>{p0}</code>
+
+  '
+s_info_18: '👀 <b>Currently online:</b> <code>{p0}</code>
+
+  '
+s_info_19: '🔕 <b>Restricted users:</b> <code>{p0}</code>
+
+  '
+s_info_20: '📨 <b>Banned users:</b> <code>{p0}</code>
+
+  '
+s_info_21: '📹 <b>{p0} stickers:</b> <a href="t.me/addstickers/{p1}">{p2}</a>
+
+  '
+s_info_22: 👉 <b>Slow mode:</b> <code>True</code>
+s_info_23: ', 🕐 <code>{p0}s</code>
+
+  '
+s_info_24: '⚠ <b>Scam:</b> <b>Yes</b>
+
+  '
+s_info_25: '✅ <b>Verified by Telegram:</b> <code>Yes</code>
+
+
+  '
+s_info_26: "\U0001F5D2 <b>Description:</b> \n<code>{p0}</code>\n"
+s_misc_14: U hurrr from here
+s_misc_15: 'PLUGIN NAME: {p0}
+
+  '
+s_misc_16: Dude! Please give a corrent type of words you want.
+s_misc_17: pinned a message.
+s_tools_30: File not found in cache.
+s_tools_31: Uploader not supported or invalid.
+s_tools_32: Failed to extract bin ID from Filebin response
+s_tools_33: 'Failed to upload file to Filebin: {p0}'
+s_tools_34: 'Failed to upload file: {p0}'
+s_tools_35: Failed to get valid URL for the uploaded file.
+s_lifecycle_7: برای حالت ربات، مقدار LOG_CHANNEL لازم است.
+inline_plugin_play: Play Store apps
+inline_plugin_mods: Modded apps
+inline_plugin_google: Google search
+inline_plugin_whisper: Whisper
+inline_plugin_youtube: YouTube downloader
+inline_plugin_piston: Run code
+inline_plugin_ofox: OrangeFox
+inline_plugin_twitter: Twitter user
+inline_plugin_fdroid: F-Droid search
+inline_plugin_saavn: Saavn search
+inline_plugin_tl: Telegram API objects
+aki_yes: 'Yes'
+aki_no: 'No'
+aki_idk: I don't know
+aki_probably: Probably
+aki_probably_not: Probably not
+s_client_1: Trying to login.
+s_client_2: Logged in as {p0}
+s_client_3: API ID and API_HASH combination does not match!
+s_client_4: String session expired.
+s_client_5: Bot token is expired or invalid. Create new from @Botfather and add in BOT_TOKEN env variable!
+s_client_6: String session expired. Create new!
+s_session_1: Starting up VcClient.
+s_session_2: While creating Client for VC.
+s_decorators_21: 'Failed to send command log to log channel {p0}: {p1}'
+s_lifecycle_8: 'Error on autoupdate_local_database: {p0}'
+s_bootstrap_1: 'Error in {p0}: {p1}'
+s_bootstrap_2: '''pytgcalls'' not installed!
+
+  Skipping loading of VCBOT.'
+s_bootstrap_3: '{p0} Skipping VCBot Installation.'
+s_loader_1: Successfully Loaded {p0}!
+s_loader_2: '{p0}: ''{p1}'' not installed!'
+s_ytdl_9: '`Getting Data...`'
+s_callbackstuffs_126: '{p0} changed to `{p1}`'
+s_callbackstuffs_127: "Send The Symbol Which u want as Handler/Trigger to use your Assistant bot\nUr Current Handler is [ `{p0}` ]\n\n use /cancel to cancel."
+s_callbackstuffs_128: 'Send emoji u want to set 🙃.
+
+
+  Use /cancel to cancel.'
+s_callbackstuffs_129: 'Send id or username of a channel from where u want to install all plugins
+
+
+  Our Channel~ HaikX
+
+
+  Use /cancel to cancel.'
+s_callbackstuffs_130: "Send The Symbol Which u want as Handler/Trigger to use bot\nUr Current Handler is [ `{p0}` ]\n\n use /cancel to cancel."
+s_callbackstuffs_131: "Send The Symbol Which u want as Sudo Handler/Trigger to use bot\n\n use /cancel to cancel."
+s_callbackstuffs_132: 'Make a group, add @MissRose_Bot, send `{p0}id`, copy that and send it here.
+
+  Use /cancel to go back.'
+s_callbackstuffs_133: '{p0} changed to {p1}'
+s_callbackstuffs_134: '**Alive Media**
+
+  Send me a pic/gif/media to set as alive media.
+
+
+  Use /cancel to terminate the operation.'
+s_callbackstuffs_135: '{p0} has been set.'
+s_callbackstuffs_136: '**PM Text**
+
+  Enter the new Pmpermit text.
+
+
+  u can use `{{name}}` `{{fullname}}` `{{count}}` `{{mention}}` `{{username}}` to get this from user Too
+
+
+  Use /cancel to terminate the operation.'
+s_callbackstuffs_137: '{p0} changed to {p1}
+
+
+  After Setting All Things Do restart'
+s_callbackstuffs_138: '**PM Media**
+
+  Send me a pic/gif/sticker/link  to set as pmpermit media.
+
+
+  Use /cancel to terminate the operation.'
+s_callbackstuffs_139: '{p0} has been set.'
+s_callbackstuffs_140: 'Send Any Media to keep at your Bot''s welcome '
+s_callbackstuffs_141: 'Send message to set to Display, when user Press Info button in Bot Welcome!
+
+
+  send `False` to completely remove that button..'
+s_callbackstuffs_142: '• Send The Chat Id(s), which you want user to Join Before using Chat/Pm Bot
+
+
+  • Send /clear to disable PmBot Force sub..
+
+  • • Send /cancel to stop this process..'
+s_callbackstuffs_143: "Example : \n`-1001234567\n-100778888`\n\nFor Multiple Chat(s)."
+s_callbackstuffs_144: 'Done!
+
+  Restart Your Bot.'
+s_callbackstuffs_145: '**BOT WELCOME MSG**
+
+  Enter the msg which u want to show when someone start your assistant Bot.
+
+  You Can use `{{me}}` , `{{mention}}` Parameters Too
+
+  Use /cancel to terminate the operation.'
+s_callbackstuffs_146: '{p0} changed to {p1}'
+s_callbackstuffs_147: '**Inline Media**
+
+  Send me a pic/gif/ or link  to set as inline media.
+
+
+  Use /cancel to terminate the operation.'
+s_callbackstuffs_148: '{p0} has been set.'
+s_callbackstuffs_149: '`Success!
+
+  You are all set to use Google Drive with HaikX Userbot.`'
+s_callbackstuffs_150: Wrong code! Click authorise again.
+s_callbackstuffs_151: 'Message too long!
+
+  Give a shorter message please!!'
+s_callbackstuffs_152: Incorrect Handler
+s_callbackstuffs_153: '{p0} changed to {p1}'
+s_callbackstuffs_154: Incorrect Emoji
+s_callbackstuffs_155: '{p0} changed to {p1}
+
+  '
+s_callbackstuffs_156: Incorrect channel
+s_callbackstuffs_157: "{p0} changed to {p1}\n After Setting All Things Do Restart"
+s_callbackstuffs_158: Incorrect Handler
+s_callbackstuffs_159: Incorrect Handler
+s_callbackstuffs_160: Operation cancelled!!
+s_callbackstuffs_161: Operation cancelled!!
+s_callbackstuffs_162: '**• TimeUp!**
+
+  Start from /start back.'
+s_callbackstuffs_164: Operation cancelled!!
+s_callbackstuffs_165: Paste failed
+s_callbackstuffs_166: This cannot be used as handler
+s_callbackstuffs_167: '{p0} changed to {p1}'
+s_callbackstuffs_168: This cannot be used as handler
+s_callbackstuffs_169: '{p0} changed to {p1}'
+s_games_12: '{p0}
+
+
+  • Send /cancel to stop the Quiz...'
+s_pmbot_6: "Error On PmBot Force Sub!\n - {p0} \n{p1}"
+s_start_21: 'Enter your broadcast message.
+
+  Use /cancel to stop the broadcast.'
+s_start_22: Starting a broadcast to {p0} users...
+s_start_23: '
+
+  **Broadcast completed in {p0} seconds.**
+
+  Total Users in Bot - {p1}
+
+  **Sent to** : `{p2} users.`
+
+  **Failed for** : `{p3} user(s).`'
+s_start_24: Send Your TimeZone From This List [Check From Here](http://www.timezoneconverter.com/cgi-bin/findzone.tzc)
+s_start_25: '{p0} changed to {p1}
+
+  '
+s_start_26: Wrong TimeZone, Try again
+s_helper_27: HEAD is detached, skipping the update check.
+s_helper_28: '`directory {p0} is not found`'
+s_helper_29: '`Early failure! {p0}`'
+s_helper_30: 'Update check failed: {p0}'
+s_messages_1: Error while Deleting Message..
+s_autopic_1: 'autopic: ''{p0}'' not installed.'
+s_admintools_24: '__Fast purge complete!__
+
+  **Purged** `{p0}` **messages.**'
+s_nightmode_6: 'nightmode: ''apscheduler'' not Installed!'
+s_nsfwfilter_8: 'nsfwfilter: ''Profanitydetector'' not installed!'
+s_bot_11: 'bot: ''gitpython'' module not found!'
+s_utilities_46: '**ERROR ON CHATINFO**
+
+  {p0}'
+s_converter_5: '{p0}: PIL  not Installed.'
+s_gdrive_16: '`Your G-Drive Folder link : `
+
+  {p0}'
+s_imagetools_10: '{p0}: OpenCv not Installed.'
+s_imagetools_11: '{p0}: PIL  not Installed.'
+s_imagetools_12: '{p0}
+
+  Get api nd set `{{i}}setdb DEEP_API key`'
+s_mediatools_6: 'WARNING: ''cv2'' not found!'
+s_pdftools_10: '{p0}: PIL  not Installed.'
+s_pdftools_11: Scikit-Image is not Installed.
+s_pdftools_12: Scikit-Image is not Installed.
+s_qrcode_5: '**Decoded Text:
+
+
+  **{p0}'
+s_resize_3: 'Give Some Size To Resize, Like `{p0}resize 720 1080` '
+ui_cancelled: Cancelled.
+ui_done: Done.
+ui_back: « Back

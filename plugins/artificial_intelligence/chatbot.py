@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from .. import get_help
 
 __doc__ = get_help("help_chatbot")
@@ -38,7 +39,7 @@ async def lister(event):
     if not users:
         return await event.eor(get_string("chab_2"), time=5)
     personas = (kvdb.get_key("CHATBOT_PERSONAS") or {}).get(event.chat_id, {})
-    msg = "**Total List Of AI Enabled Users In This Chat :**\n\n"
+    msg = tr("s_chatbot_1")
     for i in users:
         try:
             user = await event.client.get_entity(int(i))

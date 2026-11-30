@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from .. import get_help
 
 __doc__ = get_help("help_converter")
@@ -17,7 +18,7 @@ except ImportError:
 try:
     from PIL import Image
 except ImportError:
-    LOGS.info(f"{__file__}: PIL  not Installed.")
+    LOGS.info(tr("s_converter_5", p0=__file__))
     Image = None
 
 from .. import upload_file as uf
@@ -37,7 +38,7 @@ async def _(e):
     elif r.document and r.document.thumbs:
         dl = await r.download_media(thumb=-1)
     else:
-        return await e.eor("`Reply to Photo or media with thumb...`")
+        return await e.eor(tr("s_converter_4"))
     nn = uf(dl)
     os.remove(dl)
     kvdb.set_key("CUSTOM_THUMBNAIL", str(nn))
@@ -109,7 +110,7 @@ async def uconverter(event):
     xx = await event.eor(get_string("com_1"))
     a = await event.get_reply_message()
     if a is None:
-        return await event.eor("`Reply to Photo or media with thumb...`")
+        return await event.eor(tr("s_converter_4"))
     input_ = event.pattern_match.group(1).strip()
     b = await a.download_media("assets/downloads/")
     if not b and (a.document and a.document.thumbs):
@@ -129,7 +130,7 @@ async def uconverter(event):
         )
         os.remove(file)
     else:
-        await xx.edit("`Failed to convert`")
+        await xx.edit(tr("s_converter_1"))
         return
     await xx.delete()
 
@@ -146,7 +147,7 @@ async def _(event):
         return await xx.edit(get_string("ex_1"))
     with open(input_str, "w") as b:
         b.write(str(a.message))
-    await xx.edit(f"**Packing into** `{input_str}`")
+    await xx.edit(tr("s_converter_2", p0=input_str))
     await event.reply(file=input_str, thumb=HaikXConfig.thumb)
     await xx.delete()
     os.remove(input_str)
@@ -175,7 +176,7 @@ async def _(event):
     except BaseException:
         what, data = await get_paste(d)
         await xx.edit(
-            f"**MESSAGE EXCEEDS TELEGRAM LIMITS**\n\nSo Pasted It On [SPACEBIN]({data['link']})"
+            tr("s_converter_3", p0=data['link'])
         )
     if rem:
         os.remove(b)

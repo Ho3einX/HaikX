@@ -1,34 +1,9 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import get_help
 
-• `{i}circle`
-    Reply to a audio song or gif to get video note.
-
-• `{i}ls`
-    Get all the Files inside a Directory.
-
-• `{i}bots`
-    Shows the number of bots in the current chat with their perma-link.
-
-• `{i}hl <a link> <text-optional>`
-    Embeds the link with a whitespace as message.
-
-• `{i}id`
-    Reply a Sticker to Get Its Id
-    Reply a User to Get His Id
-    Without Replying You Will Get the Chat's Id
-
-• `{i}sg <reply to a user><username/id>`
-    Get His Name History of the replied user.
-
-• `{i}tr <dest lang code> <(reply to) a message>`
-    Get translated message.
-
-• `{i}webshot <url>`
-    Get a screenshot of the webpage.
-"""
+__doc__ = get_help("tools")
+from haikx.localization import tr
 import asyncio
 import glob
 import io
@@ -75,12 +50,12 @@ async def _(event):
         text = previous_message.message
     else:
         return await eor(
-            event, f"`{HNDLR}tr LanguageCode` as reply to a message", time=5
+            event, tr("s_tools_1", p0=HNDLR), time=5
         )
     lan = input or "en"
     try:
         tt = translate(text, lang_tgt=lan)
-        output_str = f"**TRANSLATED** to {lan}\n{tt}"
+        output_str = tr("s_tools_19", p0=lan, p1=tt)
         await event.eor(output_str)
     except Exception as exc:
         LOGS.exception(exc)
@@ -100,24 +75,24 @@ async def _(event):
         except Exception as er:
             return await event.eor(str(er))
         return await event.eor(
-            f"**Chat ID:**  `{event.chat_id}`\n**User ID:**  `{ids}`"
+            tr("s_tools_13", p0=event.chat_id, p1=ids)
         )
-    data = f"**Current Chat ID:**  `{event.chat_id}`"
+    data = tr("s_tools_20", p0=event.chat_id)
     if event.reply_to_msg_id:
         event = await event.get_reply_message()
-        data += f"\n**From User ID:**  `{event.sender_id}`"
+        data += tr("s_tools_21", p0=event.sender_id)
     if event.media:
         bot_api_file_id = event.file.id
-        data += f"\n**Bot API File ID:**  `{bot_api_file_id}`"
-    data += f"\n**Msg ID:**  `{event.id}`"
+        data += tr("s_tools_22", p0=bot_api_file_id)
+    data += tr("s_tools_23", p0=event.id)
     await ult.eor(data)
 
 
 @haikx_cmd(pattern="bots( (.*)|$)", groups_only=True, manager=True)
 async def _(ult):
-    mentions = "• **Bots in this Chat**: \n"
+    mentions = tr("s_tools_24")
     if input_str := ult.pattern_match.group(1).strip():
-        mentions = f"• **Bots in **{input_str}: \n"
+        mentions = tr("s_tools_25", p0=input_str)
         try:
             chat = await ult.client.parse_id(input_str)
         except Exception as e:
@@ -144,7 +119,7 @@ async def _(ult):
 async def _(ult):
     input_ = ult.pattern_match.group(1).strip()
     if not input_:
-        return await ult.eor("`Input some link`", time=5)
+        return await ult.eor(tr("s_tools_14"), time=5)
     text = None
     if len(input_.split()) > 1:
         spli_ = input_.split()
@@ -161,9 +136,9 @@ async def _(ult):
 async def _(e):
     reply = await e.get_reply_message()
     if not (reply and reply.media):
-        return await e.eor("`Reply to a gif or audio file only.`")
+        return await e.eor(tr("s_tools_15"))
     if "audio" in mediainfo(reply.media):
-        msg = await e.eor("`Downloading...`")
+        msg = await e.eor(tr("s_tools_16"))
         try:
             bbbb = await reply.download_media(thumb=-1)
         except TypeError:
@@ -174,11 +149,11 @@ async def _(e):
         cv2.imwrite("img.jpg", output)
         thumb = "img.jpg"
         audio, _ = await e.client.fast_downloader(reply.document)
-        await msg.edit("`Creating video note...`")
+        await msg.edit(tr("s_tools_2"))
         await bash(
             f'ffmpeg -i "{thumb}" -i "{audio.name}" -preset ultrafast -c:a libmp3lame -ab 64 circle.mp4 -y'
         )
-        await msg.edit("`Uploading...`")
+        await msg.edit(tr("s_tools_3"))
         data = await metadata("circle.mp4")
         file, _ = await e.client.fast_uploader("circle.mp4", to_delete=True)
         await e.client.send_file(
@@ -199,7 +174,7 @@ async def _(e):
         await msg.delete()
         [os.remove(k) for k in [audio.name, thumb]]
     elif mediainfo(reply.media) == "gif" or mediainfo(reply.media).startswith("video"):
-        msg = await e.eor("**Creating video note**")
+        msg = await e.eor(tr("s_tools_17"))
         file = await reply.download_media("assets/downloads/")
         if file.endswith(".webm"):
             nfile = await con.ffmpeg_convert(file, "file.mp4")
@@ -217,7 +192,7 @@ async def _(e):
         await msg.delete()
 
     else:
-        await e.eor("`Reply to a gif or audio file only.`")
+        await e.eor(tr("s_tools_15"))
 
 
 FilesEMOJI = {
@@ -248,7 +223,7 @@ async def _(e):
         files += "/*"
     files = glob.glob(files)
     if not files:
-        return await e.eor("`Directory Empty or Incorrect.`", time=5)
+        return await e.eor(tr("s_tools_18"), time=5)
     folders = []
     allfiles = []
     for file in sorted(files):
@@ -307,7 +282,7 @@ async def _(e):
         tfls = "0 B"
     if not hb(fos + fls):
         ttol = "0 B"
-    text += f"\n\n`Folders` :  `{foc}` :   `{tfos}`\n`Files` :       `{flc}` :   `{tfls}`\n`Total` :       `{flc+foc}` :   `{ttol}`"
+    text += tr("s_tools_26", p0=foc, p1=tfos, p2=flc, p3=tfls, p4=flc+foc, p5=ttol)
     try:
         if (flc + foc) > 100:
             text = text.replace("`", "")
@@ -327,8 +302,8 @@ def sanga_seperator(sanga_list):
         name, username = string.split("Usernames**")
         name = name.split("Names")[1]
     except ValueError:
-        name = "No Names Found"
-        username = "No Usernames Found"
+        name = tr("s_tools_27")
+        username = tr("s_tools_28")
     return name, username
 
 
@@ -349,7 +324,7 @@ async def sangmata(event):
         user = str(reply.sender_id)
     if not user:
         await event.edit(
-            "`Reply to  user's text message to get name/username history or give userid/username`",
+            tr("s_tools_4"),
         )
         await asyncio.sleep(10)
         return await event.delete()
@@ -362,16 +337,16 @@ async def sangmata(event):
     except ValueError:
         userinfo = None
     if not isinstance(userinfo, types.User):
-        await event.edit("`Can't fetch the user...`")
+        await event.edit(tr("s_tools_5"))
         await asyncio.sleep(10)
         return await event.delete()
 
-    await event.edit("`Processing...`")
+    await event.edit(tr("s_tools_6"))
     async with event.client.conversation("@SangMata_beta_bot") as conv:
         try:
             await conv.send_message(f"{userinfo.id}")
         except YouBlockedUserError:
-            return await event.edit("`Please unblock @SangMata_beta_bot and try again`")
+            return await event.edit(tr("s_tools_7"))
             # await conv.send_message(f"{userinfo.id}")
         responses = []
         while True:
@@ -383,11 +358,11 @@ async def sangmata(event):
         await event.client.send_read_acknowledge(conv.chat_id)
 
     if not responses:
-        await event.edit("`Bot can't fetch results`")
+        await event.edit(tr("s_tools_8"))
         await asyncio.sleep(10)
         await event.delete()
     if "No records found" in responses or "No data available" in responses:
-        await event.edit("`The user doesn't have any record`")
+        await event.edit(tr("s_tools_9"))
         await asyncio.sleep(10)
         await event.delete()
 
@@ -398,7 +373,7 @@ async def sangmata(event):
         if userinfo.last_name
         else userinfo.first_name
     )
-    output = f"**➜ User Info :**  {mentionuser(user_name, userinfo.id)}\n**➜ {check[1]} History :**\n{check[0]}"
+    output = tr("s_tools_29", p0=mentionuser(user_name, userinfo.id), p1=check[1], p2=check[0])
     await event.edit(output)
 
 
@@ -421,7 +396,7 @@ async def webss(event):
                 pic = path
         except Exception as er:
             LOGS.exception(er)
-            await xx.respond(f"Error with playwright:\n`{er}`")
+            await xx.respond(tr("s_tools_10", p0=er))
     if WebShot and not pic:
         try:
             shot = WebShot(

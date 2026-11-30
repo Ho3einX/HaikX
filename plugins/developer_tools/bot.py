@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from .. import get_help
 
 __doc__ = get_help("help_bot")
@@ -21,7 +22,7 @@ from .. import HOSTED_ON, LOGS
 try:
     from git import Repo
 except ImportError:
-    LOGS.error("bot: 'gitpython' module not found!")
+    LOGS.error(tr("s_bot_11"))
     Repo = None
 
 from telethon.utils import resolve_bot_file_id
@@ -52,15 +53,9 @@ buttons = [
 ]
 
 # Will move to strings
-alive_txt = """
-The HaikX Userbot
+alive_txt = tr("s_bot_9")
 
-  ◍ Version - {}
-  ◍ HaikX core - {}
-  ◍ Telethon - {}
-"""
-
-in_alive = "{}\n\n<b>HaikX:</b> <code>{}</code>\n<b>HaikX core:</b> <code>{}</code>\n<b>Python:</b> <code>{}</code>\n<b>Uptime:</b> <code>{}</code>\n<b>Branch:</b> [ {} ]"
+in_alive = tr("s_bot_10")
 
 
 @callback("alive")
@@ -157,7 +152,7 @@ async def lol(ult):
 @haikx_cmd(pattern="ping$", chats=[], type=["official", "assistant"])
 async def _(event):
     start = time.time()
-    x = await event.eor("Pong !")
+    x = await event.eor(tr("s_bot_8"))
     end = round((time.time() - start) * 1000)
     uptime = time_formatter((time.time() - start_time) * 1000)
     await x.edit(get_string("ping").format(end, uptime))
@@ -218,7 +213,7 @@ async def _(event):
         if isinstance(file, dict):
             await event.eor(f"`{file}`")
             return
-        await event.reply("**HaikX Logs.**", file=file)
+        await event.reply(tr("s_bot_1"), file=file)
     elif opt == "open":
         with open("haikx.log", "r") as f:
             file = f.read()[-4000:]
@@ -269,8 +264,8 @@ async def inline_alive(ult):
                 results = [
                     await builder.document(
                         pic,
-                        title="Inline Alive",
-                        description="HaikX",
+                        title=tr("s_bot_2"),
+                        description=tr("s_bot_3"),
                         parse_mode="html",
                         buttons=buttons,
                     )
@@ -305,19 +300,19 @@ async def _(e):
         x = await asst.send_file(
             kvdb.get_key("LOG_CHANNEL"),
             ULTPIC(),
-            caption="• **Update Available** •",
+            caption=tr("s_bot_4"),
             force_document=False,
-            buttons=Button.inline("Changelogs", data="changes"),
+            buttons=Button.inline(tr("s_bot_5"), data="changes"),
         )
         Link = x.message_link
         await xx.edit(
-            f'<strong><a href="{Link}">[ChangeLogs]</a></strong>',
+            tr("s_bot_6", p0=Link),
             parse_mode="html",
             link_preview=False,
         )
     else:
         await xx.edit(
-            f'<code>Your BOT is </code><strong>up-to-date</strong><code> with </code><strong><a href="https://github.com/Ho3einX/HaikX/tree/{branch}">[{branch}]</a></strong>',
+            tr("s_bot_7", p0=branch, p1=branch),
             parse_mode="html",
             link_preview=False,
         )
@@ -329,7 +324,7 @@ async def updava(event):
     await asst.send_file(
         kvdb.get_key("LOG_CHANNEL"),
         ULTPIC(),
-        caption="• **Update Available** •",
+        caption=tr("s_bot_4"),
         force_document=False,
-        buttons=Button.inline("Changelogs", data="changes"),
+        buttons=Button.inline(tr("s_bot_5"), data="changes"),
     )

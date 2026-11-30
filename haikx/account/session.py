@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 import base64
 import ipaddress
 import struct
@@ -74,7 +75,7 @@ def vc_connection(kvdb, user_client):
 
     VC_SESSION = Var.VC_SESSION or kvdb.get_key("VC_SESSION")
     if VC_SESSION and VC_SESSION != Var.SESSION:
-        LOGS.info("Starting up VcClient.")
+        LOGS.info(tr("s_session_1"))
         try:
             return HaikXClient(
                 validate_session(VC_SESSION, _exit=False),
@@ -85,6 +86,6 @@ def vc_connection(kvdb, user_client):
             LOGS.info(get_string("py_c3"))
             kvdb.del_key("VC_SESSION")
         except Exception as er:
-            LOGS.info("While creating Client for VC.")
+            LOGS.info(tr("s_session_2"))
             LOGS.exception(er)
     return user_client

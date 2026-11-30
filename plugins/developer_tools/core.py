@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from .. import get_help
 
 __doc__ = get_help("help_core")
@@ -30,14 +31,14 @@ async def unload(event):
     if zym in lsd:
         try:
             un_plug(shortname)
-            await event.eor(f"**Uɴʟᴏᴀᴅᴇᴅ** `{shortname}` **Sᴜᴄᴄᴇssғᴜʟʟʏ.**", time=3)
+            await event.eor(tr("s_core_3", p0=shortname), time=3)
         except Exception as ex:
             LOGS.exception(ex)
             return await event.eor(str(ex))
     elif zym in os.listdir("plugins"):
         return await event.eor(get_string("core_11"), time=3)
     else:
-        await event.eor(f"**No Plugin Named** `{shortname}`", time=3)
+        await event.eor(tr("s_core_4", p0=shortname), time=3)
 
 
 @haikx_cmd(
@@ -53,14 +54,14 @@ async def uninstall(event):
     if zym in lsd:
         try:
             un_plug(shortname)
-            await event.eor(f"**Uninstalled** `{shortname}` **successfully.**", time=3)
+            await event.eor(tr("s_core_5", p0=shortname), time=3)
             os.remove(f"addons/{shortname}.py")
         except Exception as ex:
             return await event.eor(str(ex))
     elif zym in os.listdir("plugins"):
         return await event.eor(get_string("core_15"), time=3)
     else:
-        return await event.eor(f"**No Plugin Named** `{shortname}`", time=3)
+        return await event.eor(tr("s_core_4", p0=shortname), time=3)
 
 
 @haikx_cmd(
@@ -101,10 +102,10 @@ async def get_the_addons_lol(event):
     name_of_it = split_thelink[-1]
     plug = await async_searcher(thelink)
     fil = f"addons/{name_of_it}"
-    await xx.edit("Packing the codes...")
+    await xx.edit(tr("s_core_1"))
     with open(fil, "w", encoding="utf-8") as uult:
         uult.write(plug)
-    await xx.edit("Packed. Now loading the plugin..")
+    await xx.edit(tr("s_core_2"))
     shortname = name_of_it.split(".")[0]
     try:
         load_addons(fil)

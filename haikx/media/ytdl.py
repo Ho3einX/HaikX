@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 import glob
 import os
 import re
@@ -226,7 +227,7 @@ def get_buttons(listt):
 
 
 async def dler(event, url, opts: dict = {}, download=False):
-    await event.edit("`Getting Data...`")
+    await event.edit(tr("s_ytdl_9"))
     if "quiet" not in opts:
         opts["quiet"] = True
     opts["username"] = kvdb.get_key("YT_USERNAME")

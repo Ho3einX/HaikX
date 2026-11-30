@@ -1,15 +1,9 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import get_help
 
-• `{i}mediainfo <reply to media>/<file path>/<url>`
-   To get info about it.
-
-• `{i}rotate <degree/angle> <reply to media>`
-   Rotate any video/photo/media..
-   Note : for video it should be angle of 90's
-"""
+__doc__ = get_help("mediatools")
+from haikx.localization import tr
 import os
 import time
 from datetime import datetime as dt
@@ -22,7 +16,7 @@ from .. import LOGS, Telegraph, bash, downloader, get_string, upload_file, is_ur
 try:
     import cv2
 except ImportError:
-    LOGS.info("WARNING: 'cv2' not found!")
+    LOGS.info(tr("s_mediatools_6"))
     cv2 = None
 
 
@@ -37,7 +31,7 @@ async def mi(e):
         murl = r.media.stringify()
         url = await make_html_telegraph("Mediainfo", f"<pre>{murl}</pre>")
         extra = f"**[{xx}]({url})**\n\n"
-        e = await e.eor(f"{extra}`Loading More...`", link_preview=False)
+        e = await e.eor(tr("s_mediatools_2", p0=extra), link_preview=False)
 
         if hasattr(r.media, "document"):
             file = r.media.document
@@ -77,7 +71,7 @@ async def mi(e):
             med = upload_file(naam)
         else:
             med = match
-        makehtml += f"<img src='{med}'><br>"
+        makehtml += tr("s_mediatools_5", p0=med)
     for line in out.split("\n"):
         line = line.strip()
         if not line:
@@ -100,14 +94,14 @@ async def mi(e):
 async def rotate_(ult):
     match = ult.pattern_match.group(1).strip()
     if not ult.is_reply:
-        return await ult.eor("`Reply to a media...`")
+        return await ult.eor(tr("s_mediatools_3"))
     if match:
         try:
             match = int(match)
         except ValueError:
             match = None
     if not match:
-        return await ult.eor("`Please provide a valid angle to rotate media..`")
+        return await ult.eor(tr("s_mediatools_4"))
     reply = await ult.get_reply_message()
     msg = await ult.eor(get_string("com_1"))
     photo = reply.game.photo if reply.game else None
@@ -124,7 +118,7 @@ async def rotate_(ult):
         file = "ult.png"
         cv2.imwrite(file, new_)
     else:
-        return await msg.edit("`Unsupported Media..\nReply to Photo/Video`")
+        return await msg.edit(tr("s_mediatools_1"))
     if os.path.exists(file):
         await ult.client.send_file(
             ult.chat_id, file=file, video_note=bool(reply.video_note), reply_to=reply.id

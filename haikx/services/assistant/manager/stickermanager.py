@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 import random
 
 from telethon import errors
@@ -27,7 +28,7 @@ async def kang_cmd(ult):
     if not isinstance(sender, User):
         return
     if not ult.is_reply:
-        return await ult.eor("`Reply to a sticker/photo..`", time=5)
+        return await ult.eor(tr("s_stickermanager_5"), time=5)
     reply = await ult.get_reply_message()
     if sender.username:
         pre = sender.username[:4]
@@ -56,7 +57,7 @@ async def kang_cmd(ult):
     elif reply.text:
         dl = await Quotly().create_quotly(reply)
     else:
-        return await ult.eor("`Reply to sticker or text to add it in your pack...`")
+        return await ult.eor(tr("s_stickermanager_6"))
     if not emoji:
         emoji = "🏵"
     if dl:
@@ -68,7 +69,7 @@ async def kang_cmd(ult):
     type_ = "anim" if animated else "static"
     if not get_.get(ult.sender_id) or not get_.get(ult.sender_id, {}).get(type_):
         sn = f"{pre}_{ult.sender_id}"
-        title = f"{get_display_name(sender)}'s Kang Pack"
+        title = tr("s_stickermanager_7", p0=get_display_name(sender))
         if animated:
             type_ = "anim"
             sn += "_anim"
@@ -104,7 +105,7 @@ async def kang_cmd(ult):
             get_[ult.sender_id].update({type_: [sn]})
         kvdb.set_key("STICKERS", get_)
         return await ult.reply(
-            f"**Kanged Successfully!\nEmoji :** {emoji}\n**Link :** [Click Here](https://t.me/addstickers/{sn})"
+            tr("s_stickermanager_1", p0=emoji, p1=sn)
         )
     name = get_[ult.sender_id][type_][-1]
     try:
@@ -117,7 +118,7 @@ async def kang_cmd(ult):
         )
     except (errors.StickerpackStickersTooMuchError, errors.StickersTooMuchError):
         sn = f"{pre}{ult.sender_id}_{ult.id}"
-        title = f"{get_display_name(sender)}'s Kang Pack"
+        title = tr("s_stickermanager_7", p0=get_display_name(sender))
         if animated:
             sn += "_anim"
             title += " (Animated)"
@@ -140,13 +141,13 @@ async def kang_cmd(ult):
         get_[ult.sender_id][type_].append(pack.set.short_name)
         kvdb.set_key("STICKERS", get_)
         return await ult.reply(
-            f"**Created New Kang Pack!\nEmoji :** {emoji}\n**Link :** [Click Here](https://t.me/addstickers/{sn})"
+            tr("s_stickermanager_2", p0=emoji, p1=sn)
         )
     except Exception as er:
         LOGS.exception(er)
         return await ult.reply(str(er))
     await ult.reply(
-        f"Sticker Added to Pack Successfully\n**Link :** [Click Here](https://t.me/addstickers/{name})"
+        tr("s_stickermanager_3", p0=name)
     )
 
 
@@ -154,16 +155,16 @@ async def kang_cmd(ult):
 async def do_magic(ult):
     ko = kvdb.get_key("STICKERS") or {}
     if not ko.get(ult.sender_id):
-        return await ult.reply("No Sticker Pack Found!")
+        return await ult.reply(tr("s_stickermanager_4"))
     al_ = []
     ul = ko[ult.sender_id]
     for _ in ul.keys():
         al_.extend(ul[_])
-    msg = "• **Stickers Owned by You!**\n\n"
+    msg = tr("s_stickermanager_8")
     for _ in al_:
         try:
             pack = await ult.client(GetSticker(InputStickerSetShortName(_), hash=0))
-            msg += f"• [{pack.set.title}](https://t.me/addstickers/{_})\n"
+            msg += tr("s_stickermanager_9", p0=pack.set.title, p1=_)
         except StickersetInvalidError:
             if ul.get("anim") and _ in ul["anim"]:
                 ul["anim"].remove(_)

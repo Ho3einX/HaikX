@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from .. import get_help
 
 __doc__ = get_help("help_downloadupload")
@@ -49,8 +50,8 @@ async def down(event):
             ),
         )
     except InvalidURL:
-        return await msg.eor("`Invalid URL provided :(`", time=5)
-    await msg.eor(f"`{filename}` `downloaded in {time_formatter(d*1000)}.`")
+        return await msg.eor(tr("s_downloadupload_3"), time=5)
+    await msg.eor(tr("s_downloadupload_4", p0=filename, p1=time_formatter(d*1000)))
 
 
 @haikx_cmd(
@@ -123,7 +124,7 @@ async def _(event):
     if match:
         match = match.strip()
     if not event.out and match == ".env":
-        return await event.reply("`You can't do this...`")
+        return await event.reply(tr("s_downloadupload_1"))
     stream, force_doc, delete, thumb = (
         False,
         True,
@@ -178,7 +179,7 @@ async def _(event):
                         force_document=force_doc,
                         thumb=thumb,
                         attributes=attributes,
-                        caption=f"`Uploaded` `{files}` `in {time_formatter(_*1000)}`",
+                        caption=tr("s_downloadupload_2", p0=files, p1=time_formatter(_*1000)),
                         reply_to=event.reply_to_msg_id or event,
                     )
                     s += 1
@@ -201,6 +202,6 @@ async def _(event):
             force_document=force_doc,
             thumb=thumb,
             attributes=attributes,
-            caption=f"`Uploaded` `{result}` `in {time_formatter(_*1000)}`",
+            caption=tr("s_downloadupload_2", p0=result, p1=time_formatter(_*1000)),
         )
     await msg.try_delete()

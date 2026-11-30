@@ -1,17 +1,9 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import get_help
 
-• `{i}qrcode <text/reply to text>`
-   `Makes qrcode of text`
-
-• `{i}addqr <reply image> <text>`
-   `Makes qr of text and add it to image.`
-
-• `{i}qrdecode <reply to qrcode>`
-   `It decodes the qrcode.`
-"""
+__doc__ = get_help("qrcode")
+from haikx.localization import tr
 import os
 
 from haikx import HaikXConfig
@@ -35,7 +27,7 @@ async def cd(e):
     if reply and reply.text:
         msg = reply.text
     elif not msg:
-        return await e.eor("`Give Some Text or Reply", time=5)
+        return await e.eor(tr("s_qrcode_2"), time=5)
     default, cimg = HaikXConfig.thumb, None
     if reply and (reply.sticker or reply.photo):
         cimg = await reply.download_media()
@@ -69,7 +61,7 @@ async def qrwater(e):
         r, thumb=-1 if isinstance(r.media, doc) else None
     )
     if not dl:
-        return await e.eor("`Reply Any Media and Give Text`", time=5)
+        return await e.eor(tr("s_qrcode_3"), time=5)
     kk = await e.eor(get_string("com_1"))
     img_bg = Image.open(dl)
     qr = qrcode.QRCode(box_size=5)
@@ -88,7 +80,7 @@ async def qrwater(e):
 async def decod(e):
     r = await e.get_reply_message()
     if not (r and r.media):
-        return await e.eor("`Reply to Qrcode Media`", time=5)
+        return await e.eor(tr("s_qrcode_4"), time=5)
     kk = await e.eor(get_string("com_1"))
     dl = await e.client.download_media(
         r, thumb=-1 if isinstance(r.media, doc) else None
@@ -99,7 +91,7 @@ async def decod(e):
     try:
         det = cv2.QRCodeDetector()
         tx, y, z = det.detectAndDecode(im)
-        await kk.edit("**Decoded Text:\n\n**" + tx)
+        await kk.edit(tr("s_qrcode_5", p0=tx))
     except BaseException:
-        await kk.edit("`Reply To Media in Which Qr image present.`")
+        await kk.edit(tr("s_qrcode_1"))
     os.remove(dl)

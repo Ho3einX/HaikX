@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 import random
 
 import aiohttp
@@ -29,7 +30,7 @@ async def oqha(e):
         text = (await e.get_reply_message()).text
         reply_to = e.reply_to_msg_id
     else:
-        return await e.eor("What to Echo?", time=5)
+        return await e.eor(tr("s_misc_10"), time=5)
     try:
         await e.delete()
     except BaseException as ex:
@@ -40,12 +41,12 @@ async def oqha(e):
 @asst_cmd(pattern="kickme$")
 async def doit(e):
     if e.sender_id in DEVLIST:
-        return await eod(e, "`I will Not Kick You, my Developer..`")
+        return await eod(e, tr("s_misc_2"))
     try:
         await e.client.kick_participant(e.chat_id, e.sender_id)
     except Exception as Fe:
         return await e.eor(str(Fe), time=5)
-    await e.eor("Yes, You are right, get out.", time=5)
+    await e.eor(tr("s_misc_11"), time=5)
 
 
 @asst_cmd(pattern="joke$")

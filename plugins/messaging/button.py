@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from .. import get_help
 
 __doc__ = get_help("help_button")
@@ -40,7 +41,7 @@ async def butt(event):
     except IndexError:
         if not text:
             return await event.eor(
-                f"**Please give some text in correct format.**\n\n`{HNDLR}help button`",
+                tr("s_button_1", p0=HNDLR),
             )
     text, buttons = get_msg_button(text)
     if buttons:

@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from .. import get_help
 
 __doc__ = get_help("help_fileshare")
@@ -30,21 +31,21 @@ async def filestoreplg(event):
 async def _(event):
     match = event.pattern_match.group(1)
     if not match:
-        return await event.eor("`Give stored film's link to delete.`", time=5)
+        return await event.eor(tr("s_fileshare_2"), time=5)
     match = match.split("?start=")
     botusername = match[0].split("/")[-1]
     if botusername != asst.me.username:
         return await event.eor(
-            "`Message/Media of provided link was not stored by this bot.`", time=5
+            tr("s_fileshare_3"), time=5
         )
     msg_id = get_stored_msg(match[1])
     if not msg_id:
         return await event.eor(
-            "`Message/Media of provided link was already deleted.`", time=5
+            tr("s_fileshare_4"), time=5
         )
     del_stored(match[1])
     await user_client.delete_messages(kvdb.get_key("LOG_CHANNEL"), int(msg_id))
-    await event.eor("__Deleted__")
+    await event.eor(tr("s_fileshare_5"))
 
 
 @haikx_cmd("liststored$")
@@ -52,9 +53,9 @@ async def liststored(event):
     files = list_all_stored_msgs()
     if not files:
         return await event.eor(get_string("fsh_4"), time=5)
-    msg = "**Stored files:**\n"
+    msg = tr("s_fileshare_6")
     for c, i in enumerate(files, start=1):
-        msg += f"`{c}`. https://t.me/{asst.me.username}?start={i}\n"
+        msg += tr("s_fileshare_7", p0=c, p1=asst.me.username, p2=i)
     if len(msg) > 4095:
         with open("liststored.txt", "w") as f:
             f.write(msg.replace("**", "").replace("`", ""))
@@ -84,7 +85,7 @@ async def file_short(event):
                     await event.builder.article(title=message.text, text=message.text)
                 )
     if not res:
-        title = "You have no stored file :("
-        text = f"{title}\n\nRead `{HNDLR}help fileshare` to know how to store."
+        title = tr("s_fileshare_8")
+        text = tr("s_fileshare_9", p0=title, p1=HNDLR)
         return await event.answer([await event.builder.article(title=title, text=text)])
-    await event.answer(res, switch_pm="• File Store •", switch_pm_param="start")
+    await event.answer(res, switch_pm=tr("s_fileshare_1"), switch_pm_param="start")

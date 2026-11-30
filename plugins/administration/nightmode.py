@@ -1,36 +1,16 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import get_help
 
-At Night it will turn off everyone permission to send message in  an all groups which you added via `{i}addnight`
-And Turn On auto at morning
+__doc__ = get_help("nightmode")
 
-• `{i}addnm`
-   Add NightMode
-   To Add Group To Auto Night Mode.
-
-• `{i}remnm`
-   Remove NightMode
-   To remove Group From Auto Night Mode
-
-• `{i}listnm`
-   List NightMode
-   To Get All List of Groups where NightMode Active.
-
-• `{i}nmtime <close hour> <close min> <open hour> <open min>`
-   NightMode Time
-   By Default Its close 00:00 , open 07:00
-   Use 24hr format
-   Ex- `nmtime 01 00 06 30`
-"""
-
+from haikx.localization import tr
 from .. import LOGS
 
 try:
     from apscheduler.schedulers.asyncio import AsyncIOScheduler
 except ImportError:
-    LOGS.error("nightmode: 'apscheduler' not Installed!")
+    LOGS.error(tr("s_nightmode_6"))
     AsyncIOScheduler = None
 
 from telethon.tl.functions.messages import EditChatDefaultBannedRightsRequest
@@ -63,7 +43,7 @@ async def add_grp(e):
     if pat := e.pattern_match.group(1).strip():
         try:
             keym.add((await user_client.get_entity(pat)).id)
-            return await e.eor(f"Done, Added {pat} To Night Mode.")
+            return await e.eor(tr("s_nightmode_3", p0=pat))
         except BaseException:
             return await e.eor(get_string("nightm_5"), time=5)
     keym.add(e.chat_id)
@@ -75,7 +55,7 @@ async def r_em_grp(e):
     if pat := e.pattern_match.group(1).strip():
         try:
             keym.remove((await user_client.get_entity(pat)).id)
-            return await e.eor(f"Done, Removed {pat} To Night Mode.")
+            return await e.eor(tr("s_nightmode_4", p0=pat))
         except BaseException:
             return await e.eor(get_string("nightm_5"), time=5)
     keym.remove(e.chat_id)
@@ -85,7 +65,7 @@ async def r_em_grp(e):
 @haikx_cmd(pattern="listnm$")
 async def rem_grp(e):
     chats = keym.get()
-    name = "NightMode Groups Are-:\n\n"
+    name = tr("s_nightmode_5")
     for x in chats:
         try:
             ok = await user_client.get_entity(x)
@@ -113,7 +93,7 @@ async def open_grp():
                     ),
                 )
             )
-            await user_client.send_message(chat, "**NightMode Off**\n\nGroup Opened 🥳.")
+            await user_client.send_message(chat, tr("s_nightmode_1"))
         except Exception as er:
             LOGS.info(er)
 
@@ -134,7 +114,7 @@ async def close_grp():
                 )
             )
             await user_client.send_message(
-                chat, f"**NightMode : Group Closed**\n\nGroup Will Open At `{h2}:{m2}`"
+                chat, tr("s_nightmode_2", p0=h2, p1=m2)
             )
         except Exception as er:
             LOGS.info(er)

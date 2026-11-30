@@ -1,23 +1,9 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-❍ Commands Available -
+from haikx.localization import get_help
 
-• `{i}destroy <reply to animated sticker>`
-    To destroy the sticker.
-
-• `{i}tiny <reply to media>`
-    To create Tiny stickers.
-
-• `{i}kang <reply to image/sticker>`
-    Kang the sticker (add to your pack).
-
-• `{i}packkang <pack name>`
-    Kang the Complete sticker set (with custom name).
-
-• `{i}round <reply to any media>`
-    To extract round sticker.
-"""
+__doc__ = get_help("stickertools")
+from haikx.localization import tr
 import glob
 import io
 import os
@@ -84,7 +70,7 @@ async def pack_kangish(_):
                 upl = await asst.upload_file(file)
                 docs.append(await asst(UploadMediaRequest(InputPeerSelf(), upl)))
                 if count % 5 == 0:
-                    await msg.edit(f"`Uploaded {count} files.`")
+                    await msg.edit(tr("s_stickertools_1", p0=count))
 
     stiks = []
     for i in docs:
@@ -113,7 +99,7 @@ async def pack_kangish(_):
         )
     except PeerIdInvalidError:
         return await msg.eor(
-            f"Hey {inline_mention(_.sender)} send `/start` to @{asst.me.username} and later try this command again.."
+            tr("s_stickertools_3", p0=inline_mention(_.sender), p1=asst.me.username)
         )
     except BaseException as er:
         LOGS.exception(er)
@@ -303,7 +289,7 @@ async def hehe(args):
                 await conv.get_response()
                 await user_client.send_read_acknowledge(conv.chat_id)
         else:
-            await xx.edit("`Brewing a new Pack...`")
+            await xx.edit(tr("s_stickertools_2"))
             async with user_client.conversation("Stickers") as conv:
                 await conv.send_message(cmd)
                 await conv.get_response()

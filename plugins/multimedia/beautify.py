@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from .. import get_help
 
 __doc__ = get_help("help_beautify")
@@ -49,7 +50,7 @@ async def cr_bn(event):
         return
     await xxxx.delete()
     await event.reply(
-        f"Carbonised by {inline_mention(event.sender)}",
+        tr("s_beautify_1", p0=inline_mention(event.sender)),
         file=xx,
     )
 
@@ -81,7 +82,7 @@ async def crbn(event):
     xx = await Carbon(code=code, backgroundColor=match)
     await msg.delete()
     await event.reply(
-        f"Carbonised by {inline_mention(event.sender)}",
+        tr("s_beautify_1", p0=inline_mention(event.sender)),
         file=xx,
     )
 
@@ -111,7 +112,7 @@ async def pass_on(ult):
         from playwright.async_api import async_playwright
     except ImportError:
         await ult.eor(
-            "`playwright` is not installed!\nPlease install it to use this command.."
+            tr("s_beautify_2")
         )
         return
 
@@ -135,7 +136,7 @@ async def pass_on(ult):
         except Exception as sam:
             LOGS.exception(sam)    
     if not text:
-        await proc.eor("No text to beautify!")
+        await proc.eor(tr("s_beautify_3"))
         return
     if not theme:
         theme = random.choice(RaySoTheme)
@@ -173,11 +174,11 @@ async def pass_on(ult):
                     await download.save_as(name)
             except PlaywrightTimeout:
                 LOGS.error("Timeout error: Selector not found within 60 seconds.")
-                await proc.eor("Failed to find the editor within 60 seconds.")
+                await proc.eor(tr("s_beautify_4"))
                 return
         except Exception as e:
             LOGS.error(f"Error occurred during playwright operation: {e}")
-            await proc.eor("An error occurred during the operation.")
+            await proc.eor(tr("s_beautify_5"))
             return
         finally:
             if os.path.exists(name):
@@ -187,7 +188,7 @@ async def pass_on(ult):
                     os.remove(name)
                 except Exception as e:
                     LOGS.error(f"Error occurred while replying with the file: {e}")
-                    await proc.eor("Failed to send the file.")
+                    await proc.eor(tr("s_beautify_6"))
             else:
                 LOGS.error(f"Error: File {name} not found or inaccessible.")
-                await proc.eor("Failed to save the file.")
+                await proc.eor(tr("s_beautify_7"))

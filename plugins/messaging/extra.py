@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from .. import get_help
 
 __doc__ = get_help("extra")
@@ -66,10 +67,10 @@ async def _(e):
             msg = (await e.client.get_messages(e.chat_id, limit=1, max_id=e.id))[0]
         except IndexError:
             return await e.eor(
-                "`You have previously sent no message to reply again...`", time=5
+                tr("s_extra_1"), time=5
             )
         except BaseException as er:
-            return await e.eor(f"**ERROR:** `{er}`")
+            return await e.eor(tr("s_extra_2", p0=er))
         await asyncio.wait(
             [
                 e.client.delete_messages(chat, [e.id, msg.id]),

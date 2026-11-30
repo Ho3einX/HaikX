@@ -1,31 +1,9 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import get_help
 
----- Welcomes ----
-• `{i}setwelcome <message/reply to message>`
-    Set welcome message in the current chat.
-
-• `{i}clearwelcome`
-    Delete the welcome in the current chat.
-
-• `{i}getwelcome`
-    Get the welcome message in the current chat.
-
----- GoodByes ----
-• `{i}setgoodbye <message/reply to message>`
-    Set goodbye message in the current chat.
-
-• `{i}cleargoodbye`
-    Delete the goodbye in the current chat.
-
-• `{i}getgoodbye`
-    Get the goodbye message in the current chat.
-
-• `{i}thankmembers on/off`
-    Send a thank you sticker on hitting a members count of 100*x in your groups.
-"""
+__doc__ = get_help("greetings")
+from haikx.localization import tr
 import os
 
 from .. import upload_file as uf
@@ -37,7 +15,7 @@ from haikx.utilities.tools import create_tl_btn, format_btn, get_msg_button
 from .. import HNDLR, eor, get_string, mediainfo, haikx_cmd
 from plugins.developer_tools._inline import something
 
-Note = "\n\nNote: `{mention}`, `{group}`, `{count}`, `{name}`, `{fullname}`, `{username}`, `{userid}` can be used as formatting parameters.\n\n"
+Note = tr("s_greetings_7")
 
 
 @haikx_cmd(pattern="setwelcome", groups_only=True)
@@ -99,7 +77,7 @@ async def listwel(event):
     if wel.get("button"):
         btn = create_tl_btn(wel["button"])
         return await something(event, msgg, med, btn)
-    await event.reply(f"**Welcome Note in this chat**\n\n`{msgg}`", file=med)
+    await event.reply(tr("s_greetings_1", p0=msgg), file=med)
     await event.delete()
 
 
@@ -135,12 +113,12 @@ async def setgb(event):
             add_goodbye(event.chat_id, txt, m, btn)
         else:
             add_goodbye(event.chat_id, None, m, btn)
-        await eor(x, "`Goodbye note saved`")
+        await eor(x, tr("s_greetings_2"))
     elif text:
         if not btn:
             txt, btn = get_msg_button(text)
         add_goodbye(event.chat_id, txt, None, btn)
-        await eor(x, "`Goodbye note saved`")
+        await eor(x, tr("s_greetings_2"))
     else:
         await eor(x, get_string("grt_7"), time=5)
 
@@ -150,7 +128,7 @@ async def clearwgb(event):
     if not get_goodbye(event.chat_id):
         return await event.eor(get_string("grt_6"), time=5)
     delete_goodbye(event.chat_id)
-    await event.eor("`Goodbye Note Deleted`", time=5)
+    await event.eor(tr("s_greetings_6"), time=5)
 
 
 @haikx_cmd(pattern="getgoodbye$", groups_only=True)
@@ -163,7 +141,7 @@ async def listgd(event):
     if wel.get("button"):
         btn = create_tl_btn(wel["button"])
         return await something(event, msgg, med, btn)
-    await event.reply(f"**Goodbye Note in this chat**\n\n`{msgg}`", file=med)
+    await event.reply(tr("s_greetings_3", p0=msgg), file=med)
     await event.delete()
 
 
@@ -173,7 +151,7 @@ async def thank_set(event):
     if not type_ or type_ == "":
         await eor(
             event,
-            f"**Current Chat Settings:**\n**Thanking Members:** `{must_thank(event.chat_id)}`\n\nUse `{HNDLR}thankmembers on` or `{HNDLR}thankmembers off` to toggle current settings!",
+            tr("s_greetings_4", p0=must_thank(event.chat_id), p1=HNDLR, p2=HNDLR),
         )
         return
     chat = event.chat_id
@@ -183,5 +161,5 @@ async def thank_set(event):
         remove_thanks(chat)
     await eor(
         event,
-        f"**Done! Thank you members has been turned** `{type_.lower()}` **for this chat**!",
+        tr("s_greetings_5", p0=type_.lower()),
     )

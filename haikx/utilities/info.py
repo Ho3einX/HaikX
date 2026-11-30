@@ -2,6 +2,7 @@
 
 # -----------------Random Stuff--------------
 
+from haikx.localization import tr
 import math
 
 from telethon.tl import functions, types
@@ -41,7 +42,7 @@ async def get_chat_info(chat, event):
     elif isinstance(chat, types.Chat):
         chat_info = await event.client(functions.messages.GetFullChatRequest(chat))
     else:
-        return await event.eor("`Use this for Group/Channel.`")
+        return await event.eor(tr("s_info_1"))
     full = chat_info.full_chat
     chat_photo = full.chat_photo
     broadcast = getattr(chat, "broadcast", False)
@@ -73,7 +74,7 @@ async def get_chat_info(chat, event):
     creator_firstname = (
         msg_info.users[0].first_name
         if creator_valid and msg_info.users[0].first_name is not None
-        else "Deleted Account"
+        else tr("s_info_2")
     )
     creator_username = (
         msg_info.users[0].username
@@ -115,50 +116,50 @@ async def get_chat_info(chat, event):
             admins = participants_admins.count if participants_admins else None
         except Exception as e:
             LOGS.info(f"Exception: {e}")
-    caption = "ℹ️ <b>[<u>CHAT INFO</u>]</b>\n"
-    caption += f"🆔 <b>ID:</b> <code>{chat.id}</code>\n"
+    caption = tr("s_info_3")
+    caption += tr("s_info_4", p0=chat.id)
     if chat_title is not None:
-        caption += f"📛 <b>{chat_type} name:</b> <code>{chat_title}</code>\n"
+        caption += tr("s_info_5", p0=chat_type, p1=chat_title)
     if chat.username:
         caption += f"🔗 <b>Link:</b> @{chat.username}\n"
     else:
-        caption += f"🗳 <b>{chat_type} type:</b> Private\n"
+        caption += tr("s_info_6", p0=chat_type)
     if creator_username:
         caption += f"🖌 <b>Creator:</b> {creator_username}\n"
     elif creator_valid:
-        caption += f'🖌 <b>Creator:</b> <a href="tg://user?id={creator_id}">{creator_firstname}</a>\n'
+        caption += tr("s_info_7", p0=creator_id, p1=creator_firstname)
     if created:
-        caption += f"🖌 <b>Created:</b> <code>{created.date().strftime('%b %d, %Y')} - {created.time()}</code>\n"
+        caption += tr("s_info_8", p0=created.date().strftime('%b %d, %Y'), p1=created.time())
     else:
-        caption += f"🖌 <b>Created:</b> <code>{chat.date.date().strftime('%b %d, %Y')} - {chat.date.time()}</code> ⚠\n"
-    caption += f"🗡 <b>Data Centre ID:</b> {dc_id}\n"
+        caption += tr("s_info_9", p0=chat.date.date().strftime('%b %d, %Y'), p1=chat.date.time())
+    caption += tr("s_info_10", p0=dc_id)
     if exp_count is not None:
         chat_level = int((1 + math.sqrt(1 + 7 * exp_count / 14)) / 2)
-        caption += f"⭐️ <b>{chat_type} level:</b> <code>{chat_level}</code>\n"
+        caption += tr("s_info_11", p0=chat_type, p1=chat_level)
     if messages_viewable is not None:
-        caption += f"💬 <b>Viewable messages:</b> <code>{messages_viewable}</code>\n"
+        caption += tr("s_info_12", p0=messages_viewable)
     if messages_sent:
-        caption += f"💬 <b>Messages sent:</b> <code>{messages_sent}</code>\n"
+        caption += tr("s_info_13", p0=messages_sent)
     elif messages_sent_alt:
-        caption += f"💬 <b>Messages sent:</b> <code>{messages_sent_alt}</code> ⚠\n"
+        caption += tr("s_info_14", p0=messages_sent_alt)
     if members is not None:
-        caption += f"👥 <b>Members:</b> <code>{members}</code>\n"
+        caption += tr("s_info_15", p0=members)
     if admins:
-        caption += f"👮 <b>Administrators:</b> <code>{admins}</code>\n"
+        caption += tr("s_info_16", p0=admins)
     if full.bot_info:
-        caption += f"🤖 <b>Bots:</b> <code>{len(full.bot_info)}</code>\n"
+        caption += tr("s_info_17", p0=len(full.bot_info))
     if members_online:
-        caption += f"👀 <b>Currently online:</b> <code>{members_online}</code>\n"
+        caption += tr("s_info_18", p0=members_online)
     if restricted_users is not None:
-        caption += f"🔕 <b>Restricted users:</b> <code>{restricted_users}</code>\n"
+        caption += tr("s_info_19", p0=restricted_users)
     if banned_users:
-        caption += f"📨 <b>Banned users:</b> <code>{banned_users}</code>\n"
+        caption += tr("s_info_20", p0=banned_users)
     if group_stickers:
-        caption += f'📹 <b>{chat_type} stickers:</b> <a href="t.me/addstickers/{full.stickerset.short_name}">{group_stickers}</a>\n'
+        caption += tr("s_info_21", p0=chat_type, p1=full.stickerset.short_name, p2=group_stickers)
     if not broadcast:
         if getattr(chat, "slowmode_enabled", None):
-            caption += f"👉 <b>Slow mode:</b> <code>True</code>"
-            caption += f", 🕐 <code>{full.slowmode_seconds}s</code>\n"
+            caption += tr("s_info_22")
+            caption += tr("s_info_23", p0=full.slowmode_seconds)
         else:
             caption += f"🦸‍♂ <b>Supergroup:</b> {supergroup}\n"
     if getattr(chat, "restricted", None):
@@ -168,9 +169,9 @@ async def get_chat_info(chat, event):
         caption += f"> Reason: {rist.reason}\n"
         caption += f"> Text: {rist.text}\n\n"
     if getattr(chat, "scam", None):
-        caption += "⚠ <b>Scam:</b> <b>Yes</b>\n"
+        caption += tr("s_info_24")
     if getattr(chat, "verified", None):
-        caption += f"✅ <b>Verified by Telegram:</b> <code>Yes</code>\n\n"
+        caption += tr("s_info_25")
     if full.about:
-        caption += f"🗒 <b>Description:</b> \n<code>{full.about}</code>\n"
+        caption += tr("s_info_26", p0=full.about)
     return chat_photo, caption

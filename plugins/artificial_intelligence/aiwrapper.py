@@ -1,26 +1,9 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import tr
+from haikx.localization import get_help
 
-• `{i}gemini <prompt>`
-    Get response from Google Gemini.
-
-• `{i}antr <prompt>`
-    Get response from Anthropic Claude.
-
-• `{i}gpt <prompt>`
-    Get response from OpenAI GPT.
-
-• `{i}deepseek <prompt>`
-    Get response from DeepSeek AI.
-
-Set custom models using:
-    • OPENAI_MODEL: default: gpt-4o-mini
-    • ANTHROPIC_MODEL: claude-haiku-5-5
-    • GEMINI_MODEL: gemini-flash-latest
-    • DEEPSEEK_MODEL: deepseek-chat
-"""
+__doc__ = get_help("aiwrapper")
 
 import json
 from .. import LOGS, eor, get_string, kvdb, haikx_cmd, async_searcher
@@ -190,9 +173,9 @@ async def get_ai_response(provider, prompt, api_key, stream=False):
                             for detail in error.get("details", []):
                                 if detail.get("@type") == "type.googleapis.com/google.rpc.RetryInfo":
                                     retry_delay = detail.get("retryDelay", "60s").rstrip("s")
-                            error_msg = f"⚠️ Rate limit exceeded. Please try again in {retry_delay} seconds."
+                            error_msg = tr("s_aiwrapper_7", p0=retry_delay)
                             if "free_tier" in str(error):
-                                error_msg += "\nConsider upgrading to a paid tier for higher quotas."
+                                error_msg += tr("s_aiwrapper_8")
                             yield error_msg
                             return
                         yield f"Error: {error.get('message', 'Unknown error occurred')}"
@@ -288,21 +271,17 @@ async def gemini_ai(event):
     """Use Google Gemini"""
     prompt = event.pattern_match.group(1).strip()
     if not prompt:
-        return await event.eor("❌ Please provide a prompt!")
+        return await event.eor(tr("s_aiwrapper_1"))
 
     api_key = kvdb.get_key("GEMINI_API_KEY")
     if not api_key:
-        return await event.eor("⚠️ Please set Gemini API key using `setdb GEMINI_API_KEY your_api_key`")
+        return await event.eor(tr("s_aiwrapper_2"))
 
-    msg = await event.eor("🤔 Thinking...")
+    msg = await event.eor(tr("s_aiwrapper_3"))
     model = get_model("gemini")
     
     header = (
-        "🤖 **Google Gemini**\n"
-        f"**Model:** `{model}`\n"
-        "➖➖➖➖➖➖➖➖➖➖\n\n"
-        f"**🔍 Prompt:**\n{prompt}\n\n"
-        "**💡 Response:**\n"
+        tr("s_aiwrapper_9", p0=model, p1=prompt)
     )
     
     if event.client.me.bot:
@@ -328,21 +307,17 @@ async def anthropic_ai(event):
     """Use Anthropic Claude"""
     prompt = event.pattern_match.group(1).strip()
     if not prompt:
-        return await event.eor("❌ Please provide a prompt!")
+        return await event.eor(tr("s_aiwrapper_1"))
 
     api_key = kvdb.get_key("ANTHROPIC_KEY")
     if not api_key:
-        return await event.eor("⚠️ Please set Anthropic API key using `setdb ANTHROPIC_KEY your_api_key`")
+        return await event.eor(tr("s_aiwrapper_4"))
 
-    msg = await event.eor("🤔 Thinking...")
+    msg = await event.eor(tr("s_aiwrapper_3"))
     model = get_model("antr")
     
     formatted_response = (
-        "🧠 **Anthropic Claude**\n"
-        f"**Model:** `{model}`\n"
-        "➖➖➖➖➖➖➖➖➖➖\n\n"
-        f"**🔍 Prompt:**\n{prompt}\n\n"
-        f"**💡 Response:**\n"
+        tr("s_aiwrapper_10", p0=model, p1=prompt)
     )
     
     if event.client.me.bot:
@@ -368,21 +343,17 @@ async def openai_ai(event):
     """Use OpenAI GPT"""
     prompt = event.pattern_match.group(1).strip()
     if not prompt:
-        return await event.eor("❌ Please provide a prompt!")
+        return await event.eor(tr("s_aiwrapper_1"))
 
     api_key = kvdb.get_key("OPENAI_API_KEY")
     if not api_key:
-        return await event.eor("⚠️ Please set GPT API key using `setdb OPENAI_API_KEY your_api_key`")
+        return await event.eor(tr("s_aiwrapper_5"))
 
-    msg = await event.eor("🤔 Thinking...")
+    msg = await event.eor(tr("s_aiwrapper_3"))
     model = get_model("gpt")
     
     header = (
-        "🌟 **OpenAI GPT**\n"
-        f"**Model:** `{model}`\n"
-        "➖➖➖➖➖➖➖➖➖➖\n\n"
-        f"**🔍 Prompt:**\n{prompt}\n\n"
-        "**💡 Response:**\n"
+        tr("s_aiwrapper_11", p0=model, p1=prompt)
     )
     
     if event.client.me.bot:
@@ -408,21 +379,17 @@ async def deepseek_ai(event):
     """Use DeepSeek AI"""
     prompt = event.pattern_match.group(1).strip()
     if not prompt:
-        return await event.eor("❌ Please provide a prompt!")
+        return await event.eor(tr("s_aiwrapper_1"))
 
     api_key = kvdb.get_key("DEEPSEEK_API_KEY")
     if not api_key:
-        return await event.eor("⚠️ Please set DeepSeek API key using `setdb DEEPSEEK_API_KEY your_api_key`")
+        return await event.eor(tr("s_aiwrapper_6"))
 
-    msg = await event.eor("🤔 Thinking...")
+    msg = await event.eor(tr("s_aiwrapper_3"))
     model = get_model("deepseek")
     
     formatted_response = (
-        "🤖 **DeepSeek AI**\n"
-        f"**Model:** `{model}`\n"
-        "➖➖➖➖➖➖➖➖➖➖\n\n"
-        f"**🔍 Prompt:**\n{prompt}\n\n"
-        f"**💡 Response:**\n"
+        tr("s_aiwrapper_12", p0=model, p1=prompt)
     )
     
     if event.client.me.bot:

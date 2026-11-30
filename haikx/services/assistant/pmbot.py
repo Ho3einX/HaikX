@@ -4,6 +4,7 @@
 
 # --------------------------------------- Imports -------------------------------------------- #
 
+from haikx.localization import tr
 import os
 
 from telethon.errors.rpcerrorlist import UserNotParticipantError
@@ -63,12 +64,12 @@ async def on_new_mssg(event):
                             uri = CACHE[chat]
                     BTTS.append(Button.url(get_display_name(TAHC_), uri))
                 except Exception as er:
-                    LOGS.exception(f"Error On PmBot Force Sub!\n - {chat} \n{er}")
+                    LOGS.exception(tr("s_pmbot_6", p0=chat, p1=er))
         if MSG and BTTS:
             return await event.reply(MSG, buttons=BTTS)
     xx = await event.forward_to(OWNER_ID)
     if event.fwd_from:
-        await xx.reply(f"From {inline_mention(event.sender)} [`{event.sender_id}`]")
+        await xx.reply(tr("s_pmbot_1", p0=inline_mention(event.sender), p1=event.sender_id))
     add_stuff(xx.id, who)
 
 
@@ -89,14 +90,14 @@ async def on_out_mssg(event):
             k = await asst.get_entity(to_user)
             photu = await event.client.download_profile_photo(k.id)
             await event.reply(
-                f"• **Name :** {get_display_name(k)}\n• **ID :** `{k.id}`\n• **Link :** {inline_mention(k)}",
+                tr("s_pmbot_2", p0=get_display_name(k), p1=k.id, p2=inline_mention(k)),
                 file=photu,
             )
             if photu:
                 os.remove(photu)
             return
         except BaseException as er:
-            return await event.reply(f"**ERROR : **{str(er)}")
+            return await event.reply(tr("s_pmbot_3", p0=str(er)))
     elif event.text.startswith("/"):
         return
     if to_user:
@@ -120,7 +121,7 @@ async def banhammer(event):
         return await event.reply(get_string("pmbot_3"))
 
     botb.add(target)
-    await event.reply(f"#BAN\nUser : {target}")
+    await event.reply(tr("s_pmbot_4", p0=target))
     await asst.send_message(target, get_string("pmbot_4"))
 
 
@@ -138,7 +139,7 @@ async def unbanhammer(event):
         return await event.reply(get_string("pmbot_6"))
 
     botb.remove(target)
-    await event.reply(f"#UNBAN\nUser : {target}")
+    await event.reply(tr("s_pmbot_5", p0=target))
     await asst.send_message(target, get_string("pmbot_7"))
 
 

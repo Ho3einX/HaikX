@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from .. import get_help
 
 __doc__ = get_help("help_devtools")
@@ -42,12 +43,12 @@ async def _(e):
     xx = await e.eor(get_string("com_1"))
     x, y = await bash("neofetch|sed 's/\x1B\\[[0-9;\\?]*[a-zA-Z]//g' >> neo.txt")
     if y and y.endswith("NOT_FOUND"):
-        return await xx.edit(f"Error: `{y}`")
+        return await xx.edit(tr("s_devtools_1", p0=y))
     with open("neo.txt", "r", encoding="utf-8") as neo:
         p = (neo.read()).replace("\n\n", "")
     if not p.strip():  # e.g. Windows, where the shell's not-found message differs
         remove("neo.txt")
-        return await xx.edit("`neofetch` is not installed or printed nothing.")
+        return await xx.edit(tr("s_devtools_2"))
     haa = await Carbon(code=p, file_name="neofetch", backgroundColor=choice(ATRA_COL))
     if isinstance(haa, dict):
         await xx.edit(f"`{haa}`")
@@ -73,7 +74,7 @@ async def _(event):
     xx = await event.eor(get_string("com_1"))
     reply_to_id = event.reply_to_msg_id or event.id
     stdout, stderr = await bash(cmd, run_code=1)
-    OUT = f"**☞ BASH\n\n• COMMAND:**\n`{cmd}` \n\n"
+    OUT = tr("s_devtools_7", p0=cmd)
     err, out = "", ""
     if stderr:
         err = f"**• ERROR:** \n`{stderr}`\n\n"
@@ -92,7 +93,7 @@ async def _(event):
             )
             if isinstance(li, dict):
                 await xx.edit(
-                    f"Unknown Response from Carbon: `{li}`\n\nstdout`:{stdout}`\nstderr: `{stderr}`"
+                    tr("s_devtools_3", p0=li, p1=stdout, p2=stderr)
                 )
                 return
             url = uf(li)
@@ -114,7 +115,7 @@ async def _(event):
             )
             if isinstance(li, dict):
                 await xx.edit(
-                    f"Unknown Response from Carbon: `{li}`\n\nstdout`:{stdout}`\nstderr: `{stderr}`"
+                    tr("s_devtools_3", p0=li, p1=stdout, p2=stderr)
                 )
                 return
             url = uf(li)
@@ -139,7 +140,7 @@ async def _(event):
                 stdout = f"`{stdout}`"
             out = f"**• OUTPUT:**\n{stdout}"
     if not stderr and not stdout:
-        out = "**• OUTPUT:**\n`Success`"
+        out = tr("s_devtools_8")
     OUT += err + out
     if len(OUT) > 4096:
         ultd = err + out
@@ -206,7 +207,7 @@ async def _(event):
         try:
             cm = cmd.split(maxsplit=1)[1]
         except IndexError:
-            await event.eor("->> Wrong Format <<-")
+            await event.eor(tr("s_devtools_6"))
             cm = None
         return cm
 
@@ -238,11 +239,11 @@ async def _(event):
     ):
         warning = await event.forward_to(kvdb.get_key("LOG_CHANNEL"))
         await warning.reply(
-            f"Malicious Activities suspected by {inline_mention(await event.get_sender())}"
+            tr("s_devtools_4", p0=inline_mention(await event.get_sender()))
         )
         _ignore_eval.append(event.sender_id)
         return await xx.edit(
-            "`Malicious Activities suspected⚠️!\nReported to owner. Aborted this request!`"
+            tr("s_devtools_5")
         )
     old_stderr = sys.stderr
     old_stdout = sys.stdout
@@ -275,8 +276,8 @@ async def _(event):
     evaluation = exc or stderr or stdout or _parse_eval(value) or get_string("instu_4")
     if mode == "silent":
         if exc:
-            msg = f"• <b>EVAL ERROR\n\n• CHAT:</b> <code>{get_display_name(event.chat)}</code> [<code>{event.chat_id}</code>]"
-            msg += f"\n\n∆ <b>CODE:</b>\n<code>{cmd}</code>\n\n∆ <b>ERROR:</b>\n<code>{exc}</code>"
+            msg = tr("s_devtools_9", p0=get_display_name(event.chat), p1=event.chat_id)
+            msg += tr("s_devtools_10", p0=cmd, p1=exc)
             log_chat = kvdb.get_key("LOG_CHANNEL")
             if len(msg) > 4000:
                 with BytesIO(msg.encode()) as out_file:
@@ -373,7 +374,7 @@ async def doie(e):
         match = DUMMY_CPP.replace("!code", new_m)
     open("cpp-runner.cpp", "w").write(match)
     m = await bash("g++ -o CppRunner cpp-runner.cpp")
-    o_cpp = f"• **Eval-Cpp**\n`{match}`"
+    o_cpp = tr("s_devtools_11", p0=match)
     if m[1]:
         o_cpp += f"\n\n**• Error :**\n`{m[1]}`"
         if len(o_cpp) > 3000:

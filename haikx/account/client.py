@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 import contextlib
 import inspect
 import sys
@@ -52,25 +53,25 @@ class HaikXClient(TelegramClient):
     async def start_client(self, **kwargs):
         """function to start client"""
         if self._log_at:
-            self.logger.info("Trying to login.")
+            self.logger.info(tr("s_client_1"))
         try:
             await self.start(**kwargs)
         except ApiIdInvalidError:
-            self.logger.critical("API ID and API_HASH combination does not match!")
+            self.logger.critical(tr("s_client_3"))
 
             sys.exit()
         except (AuthKeyDuplicatedError, AuthKeyNotFound, EOFError):
             if self._handle_error:
-                self.logger.critical("String session expired. Create new!")
+                self.logger.critical(tr("s_client_6"))
                 return sys.exit()
-            self.logger.critical("String session expired.")
+            self.logger.critical(tr("s_client_4"))
             raise
         except (AccessTokenExpiredError, AccessTokenInvalidError):
             # AccessTokenError can only occur for Bot account
             # And at Early Process, Its saved in DB.
             self.kvdb.del_key("BOT_TOKEN")
             self.logger.critical(
-                "Bot token is expired or invalid. Create new from @Botfather and add in BOT_TOKEN env variable!"
+                tr("s_client_5")
             )
             sys.exit()
         # Save some stuff for later use...
@@ -81,7 +82,7 @@ class HaikXClient(TelegramClient):
             self.me.phone = None
             me = self.full_name
         if self._log_at:
-            self.logger.info(f"Logged in as {me}")
+            self.logger.info(tr("s_client_2", p0=me))
         self._bot = await self.is_bot()
 
     async def fast_uploader(self, file, **kwargs):

@@ -86,9 +86,8 @@ def get_string(key: str, _res: bool = True) -> Any:
 def tr(key: str, **kwargs: Any) -> str:
     """Look up ``key`` and fill ``{name}`` placeholders. Missing placeholders are left visible rather than raising."""
     text = get_string(key)
-    if not kwargs:
-        return text
 
+    # Catalogue entries escape literal braces as {{ }}, so formatting always runs, even without arguments.
     class _Safe(dict):
         def __missing__(self, k: str) -> str:
             return "{" + k + "}"

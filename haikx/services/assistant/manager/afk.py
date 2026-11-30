@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from datetime import datetime as dt
 
 from telethon.events import NewMessage
@@ -36,7 +37,7 @@ async def go_afk(event):
             {event.chat_id: {event.sender_id: {"reason": reason, "time": time_}}}
         )
     mention = inline_mention(sender)
-    msg = f"**{mention} went AFK Now!**"
+    msg = tr("s_afk_2", p0=mention)
     if reason and not isinstance(reason, str):
         await event.reply(reason)
     else:
@@ -56,7 +57,7 @@ async def make_change(event):
         name = get_display_name(event.sender)
         cha_send = chat_[event.sender_id]
         time_ = time_formatter((dt.now() - cha_send["time"]).seconds * 1000)
-        msg = f"**{name}** is No Longer AFK!\n**Was AFK for** {time_}"
+        msg = tr("s_afk_3", p0=name, p1=time_)
         await event.reply(msg)
         del chat_[event.sender_id]
         if not chat_:
@@ -69,7 +70,7 @@ async def make_change(event):
             s_der = chat_[replied.sender_id]
             res_ = s_der["reason"]
             time_ = time_formatter((dt.now() - s_der["time"]).seconds * 1000)
-            msg = f"**{name}** is AFK Currently!\n**From :** {time_}"
+            msg = tr("s_afk_4", p0=name, p1=time_)
             if res_ and isinstance(res_, str):
                 msg += f"\n**Reason :** {res_}"
             elif res_ and isinstance(res_, Message):
@@ -92,7 +93,7 @@ async def make_change(event):
             name = get_display_name(entity)
             res_ = s_der["reason"]
             time_ = time_formatter((dt.now() - s_der["time"]).seconds * 1000)
-            msg = f"**{name}** is AFK Currently!\n**From :** {time_}"
+            msg = tr("s_afk_4", p0=name, p1=time_)
             if res_ and isinstance(res_, str):
                 msg += f"\n**Reason :** {res_}"
             elif res_ and isinstance(res_, Message):

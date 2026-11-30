@@ -1,21 +1,10 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import get_help
 
-• `{i}fsub <chat username><id>`
-    Enable ForceSub in Used Chat !
+__doc__ = get_help("forcesubscribe")
 
-• `{i}checkfsub`
-    Check/Get Active ForceSub Setting of Used Chat.
-
-• `{i}remfsub`
-    Remove ForceSub from Used Chat !
-
-    Note - You Need to be Admin in Both Channel/Chats
-        in order to Use ForceSubscribe.
-"""
-
+from haikx.localization import tr
 import re
 
 from telethon.errors.rpcerrorlist import ChatAdminRequiredError, UserNotParticipantError
@@ -41,7 +30,7 @@ async def addfor(e):
     except BaseException:
         return await e.eor(get_string("fsub_2"), time=5)
     add_forcesub(e.chat_id, match)
-    await e.eor("Added ForceSub in This Chat !")
+    await e.eor(tr("s_forcesubscribe_3"))
     user_client.add_handler(force_sub, events.NewMessage(incoming=True))
 
 
@@ -50,16 +39,16 @@ async def remor(e):
     res = rem_forcesub(e.chat_id)
     if not res:
         return await e.eor(get_string("fsub_3"), time=5)
-    await e.eor("Removed ForceSub...")
+    await e.eor(tr("s_forcesubscribe_4"))
 
 
 @haikx_cmd(pattern="checkfsub$")
 async def getfsr(e):
     res = get_forcesetting(e.chat_id)
     if not res:
-        return await e.eor("ForceSub is Not Active In This Chat !", time=5)
+        return await e.eor(tr("s_forcesubscribe_5"), time=5)
     cha = await e.client.get_entity(int(res))
-    await e.eor(f"**ForceSub Status** : `Active`\n- **{cha.title}** `({res})`")
+    await e.eor(tr("s_forcesubscribe_6", p0=cha.title, p1=res))
 
 
 @in_pattern("fsub( (.*)|$)", owner=True)
@@ -68,8 +57,8 @@ async def fcall(e):
     spli = match.split("_")
     user = await user_client.get_entity(int(spli[0]))
     cl = await user_client.get_entity(int(spli[1]))
-    text = f"Hi {inline_mention(user)}, You Need to Join"
-    text += f" {cl.title} in order to Chat in this Group."
+    text = tr("s_forcesubscribe_7", p0=inline_mention(user))
+    text += tr("s_forcesubscribe_8", p0=cl.title)
     el = (
         f"https://t.me/{cl.username}"
         if cl.username
@@ -78,7 +67,7 @@ async def fcall(e):
 
     res = [
         await e.builder.article(
-            title="forcesub",
+            title=tr("s_forcesubscribe_1"),
             text=text,
             buttons=[
                 [Button.url(text=get_string("fsub_4"), url=el)],
@@ -103,7 +92,7 @@ async def diesoon(e):
             raise UserNotParticipantError("")
     except UserNotParticipantError:
         return await e.answer(
-            "Please Join That Channel !\nThen Click This Button !", alert=True
+            tr("s_forcesubscribe_2"), alert=True
         )
     await user_client.edit_permissions(
         e.chat_id, int(spli[0]), send_messages=True, until_date=None

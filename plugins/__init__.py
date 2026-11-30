@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 import asyncio
 import os
 import time
@@ -72,16 +73,16 @@ NOSPAM_CHAT = [
 ]
 
 KANGING_STR = [
-    "Using Witchery to kang this sticker...",
-    "Plagiarising hehe...",
-    "Inviting this sticker over to my pack...",
-    "Kanging this sticker...",
-    "Hey that's a nice sticker!\nMind if I kang?!..",
-    "Hehe me stel ur stiker...",
-    "Ay look over there (☉｡☉)!→\nWhile I kang this...",
-    "Roses are red violets are blue, kanging this sticker so my pack looks cool",
-    "Imprisoning this sticker...",
-    "Mr.Steal-Your-Sticker is stealing this sticker... ",
+    tr("s_init___2"),
+    tr("s_init___3"),
+    tr("s_init___4"),
+    tr("s_init___5"),
+    tr("s_init___6"),
+    tr("s_init___7"),
+    tr("s_init___8"),
+    tr("s_init___9"),
+    tr("s_init___10"),
+    tr("s_init___11"),
 ]
 
 

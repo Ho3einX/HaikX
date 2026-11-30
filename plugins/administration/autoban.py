@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from .. import get_help
 
 __doc__ = get_help("help_autoban")
@@ -38,15 +39,15 @@ async def _(event):
     match = event.pattern_match.group(1)
     if match == "on":
         if Keym.contains(event.chat_id):
-            return await event.eor("`Chat already in do not disturb mode.`", time=3)
+            return await event.eor(tr("s_autoban_1"), time=3)
         Keym.add(event.chat_id)
         event.client.add_handler(dnd_func, events.ChatAction(func=join_func))
-        await event.eor("`Do not disturb mode activated for this chat.`", time=3)
+        await event.eor(tr("s_autoban_2"), time=3)
     elif match == "off":
         if not Keym.contains(event.chat_id):
-            return await event.eor("`Chat is not in do not disturb mode.`", time=3)
+            return await event.eor(tr("s_autoban_3"), time=3)
         Keym.remove(event.chat_id)
-        await event.eor("`Do not disturb mode deactivated for this chat.`", time=3)
+        await event.eor(tr("s_autoban_4"), time=3)
 
 
 if Keym.get():

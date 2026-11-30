@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from .. import get_help
 
 __doc__ = get_help("help_filter")
@@ -68,7 +69,7 @@ async def rf(e):
 @haikx_cmd(pattern="listfilter$")
 async def lsnote(e):
     if x := list_filter(e.chat_id):
-        sd = "Filters Found In This Chats Are\n\n"
+        sd = tr("s_filter_1")
         return await e.eor(sd + x)
     await e.eor(get_string("flr_6"))
 

@@ -1,21 +1,10 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import get_help
 
-• `{i}get var <variable name>`
-   Get value of the given variable name.
+__doc__ = get_help("variables")
 
-• `{i}get type <variable name>`
-   Get variable type.
-
-• `{i}get db <key>`
-   Get db value of the given key.
-
-• `{i}get keys`
-   Get all redis keys.
-"""
-
+from haikx.localization import tr
 import os
 
 from .. import eor, get_string, kvdb, haikx_cmd, HNDLR
@@ -26,13 +15,13 @@ async def get_var(event):
     try:
         opt = event.text.split(maxsplit=2)[1]
     except IndexError:
-        return await event.eor(f"what to get?\nRead `{HNDLR}help variables`")
+        return await event.eor(tr("s_variables_9", p0=HNDLR))
     x = await event.eor(get_string("com_1"))
     if opt != "keys":
         try:
             varname = event.text.split(maxsplit=2)[2]
         except IndexError:
-            return await eor(x, "Such a var doesn't exist!", time=5)
+            return await eor(x, tr("s_variables_1"), time=5)
     if opt == "var":
         c = 0
         # try redis
@@ -40,18 +29,18 @@ async def get_var(event):
         if val is not None:
             c += 1
             await x.edit(
-                f"**Variable** - `{varname}`\n**Value**: `{val}`\n**Type**: Redis Key."
+                tr("s_variables_2", p0=varname, p1=val)
             )
         # try env vars
         val = os.getenv(varname)
         if val is not None:
             c += 1
             await x.edit(
-                f"**Variable** - `{varname}`\n**Value**: `{val}`\n**Type**: Env Var."
+                tr("s_variables_3", p0=varname, p1=val)
             )
 
         if c == 0:
-            await eor(x, "Such a var doesn't exist!", time=5)
+            await eor(x, tr("s_variables_1"), time=5)
 
     elif opt == "type":
         c = 0
@@ -59,22 +48,22 @@ async def get_var(event):
         val = kvdb.get_key(varname)
         if val is not None:
             c += 1
-            await x.edit(f"**Variable** - `{varname}`\n**Type**: Redis Key.")
+            await x.edit(tr("s_variables_4", p0=varname))
         # try env vars
         val = os.getenv(varname)
         if val is not None:
             c += 1
-            await x.edit(f"**Variable** - `{varname}`\n**Type**: Env Var.")
+            await x.edit(tr("s_variables_5", p0=varname))
 
         if c == 0:
-            await eor(x, "Such a var doesn't exist!", time=5)
+            await eor(x, tr("s_variables_1"), time=5)
 
     elif opt == "db":
         val = kvdb.get(varname)
         if val is not None:
-            await x.edit(f"**Key** - `{varname}`\n**Value**: `{val}`")
+            await x.edit(tr("s_variables_6", p0=varname, p1=val))
         else:
-            await eor(x, "No such key!", time=5)
+            await eor(x, tr("s_variables_7"), time=5)
 
     elif opt == "keys":
         keys = sorted(kvdb.keys())
@@ -87,4 +76,4 @@ async def get_var(event):
             and not i.startswith("GBAN_REASON_")
         )
 
-        await x.edit(f"**List of DB Keys :**\n{msg}")
+        await x.edit(tr("s_variables_8", p0=msg))

@@ -1,17 +1,9 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import tr
+from haikx.localization import get_help
 
-• `{i}addsudo`
-    Add Sudo Users by replying to user or using <space> separated userid(s)
-
-• `{i}delsudo`
-    Remove Sudo Users by replying to user or using <space> separated userid(s)
-
-• `{i}listsudo`
-    List all sudo users.
-"""
+__doc__ = get_help("sudo")
 
 from telethon.tl.types import User
 
@@ -50,13 +42,13 @@ async def _(ult):
     if id == user_client.uid:
         mmm = get_string("sudo_2")
     elif id in sudoers():
-        mmm = f"{name} `is already a SUDO User ...`"
+        mmm = tr("s_sudo_2", p0=name)
     else:
         kvdb.set_key("SUDO", "True")
         key = sudoers()
         key.append(id)
         kvdb.set_key("SUDOS", key)
-        mmm = f"**Added** {name} **as SUDO User**"
+        mmm = tr("s_sudo_3", p0=name)
     await ult.eor(mmm, time=5)
 
 
@@ -86,12 +78,12 @@ async def _(ult):
         return await ult.eor(get_string("sudo_1"), time=5)
     name = inline_mention(name) if name else f"`{id}`"
     if id not in sudoers():
-        mmm = f"{name} `wasn't a SUDO User ...`"
+        mmm = tr("s_sudo_4", p0=name)
     else:
         key = sudoers()
         key.remove(id)
         kvdb.set_key("SUDOS", key)
-        mmm = f"**Removed** {name} **from SUDO User(s)**"
+        mmm = tr("s_sudo_5", p0=name)
     await ult.eor(mmm, time=5)
 
 
@@ -111,10 +103,10 @@ async def _(ult):
         if name:
             msg += f"• {inline_mention(name)} ( `{i}` )\n"
         else:
-            msg += f"• `{i}` -> Invalid User\n"
+            msg += tr("s_sudo_6", p0=i)
     m = kvdb.get_key("SUDO") or True
     if not m:
         m = "[False](https://github.com/Ho3einX/HaikX/tree/main/documentation)"
     return await ult.eor(
-        f"**SUDO MODE : {m}\n\nList of SUDO Users :**\n{msg}", link_preview=False
+        tr("s_sudo_1", p0=m, p1=msg), link_preview=False
     )

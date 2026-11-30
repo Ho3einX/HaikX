@@ -1,25 +1,10 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available
+from haikx.localization import get_help
 
-•`{i}warn <reply to user> <reason>`
-    Gives Warn.
+__doc__ = get_help("warn")
 
-•`{i}resetwarn <reply to user>`
-    To reset All Warns.
-
-•`{i}warns <reply to user>`
-   To Get List of Warnings of a user.
-
-•`{i}setwarn <warn count> | <ban/mute/kick>`
-   Set Number in warn count for warnings
-   After putting " | " mark put action like ban/mute/kick
-   Its Default 3 kick
-   Example : `setwarn 5 | mute`
-
-"""
-
+from haikx.localization import tr
 from haikx.database.stores.warn_db import add_warn, reset_warn, warns
 
 from .. import eor, get_string, inline_mention, kvdb, haikx_cmd
@@ -48,7 +33,7 @@ async def warn(e):
             else:
                 user = int(user)
         except BaseException:
-            return await e.eor("Reply To A User", time=5)
+            return await e.eor(tr("s_warn_2"), time=5)
         try:
             reason = e.text.split(maxsplit=2)[-1]
         except BaseException:
@@ -67,25 +52,25 @@ async def warn(e):
             try:
                 await user_client.edit_permissions(e.chat_id, user, view_messages=False)
             except BaseException:
-                return await e.eor("`Something Went Wrong.`", time=5)
+                return await e.eor(tr("s_warn_3"), time=5)
         elif "kick" in action:
             try:
                 await user_client.kick_participant(e.chat_id, user)
             except BaseException:
-                return await e.eor("`Something Went Wrong.`", time=5)
+                return await e.eor(tr("s_warn_3"), time=5)
         elif "mute" in action:
             try:
                 await user_client.edit_permissions(
                     e.chat_id, user, until_date=None, send_messages=False
                 )
             except BaseException:
-                return await e.eor("`Something Went Wrong.`", time=5)
+                return await e.eor(tr("s_warn_3"), time=5)
         add_warn(e.chat_id, user, count + 1, r)
         c, r = warns(e.chat_id, user)
         ok = await user_client.get_entity(user)
         user = inline_mention(ok)
         r = r.split("|$|")
-        text = f"User {user} Got {action} Due to {count+1} Warns.\n\n"
+        text = tr("s_warn_10", p0=user, p1=action, p2=count+1)
         for x in range(c):
             text += f"•**{x+1}.** {r[x]}\n"
         await e.eor(text)
@@ -95,7 +80,7 @@ async def warn(e):
     user = inline_mention(ok)
     await eor(
         e,
-        f"**WARNING :** {count+1}/{number}\n**To :**{user}\n**Be Careful !!!**\n\n**Reason** : {reason}",
+        tr("s_warn_1", p0=count+1, p1=number, p2=user, p3=reason),
     )
 
 
@@ -118,11 +103,11 @@ async def rwarn(e):
             else:
                 user = int(user)
         except BaseException:
-            return await e.eor("Reply To user")
+            return await e.eor(tr("s_warn_4"))
     reset_warn(e.chat_id, user)
     ok = await e.client.get_entity(user)
     user = inline_mention(ok)
-    await e.eor(f"Cleared All Warns of {user}.")
+    await e.eor(tr("s_warn_5", p0=user))
 
 
 @haikx_cmd(
@@ -144,25 +129,25 @@ async def twarns(e):
             else:
                 user = int(user)
         except BaseException:
-            return await e.eor("Reply To A User", time=5)
+            return await e.eor(tr("s_warn_2"), time=5)
     c, r = warns(e.chat_id, user)
     if c and r:
         ok = await e.client.get_entity(user)
         user = inline_mention(ok)
         r = r.split("|$|")
-        text = f"User {user} Got {c} Warns.\n\n"
+        text = tr("s_warn_11", p0=user, p1=c)
         for x in range(c):
             text += f"•**{x+1}.** {r[x]}\n"
         await e.eor(text)
     else:
-        await e.eor("`No Warnings`")
+        await e.eor(tr("s_warn_6"))
 
 
 @haikx_cmd(pattern="setwarn( (.*)|$)", manager=True)
 async def warnset(e):
     ok = e.pattern_match.group(1).strip()
     if not ok:
-        return await e.eor("Invalid format. Correct usage: .setwarns <number>|<action>")
+        return await e.eor(tr("s_warn_7"))
     if "|" in ok:
         try:
             number, action = ok.split("|")
@@ -170,13 +155,13 @@ async def warnset(e):
             action = action.strip()
         except ValueError:
             return await e.eor(
-                "Invalid format. Correct usage: .setwarns <number>|<action>", time=5
+                tr("s_warn_7"), time=5
             )
         if action not in ["ban", "mute", "kick"]:
-            return await e.eor("Only mute / ban / kick options are supported", time=5)
+            return await e.eor(tr("s_warn_8"), time=5)
         kvdb.set_key("SETWARN", f"{number} {action}")
-        await e.eor(f"Done. Your Warn Count is now {number} and Action is {action}")
+        await e.eor(tr("s_warn_9", p0=number, p1=action))
     else:
         await e.eor(
-            "Invalid format. Correct usage: .setwarns <number>|<action>", time=5
+            tr("s_warn_7"), time=5
         )

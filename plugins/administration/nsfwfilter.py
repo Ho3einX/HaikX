@@ -1,15 +1,10 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import get_help
 
-•`{i}addnsfw <ban/mute/kick>`
-   If someone sends 18+ content it will be deleted and action will be taken.
+__doc__ = get_help("nsfwfilter")
 
-•`{i}remnsfw`
-   Remove Chat from nsfw filtering.
-"""
-
+from haikx.localization import tr
 import os
 
 from .. import LOGS
@@ -18,7 +13,7 @@ try:
     from ProfanityDetector import detector
 except ImportError:
     detector = None
-    LOGS.error("nsfwfilter: 'Profanitydetector' not installed!")
+    LOGS.error(tr("s_nsfwfilter_8"))
 from haikx.database.stores.nsfw_db import is_nsfw, nsfw_chat, rem_nsfw
 
 from .. import HNDLR, async_searcher, eor, events, kvdb, user_client, haikx_cmd
@@ -28,20 +23,20 @@ from .. import HNDLR, async_searcher, eor, events, kvdb, user_client, haikx_cmd
 async def addnsfw(e):
     if not kvdb.get_key("DEEP_API"):
         return await eor(
-            e, f"Get Api from deepai.org and Add It `{HNDLR}setdb DEEP_API your-api`"
+            e, tr("s_nsfwfilter_1", p0=HNDLR)
         )
     action = e.pattern_match.group(1).strip()
     if not action or ("ban" or "kick" or "mute") not in action:
         action = "mute"
     nsfw_chat(e.chat_id, action)
     user_client.add_handler(nsfw_check, events.NewMessage(incoming=True))
-    await e.eor("Added This Chat To Nsfw Filter")
+    await e.eor(tr("s_nsfwfilter_6"))
 
 
 @haikx_cmd(pattern="remnsfw", admins_only=True)
 async def remnsfw(e):
     rem_nsfw(e.chat_id)
-    await e.eor("Removed This Chat from Nsfw Filter.")
+    await e.eor(tr("s_nsfwfilter_7"))
 
 
 NWARN = {}
@@ -90,7 +85,7 @@ async def nsfw_check(e):
                     NWARN.update({e.sender_id: count})
                     return await user_client.send_message(
                         chat,
-                        f"**NSFW Warn {count}/3** To [{e.sender.first_name}](tg://user?id={e.sender_id})\nNSFW prohibited! Repeated violation would lead to {action}",
+                        tr("s_nsfwfilter_2", p0=count, p1=e.sender.first_name, p2=e.sender_id, p3=action),
                     )
                 if "mute" in action:
                     try:
@@ -99,12 +94,12 @@ async def nsfw_check(e):
                         )
                         await user_client.send_message(
                             chat,
-                            f"NSFW Warn 3/3 to [{e.sender.first_name}](tg://user?id={e.sender_id})\n\n**Action Taken** : {action}",
+                            tr("s_nsfwfilter_3", p0=e.sender.first_name, p1=e.sender_id, p2=action),
                         )
                     except BaseException:
                         await user_client.send_message(
                             chat,
-                            f"NSFW Warn 3/3 to [{e.sender.first_name}](tg://user?id={e.sender_id})\n\nUnable to {action}.",
+                            tr("s_nsfwfilter_4", p0=e.sender.first_name, p1=e.sender_id, p2=action),
                         )
                 elif "ban" in action:
                     try:
@@ -113,31 +108,31 @@ async def nsfw_check(e):
                         )
                         await user_client.send_message(
                             chat,
-                            f"NSFW Warn 3/3 to [{e.sender.first_name}](tg://user?id={e.sender_id})\n\n**Action Taken** : {action}",
+                            tr("s_nsfwfilter_3", p0=e.sender.first_name, p1=e.sender_id, p2=action),
                         )
                     except BaseException:
                         await user_client.send_message(
                             chat,
-                            f"NSFW Warn 3/3 to [{e.sender.first_name}](tg://user?id={e.sender_id})\n\nUnable to {action}.",
+                            tr("s_nsfwfilter_4", p0=e.sender.first_name, p1=e.sender_id, p2=action),
                         )
                 elif "kick" in action:
                     try:
                         await user_client.kick_participant(chat, e.sender_id)
                         await user_client.send_message(
                             chat,
-                            f"NSFW Warn 3/3 to [{e.sender.first_name}](tg://user?id={e.sender_id})\n\n**Action Taken** : {action}",
+                            tr("s_nsfwfilter_3", p0=e.sender.first_name, p1=e.sender_id, p2=action),
                         )
                     except BaseException:
                         await user_client.send_message(
                             chat,
-                            f"NSFW Warn 3/3 to [{e.sender.first_name}](tg://user?id={e.sender_id})\n\nUnable to {action}.",
+                            tr("s_nsfwfilter_4", p0=e.sender.first_name, p1=e.sender_id, p2=action),
                         )
                 NWARN.pop(e.sender_id)
             else:
                 NWARN.update({e.sender_id: 1})
                 return await user_client.send_message(
                     chat,
-                    f"**NSFW Warn 1/3** To [{e.sender.first_name}](tg://user?id={e.sender_id})\nNSFW prohibited! Repeated violation would lead to {action}",
+                    tr("s_nsfwfilter_5", p0=e.sender.first_name, p1=e.sender_id, p2=action),
                 )
 
 

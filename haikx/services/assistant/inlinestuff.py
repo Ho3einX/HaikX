@@ -1,10 +1,11 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.core.settings import get_settings
+from haikx.localization import tr
 import base64
 import inspect
 from datetime import datetime
 from html import unescape
-from random import choice
 from re import compile as re_compile
 
 from bs4 import BeautifulSoup as bs
@@ -21,8 +22,8 @@ from haikx.services.assistant import _runtime_cache
 
 SUP_BUTTONS = [
     [
-        Button.url("• Repo •", url="https://github.com/Ho3einX/HaikX"),
-        Button.url("• Support •", url="https://github.com/Ho3einX/HaikX/issues"),
+        Button.url(tr("s_inlinestuff_1"), url="https://github.com/Ho3einX/HaikX"),
+        Button.url(tr("s_inlinestuff_2"), url="https://github.com/Ho3einX/HaikX/issues"),
     ],
 ]
 
@@ -38,9 +39,9 @@ async def _(e):
         match = e.text.split(" ", maxsplit=1)[1]
     except IndexError:
         kkkk = e.builder.article(
-            title="Enter Device Codename",
+            title=tr("s_inlinestuff_3"),
             thumb=wb(ofox, 0, "image/jpeg", []),
-            text="**OFᴏx🦊Rᴇᴄᴏᴠᴇʀʏ**\n\nYou didn't search anything",
+            text=tr("s_inlinestuff_4"),
             buttons=Button.switch_inline("Sᴇᴀʀᴄʜ Aɢᴀɪɴ", query="ofox ", same_peer=True),
         )
         return await e.answer([kkkk])
@@ -57,14 +58,14 @@ async def _(e):
             version = data["version"]
             size = humanbytes(data["size"])
             release_date = datetime.utcfromtimestamp(data["date"]).strftime("%Y-%m-%d")
-            text = f"[­]({ofox})**OrangeFox Recovery For**\n\n"
-            text += f"`  Full Name: {fullname}`\n"
+            text = tr("s_inlinestuff_52", p0=ofox)
+            text += tr("s_inlinestuff_53", p0=fullname)
             text += f"`  Codename: {codename}`\n"
             text += f"`  Maintainer: {maintainer}`\n"
-            text += f"`  Build Type: {release}`\n"
+            text += tr("s_inlinestuff_54", p0=release)
             text += f"`  Version: {version}`\n"
             text += f"`  Size: {size}`\n"
-            text += f"`  Build Date: {release_date}`"
+            text += tr("s_inlinestuff_55", p0=release_date)
             fox.append(
                 await e.builder.article(
                     title=f"{fullname}",
@@ -81,11 +82,11 @@ async def _(e):
                 )
             )
         await e.answer(
-            fox, switch_pm="OrangeFox Recovery Search.", switch_pm_param="start"
+            fox, switch_pm=tr("s_inlinestuff_5"), switch_pm_param="start"
         )
     else:
         await e.answer(
-            [], switch_pm="OrangeFox Recovery Search.", switch_pm_param="start"
+            [], switch_pm=tr("s_inlinestuff_5"), switch_pm_param="start"
         )
 
 
@@ -99,23 +100,23 @@ async def _(e):
     __cache = f"{chat_id}:{msg_id}"
     buttons = [
         [
-            Button.inline("anonfiles", data=f"flanonfiles//{__cache}"),
-            Button.inline("transfer", data=f"fltransfer//{__cache}"),
+            Button.inline(tr("s_inlinestuff_6"), data=f"flanonfiles//{__cache}"),
+            Button.inline(tr("s_inlinestuff_7"), data=f"fltransfer//{__cache}"),
         ],
         [
-            Button.inline("bayfiles", data=f"flbayfiles//{__cache}"),
+            Button.inline(tr("s_inlinestuff_8"), data=f"flbayfiles//{__cache}"),
             Button.inline("x0.at", data=f"flx0.at//{__cache}"),
         ],
         [
             Button.inline("file.io", data=f"flfile.io//{__cache}"),
-            Button.inline("siasky", data=f"flsiasky//{__cache}"),
+            Button.inline(tr("s_inlinestuff_9"), data=f"flsiasky//{__cache}"),
         ],
     ]
     try:
         lnk = [
             await e.builder.article(
-                title=f"Upload {filename}",
-                text=f"**File:**\n{filename}",
+                title=tr("s_inlinestuff_10", p0=filename),
+                text=tr("s_inlinestuff_11", p0=filename),
                 buttons=buttons,
             )
         ]
@@ -123,11 +124,11 @@ async def _(e):
         LOGS.exception(er)
         lnk = [
             await e.builder.article(
-                title="fl2lnk",
-                text="File not found",
+                title=tr("s_inlinestuff_12"),
+                text=tr("s_inlinestuff_13"),
             )
         ]
-    await e.answer(lnk, switch_pm="File to Link.", switch_pm_param="start")
+    await e.answer(lnk, switch_pm=tr("s_inlinestuff_14"), switch_pm_param="start")
 
 
 @callback(
@@ -144,23 +145,23 @@ async def _(e):
     filename = _webupload_cache[int(chat_id)][int(msg_id)]
     if "/" in filename:
         filename = filename.split("/")[-1]
-    await e.edit(f"Uploading `{filename}` on {host}")
+    await e.edit(tr("s_inlinestuff_15", p0=filename, p1=host))
     link = (await webuploader(chat_id, msg_id, host)).strip().replace("\n", "")
-    await e.edit(f"Uploaded `{filename}` on {host}.", buttons=Button.url("View", link))
+    await e.edit(tr("s_inlinestuff_16", p0=filename, p1=host), buttons=Button.url(tr("s_inlinestuff_17"), link))
 
 
 @in_pattern("repo", owner=True)
 async def repo(e):
     res = [
         await e.builder.article(
-            title="HaikX Userbot",
-            description="Userbot | Telethon",
+            title=tr("s_inlinestuff_18"),
+            description=tr("s_inlinestuff_19"),
             thumb=wb(ultpic, 0, "image/jpeg", []),
-            text="• **HAIKX USERBOT** •",
+            text=tr("s_inlinestuff_20"),
             buttons=SUP_BUTTONS,
         ),
     ]
-    await e.answer(res, switch_pm="HaikX Repo.", switch_pm_param="start")
+    await e.answer(res, switch_pm=tr("s_inlinestuff_21"), switch_pm_param="start")
 
 
 @in_pattern("go", owner=True)
@@ -169,7 +170,7 @@ async def gsearch(q_event):
         match = q_event.text.split(maxsplit=1)[1]
     except IndexError:
         return await q_event.answer(
-            [], switch_pm="Google Search. Enter a query!", switch_pm_param="start"
+            [], switch_pm=tr("s_inlinestuff_22"), switch_pm_param="start"
         )
     searcher = []
     gresults = await google_search(match)
@@ -183,18 +184,18 @@ async def gsearch(q_event):
                     title=title,
                     description=desc,
                     thumb=wb(gugirl, 0, "image/jpeg", []),
-                    text=f"**Google Search**\n\n**• Title •**\n`{title}`\n\n**• Description •**\n`{desc}`",
+                    text=tr("s_inlinestuff_23", p0=title, p1=desc),
                     link_preview=False,
                     buttons=[
-                        [Button.url("Link", url=f"{link}")],
+                        [Button.url(tr("s_inlinestuff_24"), url=f"{link}")],
                         [
                             Button.switch_inline(
-                                "Search Again",
+                                tr("s_inlinestuff_25"),
                                 query="go ",
                                 same_peer=True,
                             ),
                             Button.switch_inline(
-                                "Share",
+                                tr("s_inlinestuff_26"),
                                 query=f"go {match}",
                                 same_peer=False,
                             ),
@@ -204,7 +205,7 @@ async def gsearch(q_event):
             )
         except IndexError:
             break
-    await q_event.answer(searcher, switch_pm="Google Search.", switch_pm_param="start")
+    await q_event.answer(searcher, switch_pm=tr("s_inlinestuff_27"), switch_pm_param="start")
 
 
 @in_pattern("mods", owner=True)
@@ -213,7 +214,7 @@ async def _(e):
         quer = e.text.split(" ", maxsplit=1)[1]
     except IndexError:
         return await e.answer(
-            [], switch_pm="Mod Apps Search. Enter app name!", switch_pm_param="start"
+            [], switch_pm=tr("s_inlinestuff_28"), switch_pm_param="start"
         )
     start = 0 * 3 + 1
     api_key, engine_id = kvdb.get_key("GOOGLE_API_KEY"), kvdb.get_key("GOOGLE_CSE_ID")
@@ -239,7 +240,7 @@ async def _(e):
                     [Button.url("Dᴏᴡɴʟᴏᴀᴅ", url=f"{link}")],
                     [
                         Button.switch_inline(
-                            "Mᴏʀᴇ Mᴏᴅs",
+                            tr("s_inlinestuff_29"),
                             query="mods ",
                             same_peer=True,
                         ),
@@ -252,7 +253,7 @@ async def _(e):
                 ],
             ),
         )
-    await e.answer(modss, switch_pm="Search Mod Applications.", switch_pm_param="start")
+    await e.answer(modss, switch_pm=tr("s_inlinestuff_30"), switch_pm_param="start")
 
 
 APP_CACHE = {}
@@ -276,7 +277,7 @@ async def _(e):
         )
     try:
         return await e.answer(
-            APP_CACHE[f], switch_pm="Application Searcher.", switch_pm_param="start"
+            APP_CACHE[f], switch_pm=tr("s_inlinestuff_31"), switch_pm_param="start"
         )
     except KeyError:
         pass
@@ -288,7 +289,7 @@ async def _(e):
         name = z["title"]
         desc = unescape(z["summary"])[:300].replace("<br>", "\n") + "..."
         dev = z["developer"]["devId"]
-        text = f"**• App Name •** [{name}]({url})\n"
+        text = tr("s_inlinestuff_56", p0=name, p1=url)
         text += f"**• Developer •** `{dev}`\n"
         text += f"**• Description •**\n`{desc}`"
         foles.append(
@@ -299,10 +300,10 @@ async def _(e):
                 text=text,
                 link_preview=True,
                 buttons=[
-                    [Button.url("Link", url=url)],
+                    [Button.url(tr("s_inlinestuff_24"), url=url)],
                     [
                         Button.switch_inline(
-                            "More Apps",
+                            tr("s_inlinestuff_32"),
                             query="app ",
                             same_peer=True,
                         ),
@@ -320,7 +321,7 @@ async def _(e):
         RECENTS[e.sender_id].append(f)
     else:
         RECENTS.update({e.sender_id: [f]})
-    await e.answer(foles, switch_pm="Application Searcher.", switch_pm_param="start")
+    await e.answer(foles, switch_pm=tr("s_inlinestuff_31"), switch_pm_param="start")
 
 
 PISTON_URI = "https://emkc.org/api/v2/piston/"
@@ -334,12 +335,12 @@ async def piston_run(event):
         code = event.text.split(maxsplit=2)[2]
     except IndexError:
         result = await event.builder.article(
-            title="Bad Query",
-            description="Usage: [Language] [code]",
+            title=tr("s_inlinestuff_33"),
+            description=tr("s_inlinestuff_34"),
             thumb=wb(
                 "https://graph.org/file/e33c57fc5f1044547e4d8.jpg", 0, "image/jpeg", []
             ),
-            text=f'**Inline Usage**\n\n`@{asst.me.username} run python print("hello world")`\n\n[Language List](https://github.com/Ho3einX/HaikX/tree/main/documentation)',
+            text=tr("s_inlinestuff_35", p0=asst.me.username),
         )
         return await event.answer([result])
     if not PISTON_LANGS:
@@ -349,12 +350,12 @@ async def piston_run(event):
         version = PISTON_LANGS[lang]["version"]
     else:
         result = await event.builder.article(
-            title="Unsupported Language",
-            description="Usage: [Language] [code]",
+            title=tr("s_inlinestuff_36"),
+            description=tr("s_inlinestuff_34"),
             thumb=wb(
                 "https://graph.org/file/e33c57fc5f1044547e4d8.jpg", 0, "image/jpeg", []
             ),
-            text=f'**Inline Usage**\n\n`@{asst.me.username} run python print("hello world")`\n\n[Language List](https://github.com/Ho3einX/HaikX/tree/main/documentation)',
+            text=tr("s_inlinestuff_35", p0=asst.me.username),
         )
         return await event.answer([result])
     output = await async_searcher(
@@ -372,15 +373,15 @@ async def piston_run(event):
     if len(output) > 3000:
         output = f"{output[:3000]}..."
     result = await event.builder.article(
-        title="Result",
+        title=tr("s_inlinestuff_37"),
         description=output,
-        text=f"• **Language:**\n`{lang}`\n\n• **Code:**\n`{code}`\n\n• **Result:**\n`{output}`",
+        text=tr("s_inlinestuff_38", p0=lang, p1=code, p2=output),
         thumb=wb(
             "https://graph.org/file/871ee4a481f58117dccc4.jpg", 0, "image/jpeg", []
         ),
-        buttons=Button.switch_inline("Fork", query=event.text, same_peer=True),
+        buttons=Button.switch_inline(tr("s_inlinestuff_39"), query=event.text, same_peer=True),
     )
-    await event.answer([result], switch_pm="• Piston •", switch_pm_param="start")
+    await event.answer([result], switch_pm=tr("s_inlinestuff_40"), switch_pm_param="start")
 
 
 FDROID_ = {}
@@ -392,11 +393,11 @@ async def do_magic(event):
         match = event.text.split(" ", maxsplit=1)[1].lower()
     except IndexError:
         return await event.answer(
-            [], switch_pm="Enter Query to Search", switch_pm_param="start"
+            [], switch_pm=tr("s_inlinestuff_41"), switch_pm_param="start"
         )
     if FDROID_.get(match):
         return await event.answer(
-            FDROID_[match], switch_pm=f"• Results for {match}", switch_pm_param="start"
+            FDROID_[match], switch_pm=tr("s_inlinestuff_42", p0=match), switch_pm_param="start"
         )
     link = "https://search.f-droid.org/?q=" + match.replace(" ", "+")
     content = await async_searcher(link, re_content=True)
@@ -423,23 +424,15 @@ async def do_magic(event):
                 include_media=True,
                 buttons=[
                     Button.inline(
-                        "• Download •", "fd" + dat["href"].split("packages/")[-1]
+                        tr("s_inlinestuff_43"), "fd" + dat["href"].split("packages/")[-1]
                     ),
-                    Button.switch_inline("• Share •", query=event.text),
+                    Button.switch_inline(tr("s_inlinestuff_44"), query=event.text),
                 ],
             )
         )
-    msg = f"Showing {len(ress)} Results!" if ress else "No Results Found"
+    msg = tr("s_inlinestuff_57", p0=len(ress)) if ress else tr("s_inlinestuff_58")
     FDROID_.update({match: ress})
     await event.answer(ress, switch_pm=msg, switch_pm_param="start")
-
-
-# Thanks to OpenSource
-_bearer_collected = [
-    "AAAAAAAAAAAAAAAAAAAAALIKKgEAAAAA1DRuS%2BI7ZRKiagD6KHYmreaXomo%3DP5Vaje4UTtEkODg0fX7nCh5laSrchhtLxeyEqxXpv0w9ZKspLD",
-    "AAAAAAAAAAAAAAAAAAAAAL5iUAEAAAAAmo6FYRjqdKlI3cNziIm%2BHUQB9Xs%3DS31pj0mxARMTOk2g9dvQ1yP9wknvY4FPBPUlE00smJcncw4dPR",
-    "AAAAAAAAAAAAAAAAAAAAAN6sVgEAAAAAMMjMMWrwgGyv7YQOWN%2FSAsO5SGM%3Dg8MG9Jq93Rlllaok6eht7HvRCruN4Vpzp4NaVsZaaHHWSTzKI8",
-]
 
 
 @in_pattern("twitter", owner=True)
@@ -448,17 +441,22 @@ async def twitter_search(event):
         match = event.text.split(maxsplit=1)[1].lower()
     except IndexError:
         return await event.answer(
-            [], switch_pm="Enter Query to Search", switch_pm_param="start"
+            [], switch_pm=tr("s_inlinestuff_41"), switch_pm_param="start"
         )
     try:
         return await event.answer(
             _runtime_cache["twitter"][match],
-            switch_pm="• Twitter Search •",
+            switch_pm=tr("s_inlinestuff_45"),
             switch_pm_param="start",
         )
     except KeyError:
         pass
-    headers = {"Authorization": f"bearer {choice(_bearer_collected)}"}
+    token = get_settings().twitter_bearer_token
+    if not token:
+        return await event.answer(
+            [], switch_pm=tr("s_inlinestuff_twitter_token"), switch_pm_param="start"
+        )
+    headers = {"Authorization": f"Bearer {token}"}
     res = await async_searcher(
         f"https://api.twitter.com/1.1/users/search.json?q={match}",
         headers=headers,
@@ -474,9 +472,9 @@ async def twitter_search(event):
             text = f"• **Name :** `{user['name']}`\n"
         text += f"• **Description :** `{user['description']}`\n"
         text += f"• **Username :** `@{user['screen_name']}`\n"
-        text += f"• **Followers :** `{user['followers_count']}`    • **Following :** `{user['friends_count']}`\n"
+        text += tr("s_inlinestuff_59", p0=user['followers_count'], p1=user['friends_count'])
         pro_ = "https://twitter.com/" + user["screen_name"]
-        text += f"• **Link :** [Click Here]({pro_})\n_"
+        text += tr("s_inlinestuff_60", p0=pro_)
         reso.append(
             await event.builder.article(
                 title=user["name"],
@@ -486,7 +484,7 @@ async def twitter_search(event):
                 thumb=thumb,
             )
         )
-    swi_ = f"🐦 Showing {len(reso)} Results!" if reso else "No User Found :("
+    swi_ = tr("s_inlinestuff_61", p0=len(reso)) if reso else tr("s_inlinestuff_62")
     await event.answer(reso, switch_pm=swi_, switch_pm_param="start")
     if _runtime_cache.get("twitter"):
         _runtime_cache["twitter"].update({match: reso})
@@ -503,16 +501,16 @@ async def savn_s(event):
         query = event.text.split(maxsplit=1)[1].lower()
     except IndexError:
         return await event.answer(
-            [], switch_pm="Enter Query to search 🔍", switch_pm_param="start"
+            [], switch_pm=tr("s_inlinestuff_46"), switch_pm_param="start"
         )
     if query in _savn_cache:
         return await event.answer(
             _savn_cache[query],
-            switch_pm=f"Showing Results for {query}",
+            switch_pm=tr("s_inlinestuff_47", p0=query),
             switch_pm_param="start",
         )
     results = await saavn_search(query)
-    swi = "🎵 Saavn Search" if results else "No Results Found!"
+    swi = tr("s_inlinestuff_63") if results else tr("s_inlinestuff_64")
     res = []
     for song in results:
         thumb = wb(song["image"], 0, "image/jpeg", [])
@@ -520,7 +518,7 @@ async def savn_s(event):
         text += f"\n• **Year :** {song['year']}"
         text += f"\n• **Lang :** {song['language']}"
         text += f"\n• **Artist :** {song['artists']}"
-        text += f"\n• **Release Date :** {song['release_date']}"
+        text += tr("s_inlinestuff_65", p0=song['release_date'])
         res.append(
             await event.builder.article(
                 title=song["title"],
@@ -529,7 +527,7 @@ async def savn_s(event):
                 text=text,
                 include_media=True,
                 buttons=Button.switch_inline(
-                    "Search Again 🔍", query="saavn", same_peer=True
+                    tr("s_inlinestuff_48"), query="saavn", same_peer=True
                 ),
                 thumb=thumb,
                 content=wb(
@@ -555,17 +553,17 @@ async def inline_tl(ult):
     try:
         match = ult.text.split(maxsplit=1)[1]
     except IndexError:
-        text = f"**Telegram TlObjects Searcher.**\n__(Don't use if you don't know what it is!)__\n\n• Example Usage\n`@{asst.me.username} tl GetFullUserRequest`"
+        text = tr("s_inlinestuff_66", p0=asst.me.username)
         return await ult.answer(
             [
                 await ult.builder.article(
-                    title="How to Use?",
-                    description="Tl Searcher by HaikX",
+                    title=tr("s_inlinestuff_49"),
+                    description=tr("s_inlinestuff_50"),
                     url="https://github.com/Ho3einX/HaikX",
                     text=text,
                 )
             ],
-            switch_pm="Tl Search 🔍",
+            switch_pm=tr("s_inlinestuff_51"),
             switch_pm_param="start",
         )
     res = []
@@ -574,7 +572,7 @@ async def inline_tl(ult):
             tyyp = "Function" if "tl.functions." in str(key) else "Type"
             text = f"**Name:** `{key.__name__}`\n"
             text += f"**Category:** `{tyyp}`\n"
-            text += f"\n`from {key.__module__} import {key.__name__}`\n\n"
+            text += tr("s_inlinestuff_67", p0=key.__module__, p1=key.__name__)
             if args := str(inspect.signature(key))[1:][:-1]:
                 text += "**Parameter:**\n"
                 for para in args.split(","):
@@ -588,22 +586,22 @@ async def inline_tl(ult):
                     text=text[:4000],
                 )
             )
-    mo = f"Showing {len(res)} results!" if res else f"No Results for {match}!"
+    mo = tr("s_inlinestuff_68", p0=len(res)) if res else tr("s_inlinestuff_69", p0=match)
     await ult.answer(res[:50], switch_pm=mo, switch_pm_param="start")
 
 
 InlinePlugin.update(
     {
-        "Pʟᴀʏ Sᴛᴏʀᴇ Aᴘᴘs": "app telegram",
-        "Mᴏᴅᴅᴇᴅ Aᴘᴘs": "mods minecraft",
-        "Sᴇᴀʀᴄʜ Oɴ Gᴏᴏɢʟᴇ": "go HaikX",
-        "WʜɪSᴘᴇʀ": "wspr @username Hello🎉",
-        "YᴏᴜTᴜʙᴇ Dᴏᴡɴʟᴏᴀᴅᴇʀ": "yt Ed Sheeran Perfect",
-        "Piston Eval": "run javascript console.log('Hello HaikX')",
-        "OʀᴀɴɢᴇFᴏx🦊": "ofox beryllium",
-        "Tᴡɪᴛᴛᴇʀ Usᴇʀ": "twitter haikx",
-        "Fᴅʀᴏɪᴅ Sᴇᴀʀᴄʜ": "fdroid telegram",
-        "Sᴀᴀᴠɴ sᴇᴀʀᴄʜ": "saavn",
-        "Tʟ Sᴇᴀʀᴄʜ": "tl",
+        tr("inline_plugin_play"): "app telegram",
+        tr("inline_plugin_mods"): "mods minecraft",
+        tr("inline_plugin_google"): "go HaikX",
+        tr("inline_plugin_whisper"): "wspr @username Hello🎉",
+        tr("inline_plugin_youtube"): "yt Ed Sheeran Perfect",
+        tr("inline_plugin_piston"): "run javascript console.log('Hello HaikX')",
+        tr("inline_plugin_ofox"): "ofox beryllium",
+        tr("inline_plugin_twitter"): "twitter haikx",
+        tr("inline_plugin_fdroid"): "fdroid telegram",
+        tr("inline_plugin_saavn"): "saavn",
+        tr("inline_plugin_tl"): "tl",
     }
 )

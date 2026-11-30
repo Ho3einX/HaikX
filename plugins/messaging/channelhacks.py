@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from .. import get_help
 
 __doc__ = get_help("help_channelhacks")
@@ -38,7 +39,7 @@ async def autopost_func(e):
                 ERROR[str(ex)]
             except KeyError:
                 ERROR.update({str(ex): ex})
-                Error = f"**Error on AUTOPOST**\n\n`{ex}`"
+                Error = tr("s_channelhacks_11", p0=ex)
                 await asst.send_message(kvdb.get_key("LOG_CHANNEL"), Error)
 
 
@@ -76,7 +77,7 @@ async def _(e):
             await e.client.send_message(int(d), msg)
         except BaseException as er:
             LOGS.exception(er)
-    await z.edit("Done")
+    await z.edit(tr("s_channelhacks_1"))
 
 
 @haikx_cmd(pattern="asource (.*)")
@@ -118,7 +119,7 @@ async def dd(event):
         SourceM.remove(y)
         await eor(x, get_string("cha_5"), time=5)
     else:
-        await eor(x, "Source channel is already removed from database. ", time=3)
+        await eor(x, tr("s_channelhacks_2"), time=3)
 
 
 @haikx_cmd(pattern="listsource")
@@ -126,7 +127,7 @@ async def list_all(event):
     x = await event.eor(get_string("com_1"))
     num = SourceM.count()
     if not num:
-        return await eor(x, "No chats were added.", time=5)
+        return await eor(x, tr("s_channelhacks_3"), time=5)
     msg = get_string("cha_8")
     channels = SourceM.get()
     for channel in channels:
@@ -136,13 +137,13 @@ async def list_all(event):
         except BaseException:
             name = ""
         msg += f"\n=> **{name}** [`{channel}`]"
-    msg += f"\nTotal {num} channels."
+    msg += tr("s_channelhacks_12", p0=num)
     if len(msg) > 4096:
         MSG = msg.replace("*", "").replace("`", "")
         with io.BytesIO(str.encode(MSG)) as out_file:
             out_file.name = "channels.txt"
             await event.reply(
-                "Channels in database",
+                tr("s_channelhacks_4"),
                 file=out_file,
                 force_document=True,
                 allow_cache=False,
@@ -164,9 +165,9 @@ async def destination(e):
         y = e.chat_id
     if not DestiM.contains(y):
         DestiM.add(y)
-        await e.eor("Destination added succesfully")
+        await e.eor(tr("s_channelhacks_9"))
     else:
-        await e.eor("Destination channel already added")
+        await e.eor(tr("s_channelhacks_10"))
 
 
 @haikx_cmd(pattern="ddest( (.*)|$)")
@@ -176,7 +177,7 @@ async def dd(event):
     if chat_id == "all":
         await x.edit(get_string("bd_8"))
         kvdb.del_key("CH_DESTINATION")
-        await x.edit("Destinations database cleared.")
+        await x.edit(tr("s_channelhacks_5"))
         return
     if chat_id:
         try:
@@ -188,9 +189,9 @@ async def dd(event):
         y = event.chat_id
     if DestiM.contains(y):
         DestiM.remove(y)
-        await eor(x, "Destination removed from database")
+        await eor(x, tr("s_channelhacks_6"))
     else:
-        await eor(x, "Destination channel is already removed from database. ", time=5)
+        await eor(x, tr("s_channelhacks_7"), time=5)
 
 
 @haikx_cmd(pattern="listdest")
@@ -200,7 +201,7 @@ async def list_all(event):
     channels = DestiM.get()
     num = len(channels)
     if not num:
-        return await eor(x, "No chats were added.", time=5)
+        return await eor(x, tr("s_channelhacks_3"), time=5)
     msg = get_string("cha_7")
     for channel in channels:
         name = ""
@@ -209,7 +210,7 @@ async def list_all(event):
         except BaseException:
             name = ""
         msg += f"\n=> **{name}** [`{channel}`]"
-    msg += f"\nTotal {num} channels."
+    msg += tr("s_channelhacks_12", p0=num)
     if len(msg) > 4096:
         MSG = msg.replace("*", "").replace("`", "")
         with io.BytesIO(str.encode(MSG)) as out_file:
@@ -219,7 +220,7 @@ async def list_all(event):
                 out_file,
                 force_document=True,
                 allow_cache=False,
-                caption="Destination channels in database",
+                caption=tr("s_channelhacks_8"),
                 reply_to=event,
             )
             await x.delete()

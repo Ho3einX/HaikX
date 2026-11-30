@@ -1,20 +1,9 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import get_help
 
-• `{i}meaning <word>`
-    Get the meaning of the word.
-
-• `{i}synonym <word>`
-    Get all synonyms.
-
-• `{i}antonym <word>`
-    Get all antonyms.
-
-• `{i}ud <word>`
-    Fetch word defenition from urbandictionary.
-"""
+__doc__ = get_help("words")
+from haikx.localization import tr
 import io
 
 from haikx.utilities.misc import get_synonyms_or_antonyms
@@ -53,7 +42,7 @@ async def mean(event):
             await event.reply(
                 file=fle,
                 force_document=True,
-                caption=f"Meanings of {wrd}",
+                caption=tr("s_words_1", p0=wrd),
             )
             await event.delete()
     else:
@@ -68,7 +57,7 @@ async def mean(event):
     try:
         wrd = event.text.split(maxsplit=1)[1]
     except IndexError:
-        return await event.eor("Give Something to search..")
+        return await event.eor(tr("s_words_2"))
     try:
         ok = await get_synonyms_or_antonyms(wrd, task)
         x = get_string("wrd_2" if task == "synonyms" else "wrd_3").format(wrd)

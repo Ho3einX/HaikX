@@ -1,11 +1,8 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import get_help
 
-•`{i}glitch <reply to media>`
-    gives a glitchy gif.
-"""
+__doc__ = get_help("glitch")
 import os
 
 from .. import bash, get_string, mediainfo, haikx_cmd

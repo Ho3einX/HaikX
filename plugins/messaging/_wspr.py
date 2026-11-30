@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 import re
 
 from telethon import Button
@@ -48,34 +49,34 @@ async def _(e):
             raise ValueError("Invalid Username.")
     except IndexError:
         sur = await e.builder.article(
-            title="Give Username",
-            description="You Didn't Type Username or id.",
-            text="You Didn't Type Username or id.",
+            title=tr("s_wspr_1"),
+            description=tr("s_wspr_2"),
+            text=tr("s_wspr_2"),
         )
         return await e.answer([sur])
     except ValueError as er:
         LOGS.exception(er)
         sur = await e.builder.article(
-            title="User Not Found",
-            description="Make sure username or id is correct.",
-            text="Make sure username or id is correct.",
+            title=tr("s_wspr_3"),
+            description=tr("s_wspr_4"),
+            text=tr("s_wspr_4"),
         )
         return await e.answer([sur])
     try:
         desc = zzz[2]
     except IndexError:
         sur = await e.builder.article(
-            title="Type ur msg", text="You Didn't Type Your Msg"
+            title=tr("s_wspr_5"), text=tr("s_wspr_6")
         )
         return await e.answer([sur])
     button = [
         [
-            Button.inline("Secret Msg", data=f"dd_{e.id}"),
-            Button.inline("Delete Msg", data=f"del_{e.id}"),
+            Button.inline(tr("s_wspr_7"), data=f"dd_{e.id}"),
+            Button.inline(tr("s_wspr_8"), data=f"del_{e.id}"),
         ],
         [
             Button.switch_inline(
-                "New", query=f"wspr {logi.username or logi.id}", same_peer=True
+                tr("s_wspr_9"), query=f"wspr {logi.username or logi.id}", same_peer=True
             )
         ],
     ]
@@ -93,7 +94,7 @@ async def _(e):
 @in_pattern("msg", owner=True)
 async def _(e):
     zzz = e.text.split(maxsplit=1)
-    desc = "Touch me"
+    desc = tr("s_wspr_13")
     try:
         query = zzz[1]
         if query.isdigit():
@@ -107,13 +108,13 @@ async def _(e):
         elif isinstance(x, types.UserStatusOffline):
             status = "Offline"
         elif isinstance(x, types.UserStatusRecently):
-            status = "Last Seen Recently"
+            status = tr("s_wspr_14")
         elif isinstance(x, types.UserStatusLastMonth):
-            status = "Last seen months ago"
+            status = tr("s_wspr_15")
         elif isinstance(x, types.UserStatusLastWeek):
-            status = "Last seen weeks ago"
+            status = tr("s_wspr_16")
         else:
-            status = "Can't Tell"
+            status = tr("s_wspr_17")
         text = f"**Name:**    `{user.first_name}`\n"
         text += f"**Id:**    `{user.id}`\n"
         if user.username:
@@ -125,9 +126,9 @@ async def _(e):
         text += f"**Status:**    `{status}`\n"
         text += f"**About:**    `{logi.full_user.about}`"
         button = [
-            Button.url("Private", url=url),
+            Button.url(tr("s_wspr_10"), url=url),
             Button.switch_inline(
-                "Secret msg",
+                tr("s_wspr_11"),
                 query=f"wspr {query} Hello 👋",
                 same_peer=True,
             ),
@@ -140,9 +141,9 @@ async def _(e):
         )
     except IndexError:
         sur = e.builder.article(
-            title="Give Username",
-            description="You Didn't Type Username or id.",
-            text="You Didn't Type Username or id.",
+            title=tr("s_wspr_1"),
+            description=tr("s_wspr_2"),
+            text=tr("s_wspr_2"),
         )
     except BaseException as er:
         LOGS.exception(er)
@@ -166,7 +167,7 @@ async def _(e):
         if e.sender_id in buddhhu[ids]:
             await e.answer(buddhhu[ids][-1], alert=True)
         else:
-            await e.answer("Not For You", alert=True)
+            await e.answer(tr("s_wspr_12"), alert=True)
     else:
         await e.answer(get_string("wspr_2"), alert=True)
 

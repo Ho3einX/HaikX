@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 from .. import get_help
 
 __doc__ = get_help("help_chats")
@@ -48,12 +49,12 @@ async def _(e):
     else:
         chat = await e.get_chat()
     if hasattr(chat, "username") and chat.username:
-        return await e.eor(f"Username: @{chat.username}")
+        return await e.eor(tr("s_chats_1", p0=chat.username))
     request, usage, title, link = None, None, None, None
     if match:
         split = match.split(maxsplit=1)
         request = split[0] in ["r", "request"]
-        title = "Created by HaikX"
+        title = tr("s_chats_10")
         if len(split) > 1:
             match = split[1]
             spli = match.split(maxsplit=1)
@@ -92,8 +93,8 @@ async def _(e):
         if Inv and not Inv.revoked:
             link = Inv.link
     if link:
-        return await e.eor(f"Link:- {link}")
-    await e.eor("`Failed to getlink!\nSeems like link is inaccessible to you...`")
+        return await e.eor(tr("s_chats_2", p0=link))
+    await e.eor(tr("s_chats_3"))
 
 
 @haikx_cmd(
@@ -165,7 +166,7 @@ async def _(e):
 )
 async def _(ult):
     if not ult.is_reply:
-        return await ult.eor("`Reply to a Media..`", time=5)
+        return await ult.eor(tr("s_chats_4"), time=5)
     match = ult.pattern_match.group(1).strip()
     if not ult.client._bot and match:
         try:
@@ -180,7 +181,7 @@ async def _(ult):
     elif reply.document and reply.document.thumbs:
         replfile = await reply.download_media(thumb=-1)
     else:
-        return await ult.eor("Reply to a Photo or Video..")
+        return await ult.eor(tr("s_chats_5"))
     mediain = mediainfo(reply.media)
     if "animated" in mediain:
         replfile = await con.convert(replfile, convert_to="mp4")
@@ -193,9 +194,9 @@ async def _(ult):
         if "pic" not in mediain:
             file = types.InputChatUploadedPhoto(video=file)
         await ult.client(EditPhotoRequest(chat, file))
-        await ult.eor("`Group Photo has Successfully Changed !`", time=5)
+        await ult.eor(tr("s_chats_6"), time=5)
     except Exception as ex:
-        await ult.eor(f"Error occured.\n`{str(ex)}`", time=5)
+        await ult.eor(tr("s_chats_7", p0=str(ex)), time=5)
     os.remove(replfile)
 
 
@@ -209,7 +210,7 @@ async def _(ult):
         chat = match
     try:
         await ult.client(EditPhotoRequest(chat, types.InputChatPhotoEmpty()))
-        text = "`Removed Chat Photo..`"
+        text = tr("s_chats_11")
     except Exception as E:
         text = str(E)
     return await ult.eor(text, time=5)
@@ -217,7 +218,7 @@ async def _(ult):
 
 @haikx_cmd(pattern="unbanall$", manager=True, admins_only=True, require="ban_users")
 async def _(event):
-    xx = await event.eor("Searching Participant Lists.")
+    xx = await event.eor(tr("s_chats_8"))
     p = 0
     title = (await event.get_chat()).title
     async for i in event.client.iter_participants(
@@ -232,7 +233,7 @@ async def _(event):
             pass
         except BaseException as er:
             LOGS.exception(er)
-    await xx.eor(f"{title}: {p} unbanned", time=5)
+    await xx.eor(tr("s_chats_9", p0=title, p1=p), time=5)
 
 
 @haikx_cmd(
@@ -329,16 +330,16 @@ async def _(event):
             else:
                 n += 1
     if input_str:
-        required_string = f"**>> Kicked** `{c} / {p}` **users**\n\n"
+        required_string = tr("s_chats_12", p0=c, p1=p)
     else:
-        required_string = f"**>> Total** `{p}` **users**\n\n"
-    required_string += f"  `{HNDLR}rmusers deleted`  **••**  `{d}`\n"
-    required_string += f"  `{HNDLR}rmusers empty`  **••**  `{y}`\n"
-    required_string += f"  `{HNDLR}rmusers month`  **••**  `{m}`\n"
-    required_string += f"  `{HNDLR}rmusers week`  **••**  `{w}`\n"
-    required_string += f"  `{HNDLR}rmusers offline`  **••**  `{o}`\n"
-    required_string += f"  `{HNDLR}rmusers online`  **••**  `{q}`\n"
-    required_string += f"  `{HNDLR}rmusers recently`  **••**  `{r}`\n"
-    required_string += f"  `{HNDLR}rmusers bot`  **••**  `{b}`\n"
-    required_string += f"  `{HNDLR}rmusers none`  **••**  `{n}`"
+        required_string = tr("s_chats_13", p0=p)
+    required_string += tr("s_chats_14", p0=HNDLR, p1=d)
+    required_string += tr("s_chats_15", p0=HNDLR, p1=y)
+    required_string += tr("s_chats_16", p0=HNDLR, p1=m)
+    required_string += tr("s_chats_17", p0=HNDLR, p1=w)
+    required_string += tr("s_chats_18", p0=HNDLR, p1=o)
+    required_string += tr("s_chats_19", p0=HNDLR, p1=q)
+    required_string += tr("s_chats_20", p0=HNDLR, p1=r)
+    required_string += tr("s_chats_21", p0=HNDLR, p1=b)
+    required_string += tr("s_chats_22", p0=HNDLR, p1=n)
     await xx.eor(required_string)

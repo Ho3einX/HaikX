@@ -1,22 +1,10 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import get_help
 
-• `{i}tw <tweet text>`
-    Tweet the text.
+__doc__ = get_help("twitter")
 
-• `{i}twr <tweet id/link>`
-    Get tweet details with reply/quote/comment count.
-
-• `{i}twuser <username>`
-    Get user details of the Twitter account.
-
-• `{i}twl <tweet link>`
-    Upload the tweet media to telegram.
-
-"""
-
+from haikx.localization import tr
 import asyncio
 import os
 
@@ -70,15 +58,15 @@ async def tweet_cmd(event):
     """Post a tweet"""
     text = event.pattern_match.group(1).strip()
     if not text:
-        return await event.eor("🚫 `Give some text to tweet!`")
+        return await event.eor(tr("s_twitter_6"))
 
-    msg = await event.eor("🕊 `Tweeting...`")
+    msg = await event.eor(tr("s_twitter_7"))
     try:
         client = await get_client()
         tweet = await client.create_tweet(text=text)
-        await msg.edit(f"✨ **Successfully Posted!**\n\n🔗 https://x.com/{tweet.user.screen_name}/status/{tweet.id}")
+        await msg.edit(tr("s_twitter_1", p0=tweet.user.screen_name, p1=tweet.id))
     except Exception as e:
-        await msg.edit(f"❌ **Error:**\n`{str(e)}`")
+        await msg.edit(tr("s_twitter_2", p0=str(e)))
 
 
 @haikx_cmd(pattern="twdetail( (.*)|$)")
@@ -86,9 +74,9 @@ async def twitter_details(event):
     """Get tweet details"""
     match = event.pattern_match.group(1).strip()
     if not match:
-        return await event.eor("🚫 `Give tweet ID/link to get details!`")
+        return await event.eor(tr("s_twitter_8"))
 
-    msg = await event.eor("🔍 `Getting tweet details...`")
+    msg = await event.eor(tr("s_twitter_9"))
     try:
         client = await get_client()
         from urllib.parse import urlparse
@@ -99,7 +87,7 @@ async def twitter_details(event):
             tweet_id = match
 
         tweet = await client.get_tweet_by_id(tweet_id)
-        text = "🐦 **Tweet Details**\n\n"
+        text = tr("s_twitter_14")
         text += f"📝 **Content:** `{tweet.text}`\n\n"
         if hasattr(tweet, "metrics"):
             text += f"❤️ **Likes:** `{tweet.metrics.likes}`\n"
@@ -109,7 +97,7 @@ async def twitter_details(event):
         
         await msg.edit(text)
     except Exception as e:
-        await msg.edit(f"❌ **Error:**\n`{str(e)}`")
+        await msg.edit(tr("s_twitter_2", p0=str(e)))
 
 
 @haikx_cmd(pattern="twuser( (.*)|$)")
@@ -117,19 +105,19 @@ async def twitter_user(event):
     """Get user details"""
     match = event.pattern_match.group(1).strip()
     if not match:
-        return await event.eor("🚫 `Give username to get details!`")
+        return await event.eor(tr("s_twitter_10"))
 
-    msg = await event.eor("🔍 `Getting user details...`")
+    msg = await event.eor(tr("s_twitter_11"))
     try:
         client = await get_client()
         user = await client.get_user_by_screen_name(match)
-        text = "👤 **Twitter User Details**\n\n"
+        text = tr("s_twitter_15")
         text += f"📛 **Name:** `{user.name}`\n"
         text += f"🔖 **Username:** `@{user.screen_name}`\n"
         text += f"📝 **Bio:** `{user.description}`\n\n"
         text += f"👥 **Followers:** `{user.followers_count}`\n"
         text += f"👣 **Following:** `{user.following_count}`\n"
-        text += f"🐦 **Total Tweets:** `{user.statuses_count}`\n"
+        text += tr("s_twitter_16", p0=user.statuses_count)
         text += f"📍 **Location:** `{user.location or 'Not Set'}`\n"
         text += f"✅ **Verified:** `{user.verified}`\n"
         
@@ -146,7 +134,7 @@ async def twitter_user(event):
             await msg.edit(text)
             
     except Exception as e:
-        await msg.edit(f"❌ **Error:**\n`{str(e)}`")
+        await msg.edit(tr("s_twitter_2", p0=str(e)))
 
 
 @haikx_cmd(pattern="twl( (.*)|$)")
@@ -154,9 +142,9 @@ async def twitter_media(event):
     """Download tweet media"""
     match = event.pattern_match.group(1).strip()
     if not match:
-        return await event.eor("🚫 `Give tweet link to download media!`")
+        return await event.eor(tr("s_twitter_12"))
 
-    msg = await event.eor("📥 `Downloading media...`")
+    msg = await event.eor(tr("s_twitter_13"))
     try:
         client = await get_client()
         if "twitter.com" in match or "x.com" in match:
@@ -167,10 +155,10 @@ async def twitter_media(event):
         tweet = await client.get_tweet_by_id(tweet_id)
         
         if not hasattr(tweet, "media"):
-            return await msg.edit("😕 `No media found in tweet!`")
+            return await msg.edit(tr("s_twitter_3"))
 
         # Prepare caption with tweet text
-        caption = f"🐦 **Tweet by @{tweet.user.screen_name}**\n\n"
+        caption = tr("s_twitter_17", p0=tweet.user.screen_name)
         caption += f"{tweet.text}\n\n"
         if hasattr(tweet, "metrics"):
             caption += f"❤️ `{tweet.metrics.likes}` 🔄 `{tweet.metrics.retweets}` 💬 `{tweet.metrics.replies}`"
@@ -195,9 +183,9 @@ async def twitter_media(event):
                         best_video = max(mp4_variants, key=lambda x: x["bitrate"])
                         video_caption = caption if media_count == 0 else ""  # Only add tweet text to first media
                         if video_caption:
-                            video_caption += f"\n🎥 Video Quality: {best_video['bitrate']/1000:.0f}kbps"
+                            video_caption += tr("s_twitter_18", p0=best_video['bitrate']/1000)
                         else:
-                            video_caption = f"🎥 Video Quality: {best_video['bitrate']/1000:.0f}kbps"
+                            video_caption = tr("s_twitter_19", p0=best_video['bitrate']/1000)
                             
                         await event.client.send_file(
                             event.chat_id,
@@ -207,9 +195,9 @@ async def twitter_media(event):
                         media_count += 1
 
         if media_count > 0:
-            await msg.edit(f"✅ Successfully downloaded {media_count} media items!")
+            await msg.edit(tr("s_twitter_4", p0=media_count))
             await msg.delete()
         else:
-            await msg.edit("😕 `No media could be downloaded!`")
+            await msg.edit(tr("s_twitter_5"))
     except Exception as e:
-        await msg.edit(f"❌ **Error:**\n`{str(e)}`")
+        await msg.edit(tr("s_twitter_2", p0=str(e)))

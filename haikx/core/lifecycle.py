@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 import asyncio
 import os
 import shutil
@@ -45,7 +46,7 @@ async def autoupdate_local_database():
                 int(_channel) if _channel.isdigit() else _channel,
                 message=_id,
                 file="database.json",
-                text="**Do not delete this file.**",
+                text=tr("s_lifecycle_1"),
             )
         except MessageNotModifiedError:
             return
@@ -59,12 +60,12 @@ async def autoupdate_local_database():
             or "me"
         )
         msg = await asst.send_message(
-            LOG_CHANNEL, "**Do not delete this file.**", file="database.json"
+            LOG_CHANNEL, tr("s_lifecycle_1"), file="database.json"
         )
         asst._cache["TGDB_URL"] = msg.message_link
         kvdb.set_key("TGDB_URL", msg.message_link)
     except Exception as ex:
-        LOGS.error(f"Error on autoupdate_local_database: {ex}")
+        LOGS.error(tr("s_lifecycle_8", p0=ex))
 
 
 def update_envs():
@@ -190,7 +191,7 @@ async def autobot():
     await asyncio.sleep(1)
     isdone = (await user_client.get_messages(bf, limit=1))[0].text
     if not isdone.startswith("Good."):
-        await user_client.send_message(bf, "My Assistant Bot")
+        await user_client.send_message(bf, tr("s_lifecycle_2"))
         await asyncio.sleep(1)
         isdone = (await user_client.get_messages(bf, limit=1))[0].text
         if not isdone.startswith("Good."):
@@ -248,14 +249,14 @@ async def autopilot():
             )
 
         if user_client._bot:
-            msg_ = "برای حالت ربات، مقدار LOG_CHANNEL لازم است."
+            msg_ = tr("s_lifecycle_7")
             LOGS.error(msg_)
             return await _save(msg_)
         LOGS.info("در حال ساخت گروه گزارش ...")
         try:
             r = await user_client(
                 CreateChannelRequest(
-                    title="گزارش‌های HaikX",
+                    title=tr("s_lifecycle_3"),
                     about="گروه گزارش‌های HaikX",
                     megagroup=True,
                 ),
@@ -353,7 +354,7 @@ async def customize():
             file, _ = await download_file(file, "profile.jpg")
             rem = True
         msg = await asst.send_message(
-            chat_id, "تنظیم خودکار ظاهر ربات دستیار در BotFather آغاز شد."
+            chat_id, tr("s_lifecycle_4")
         )
         await asyncio.sleep(1)
         await user_client.send_message("botfather", "/cancel")
@@ -382,7 +383,7 @@ async def customize():
         await asyncio.sleep(1)
         await user_client.send_message(
             "botfather",
-            f"ربات دستیار HaikX برای {sir}",
+            tr("s_lifecycle_5", p0=sir),
         )
         await asyncio.sleep(2)
         await msg.edit("تنظیم خودکار ظاهر ربات دستیار انجام شد.")
@@ -517,5 +518,5 @@ async def enable_inline(user_client, username):
     await asyncio.sleep(1)
     await user_client.send_message(bf, f"@{username}")
     await asyncio.sleep(1)
-    await user_client.send_message(bf, "Search")
+    await user_client.send_message(bf, tr("s_lifecycle_6"))
     await user_client.send_read_acknowledge(bf)

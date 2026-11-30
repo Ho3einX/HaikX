@@ -28,6 +28,9 @@ SECRET_FIELDS = frozenset(
         "vc_session",
         "heroku_api",
         "backup_passphrase",
+        "widget_bot_token",
+        "twitter_bearer_token",
+        "redis_uri",
     }
 )
 
@@ -99,6 +102,7 @@ class Settings:
     backup_passphrase: str | None = None
     bot_api_base_url: str = "https://api.telegram.org"
     widget_bot_token: str | None = None
+    twitter_bearer_token: str | None = None
     extra: Mapping[str, str] = field(default_factory=dict)
 
     @classmethod
@@ -156,6 +160,7 @@ class Settings:
             backup_passphrase=get("BACKUP_PASSPHRASE"),
             bot_api_base_url=get("BOT_API_BASE_URL", default="https://api.telegram.org"),
             widget_bot_token=get("WIDGET_BOT_TOKEN"),
+            twitter_bearer_token=get("TWITTER_BEARER_TOKEN"),
             extra={k: v for k, v in source.items() if k.startswith("HAIKX_")},
         )
         settings.validate()

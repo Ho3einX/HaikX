@@ -1,5 +1,6 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
+from haikx.localization import tr
 import os
 import re
 
@@ -112,7 +113,7 @@ if kvdb.get_key("TAG_LOG"):
                     elif isinstance(ent, MessageEntityMentionName):
                         is_self = ent.user_id == event.client.me.id
                 if is_self:
-                    text = f"**#Edited & #Mentioned**\n\n{event.text}"
+                    text = tr("s_userlogs_3", p0=event.text)
                     try:
                         sent = await asst.send_message(
                             kvdb.get_key("TAG_LOG"),
@@ -146,14 +147,14 @@ if kvdb.get_key("TAG_LOG"):
             return LOGS.exception(er)
         TEXT = MSG.text
         if msg:
-            TEXT += "\n\n🖋 **Later Edited to !**"
+            TEXT += tr("s_userlogs_4")
         strf = event.edit_date.strftime("%H:%M:%S")
         if "\n" not in event.text:
             TEXT += f"\n• `{strf}` : {event.text}"
         else:
             TEXT += f"\n• `{strf}` :\n-> {event.text}"
         if d_["count"] == 10:
-            TEXT += "\n\n• __Only the first 10 Edits are shown.__"
+            TEXT += tr("s_userlogs_5")
         try:
             msg = await MSG.edit(TEXT, buttons=await parse_buttons(event))
             d_["msg"] = msg
@@ -197,11 +198,11 @@ async def when_added_or_joined(event):
     )
     if event.user_added:
         tmp = event.added_by
-        text = f"#ADD_LOG\n\n{inline_mention(tmp)} just added {inline_mention(user)} to {chat}."
+        text = tr("s_userlogs_6", p0=inline_mention(tmp), p1=inline_mention(user), p2=chat)
     elif event.from_request:
-        text = f"#APPROVAL_LOG\n\n{inline_mention(user)} just got Chat Join Approval to {chat}."
+        text = tr("s_userlogs_7", p0=inline_mention(user), p1=chat)
     else:
-        text = f"#JOIN_LOG\n\n{inline_mention(user)} just joined {chat}."
+        text = tr("s_userlogs_8", p0=inline_mention(user), p1=chat)
     await asst.send_message(kvdb.get_key("LOG_CHANNEL"), text, buttons=buttons)
 
 
@@ -235,7 +236,7 @@ async def leave_ch_at(event):
         pass
     except ChannelPrivateError:
         return await event.edit(
-            "`[CANT_ACCESS_CHAT]` `Maybe already left or got banned.`"
+            tr("s_userlogs_1")
         )
     except Exception as er:
         LOGS.exception(er)
@@ -267,7 +268,7 @@ async def parse_buttons(event):
         buttons.append([Button.url(who_n, where_l)])
     replied = await event.get_reply_message()
     if replied and replied.out:
-        button = Button.url("Replied to", replied.message_link)
+        button = Button.url(tr("s_userlogs_2"), replied.message_link)
         if len(who_n) > 7:
             buttons.append([button])
         else:

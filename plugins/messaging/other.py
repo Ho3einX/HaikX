@@ -1,21 +1,10 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import get_help
 
-• `{i}send <username/id> <reply/type>`
-    send message to User/Chat.
+__doc__ = get_help("other")
 
-• `{i}fwdreply <reply to msg>`
-    Reply to someone's msg by forwarding it in private.
-
-• `{i}save <reply message>`
-    Save that replied msg to ur saved messages box.
-
-• `{i}fsave <reply message>`
-    Forward that replied msg to ur saved messages.
-"""
-
+from haikx.localization import tr
 from .. import HNDLR, eod, get_string, haikx_cmd
 
 
@@ -62,10 +51,10 @@ async def saf(e):
     x = await e.get_reply_message()
     if not x:
         return await eod(
-            e, "Reply to Any Message to save it to ur saved messages", time=5
+            e, tr("s_other_1"), time=5
         )
     if e.pattern_match.group(1).strip() == "f":
         await x.forward_to(e.sender_id)
     else:
         await e.client.send_message(e.sender_id, x)
-    await e.eor("Message saved to Your Pm/Saved Messages.", time=5)
+    await e.eor(tr("s_other_2"), time=5)

@@ -1,15 +1,10 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-"""
-✘ Commands Available -
+from haikx.localization import get_help
 
-• `{i}setstory <reply media>`
-    Set replied media as your story.
+__doc__ = get_help("stories")
 
-• `{i}storydl <username/reply user/story link>`
-    Download and upload user stories or specific story from link!
-"""
-
+from haikx.localization import tr
 import os
 import re
 from contextlib import suppress
@@ -27,7 +22,7 @@ from telethon.events import NewMessage
 async def setStory(event: NewMessage.Event):
     reply = await event.get_reply_message()
     if not (reply and (reply.photo or reply.video)):
-        await event.eor("Please reply to a photo or video!", time=5)
+        await event.eor(tr("s_stories_2"), time=5)
         return
     msg = await event.eor(get_string("com_1"))
     try:
@@ -40,9 +35,9 @@ async def setStory(event: NewMessage.Event):
             ]
         )
     )
-        await msg.eor("🔥 **Story is Live!**", time=5)
+        await msg.eor(tr("s_stories_3"), time=5)
     except Exception as er:
-        await msg.edit(f"__ERROR: {er}__")
+        await msg.edit(tr("s_stories_1", p0=er))
         LOGS.exception(er)
 
 
@@ -76,7 +71,7 @@ async def downloadUserStories(event: NewMessage.Event):
                 print(stories_response)
                 
                 if not stories_response.stories:
-                    return await message.eor("ERROR: Story not found or expired!")
+                    return await message.eor(tr("s_stories_4"))
 
                 # Download and upload the story
                 for story in stories_response.stories:
@@ -89,10 +84,10 @@ async def downloadUserStories(event: NewMessage.Event):
                     )
                     os.remove(file)
                 
-                return await message.eor("**Uploaded Story!**", time=5)
+                return await message.eor(tr("s_stories_5"), time=5)
 
             except Exception as er:
-                await message.eor(f"ERROR while fetching story: __{er}__")
+                await message.eor(tr("s_stories_6", p0=er))
                 LOGS.exception(er)
                 return
         
@@ -105,7 +100,7 @@ async def downloadUserStories(event: NewMessage.Event):
             username = replied.sender_id
         else:
             return await message.eor(
-                "Please reply to a user, provide username or story link!"
+                tr("s_stories_7")
             )
             
     with suppress(ValueError):
@@ -126,11 +121,11 @@ async def downloadUserStories(event: NewMessage.Event):
             ).full_user 
             stories = full_user.stories
     except Exception as er:
-        await message.eor(f"ERROR: __{er}__")
+        await message.eor(tr("s_stories_8", p0=er))
         return
 
     if not (stories and stories.stories):
-        await message.eor("ERROR: Stories not found!")
+        await message.eor(tr("s_stories_9"))
         return
     for story in stories.stories[:5]:
         client: TelegramClient = event.client
@@ -142,4 +137,4 @@ async def downloadUserStories(event: NewMessage.Event):
         )
         os.remove(file)
 
-    await message.eor("**Uploaded Stories!**", time=5)
+    await message.eor(tr("s_stories_10"), time=5)
