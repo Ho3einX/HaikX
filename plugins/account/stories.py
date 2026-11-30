@@ -48,17 +48,14 @@ async def downloadUserStories(event: NewMessage.Event):
     
     try:
         text_input = event.text.split(maxsplit=1)[1]
-        # Check if input is a Telegram story link
         story_link_pattern = r"https?://t\.me/([^/]+)/s/(\d+)"
         match = re.match(story_link_pattern, text_input)
         
         if match:
-            # Extract username and story ID from link
             username = match.group(1)
             story_id = int(match.group(2))
             
             try:
-                # Get the entity for the username
                 entity = await event.client.get_entity(username)
                 
                 # Using GetStoriesByIDRequest to fetch the specific story
@@ -73,7 +70,6 @@ async def downloadUserStories(event: NewMessage.Event):
                 if not stories_response.stories:
                     return await message.eor(tr("s_stories_4"))
 
-                # Download and upload the story
                 for story in stories_response.stories:
                     client: TelegramClient = event.client
                     file = await client.download_media(story.media)

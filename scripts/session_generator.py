@@ -30,7 +30,6 @@ def clear_screen():
     if os.name == "posix":
         os.system("clear")
     else:
-        # for windows platfrom
         os.system("cls")
 
 
@@ -61,7 +60,6 @@ def telethon_session():
     print(HAIKX)
     print(x)
 
-    # the imports
 
     from telethon.errors.rpcerrorlist import ApiIdInvalidError, PhoneNumberInvalidError, UserIsBotError
     from telethon.sessions import StringSession
@@ -69,7 +67,6 @@ def telethon_session():
 
     API_ID, API_HASH = get_api_id_and_hash()
 
-    # logging in
     try:
         with TelegramClient(StringSession(), API_ID, API_HASH) as haikx:
             print("Generating a string session for •HAIKX•")
@@ -119,7 +116,6 @@ def pyro_session():
     print(HAIKX)
     print(x)
 
-    # generate a session
     API_ID, API_HASH = get_api_id_and_hash()
     print("Enter phone number when asked.\n\n")
     try:

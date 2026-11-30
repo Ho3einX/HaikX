@@ -161,10 +161,6 @@ async def download_yt(event, link, ytd):
         pass
 
 
-# ---------------YouTube Downloader Inline---------------
-# @New-Dev0 @buddhhu @1danish-00
-
-
 def get_formats(type, id, data):
     if type == "audio":
         audio = []

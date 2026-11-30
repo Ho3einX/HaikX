@@ -140,7 +140,7 @@ if kvdb.get_key("TAG_LOG"):
             msg = True
             d_.update({"count": 1})
         if d_["count"] > 10:
-            return  # some limit to take edits
+            return
         try:
             MSG = await asst.get_messages(kvdb.get_key("TAG_LOG"), ids=d_["id"])
         except Exception as er:
@@ -178,9 +178,6 @@ if kvdb.get_key("TAG_LOG"):
                 await user_client.send_message(chat, e.message, reply_to=msg)
             except BaseException as er:
                 LOGS.exception(er)
-
-
-# log for assistant/user joins/add
 
 
 async def when_added_or_joined(event):

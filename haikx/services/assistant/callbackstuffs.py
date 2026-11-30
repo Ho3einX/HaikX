@@ -27,11 +27,9 @@ from haikx.extensions.bootstrap import Loader
 
 from haikx.services.assistant import *
 
-# --------------------------------------------------------------------#
 telegraph = telegraph_client()
 GDrive = GDriveManager() if GDriveManager else None
 uploader = CatboxUploader()
-# --------------------------------------------------------------------#
 
 def text_to_url(event):
     """function to get media url (with|without) Webpage"""
@@ -41,8 +39,6 @@ def text_to_url(event):
             return webpage.display_url
     return event.text
 
-
-# --------------------------------------------------------------------#
 
 _buttons = {
     "otvars": {

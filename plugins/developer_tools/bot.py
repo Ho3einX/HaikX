@@ -52,7 +52,6 @@ buttons = [
     ]
 ]
 
-# Will move to strings
 alive_txt = tr("s_bot_9")
 
 in_alive = tr("s_bot_10")
@@ -293,7 +292,6 @@ async def _(e):
         call_back()
         await xx.edit(get_string("upd_7"))
         os.execl(sys.executable, "python3", "-m", "haikx")
-        # return
     m = await updater()
     branch = branch_link()[0]
     if m:

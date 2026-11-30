@@ -31,14 +31,12 @@ def validate_session(session, logger=LOGS, _exit=True):
     from haikx.localization import get_string
 
     if session:
-        # Telethon Session
         if session.startswith(CURRENT_VERSION):
             if len(session.strip()) != 353:
                 logger.exception(get_string("py_c1"))
                 sys.exit()
             return StringSession(session)
 
-        # Pyrogram Session
         elif len(session) in _PYRO_FORM.keys():
             data_ = struct.unpack(
                 _PYRO_FORM[len(session)],

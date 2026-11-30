@@ -3,7 +3,6 @@
 from haikx import *
 
 CMD_HELP = {}
-# ----------------------------------------------#
 
 
 class _SudoManager:
@@ -55,8 +54,6 @@ SUDO_M = _SudoManager()
 owner_and_sudos = SUDO_M.owner_and_sudos
 sudoers = SUDO_M.get_sudos
 is_sudo = SUDO_M.is_sudo
-
-# ------------------------------------------------ #
 
 
 def append_or_update(load, func, name, arggs):

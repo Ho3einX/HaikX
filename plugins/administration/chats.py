@@ -159,9 +159,6 @@ async def _(e):
             await xx.edit(str(ex))
 
 
-# ---------------------------------------------------------------- #
-
-
 @haikx_cmd(
     pattern="setgpic( (.*)|$)", admins_only=True, manager=True, require="change_info"
 )
@@ -248,7 +245,7 @@ async def _(event):
     input_str = event.pattern_match.group(1).strip()
     p, a, b, c, d, m, n, y, w, o, q, r = 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
     async for i in event.client.iter_participants(event.chat_id):
-        p += 1  # Total Count
+        p += 1
         if isinstance(i.status, UserStatusEmpty):
             if "empty" in input_str:
                 try:

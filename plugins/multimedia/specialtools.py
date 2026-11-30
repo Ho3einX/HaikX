@@ -218,7 +218,7 @@ async def _(event):
             # Check if response contains Cloudflare challenge
             if "Just a moment..." in response.decode():
                 retry_count += 1
-                await asyncio.sleep(2) # Wait before retry
+                await asyncio.sleep(2)
                 continue
                 
             z = bs(response, "html.parser")
@@ -227,7 +227,7 @@ async def _(event):
             if not packs:
                 return await uu.edit(get_string("spcltool_9"))
                 
-            break # Success - exit loop
+            break
             
         except Exception as er:
             retry_count += 1

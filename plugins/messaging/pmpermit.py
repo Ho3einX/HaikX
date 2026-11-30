@@ -25,7 +25,6 @@ from haikx.database.stores.base import KeyManager
 
 from .. import *
 
-# ========================= CONSTANTS =============================
 
 COUNT_PM = {}
 LASTMSG = {}
@@ -47,7 +46,6 @@ if kvdb.get_key("PM_TEXT"):
     UNAPPROVED_MSG = (
         tr("s_pmpermit_48", p0=kvdb.get_key("PM_TEXT"))
     )
-# 1
 WARNS = kvdb.get_key("PMWARNS") or 4
 PMCMDS = [
     f"{HNDLR}a",
@@ -80,9 +78,6 @@ async def delete_pm_warn_msgs(chat: int):
         await _to_delete[chat].delete()
     except KeyError:
         pass
-
-
-# =================================================================
 
 
 if kvdb.get_key("PMLOG"):

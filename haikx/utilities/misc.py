@@ -70,9 +70,6 @@ async def randomchannel(
             pass
 
 
-# --------------------------------------------------
-
-
 async def YtDataScraper(url: str):
     to_return = {}
     data = json_parser(
@@ -106,15 +103,9 @@ async def YtDataScraper(url: str):
         common_data["videoActions"]["menuRenderer"]["topLevelButtons"][0][
             "toggleButtonRenderer"
         ]["defaultText"]["simpleText"]
-        # or like_dislike[0]["toggleButtonRenderer"]["defaultText"]["accessibility"][
-        #     "accessibilityData"
-        # ]["label"]
     )
     to_return["description"] = description
     return to_return
-
-
-# --------------------------------------------------
 
 
 async def google_search(query):
@@ -143,9 +134,6 @@ async def google_search(query):
         except BaseException as er:
             LOGS.exception(er)
     return result
-
-
-# ----------------------------------------------------
 
 
 async def allcmds(event, telegraph):
@@ -179,10 +167,6 @@ async def ReTrieveFile(input_file_name):
             return True, name
 
 
-# ---------------- Unsplash Search ----------------
-# @New-Dev0
-
-
 async def unsplashsearch(query, limit=None, shuf=True):
     query = query.replace(" ", "-")
     link = "https://unsplash.com/s/photos/" + query
@@ -192,10 +176,6 @@ async def unsplashsearch(query, limit=None, shuf=True):
     if shuf:
         shuffle(all_)
     return list(map(lambda e: e['src'], all_[:limit]))
-
-
-# ---------------- Random User Gen ----------------
-# @xditya
 
 
 async def get_random_user_data():
@@ -246,9 +226,6 @@ async def get_random_user_data():
     return msg, pic
 
 
-# Dictionary (Synonyms and Antonyms)
-
-
 async def get_synonyms_or_antonyms(word, type_of_words):
     if type_of_words not in ["synonyms", "antonyms"]:
         return tr("s_misc_16")
@@ -264,9 +241,6 @@ async def get_synonyms_or_antonyms(word, type_of_words):
         for y in x
     ]
     return [y["term"] for y in li_1]
-
-
-# Quotly
 
 
 class Quotly:
@@ -344,7 +318,6 @@ class Quotly:
                     text += f" in {rep.game.title}"
             elif isinstance(event.action, types.MessageActionPinMessage):
                 text = tr("s_misc_17")
-            # TODO: Are there any more events with sender?
         message = {
             "entities": entities,
             "chatId": id_,

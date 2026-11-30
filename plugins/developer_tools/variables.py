@@ -24,14 +24,12 @@ async def get_var(event):
             return await eor(x, tr("s_variables_1"), time=5)
     if opt == "var":
         c = 0
-        # try redis
         val = kvdb.get_key(varname)
         if val is not None:
             c += 1
             await x.edit(
                 tr("s_variables_2", p0=varname, p1=val)
             )
-        # try env vars
         val = os.getenv(varname)
         if val is not None:
             c += 1
@@ -44,12 +42,10 @@ async def get_var(event):
 
     elif opt == "type":
         c = 0
-        # try redis
         val = kvdb.get_key(varname)
         if val is not None:
             c += 1
             await x.edit(tr("s_variables_4", p0=varname))
-        # try env vars
         val = os.getenv(varname)
         if val is not None:
             c += 1

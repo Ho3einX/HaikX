@@ -53,9 +53,6 @@ try:
 except ImportError:
     BeautifulSoup = None
 
-# ~~~~~~~~~~~~~~~~~~~~OFOX API~~~~~~~~~~~~~~~~~~~~
-# @buddhhu
-
 
 async def get_ofox(codename):
     ofox_baseurl = "https://api.orangefox.download/v3/"
@@ -66,10 +63,6 @@ async def get_ofox(codename):
         ofox_baseurl + "devices/get?codename=" + codename, re_json=True
     )
     return device, releases
-
-
-# ~~~~~~~~~~~~~~~JSON Parser~~~~~~~~~~~~~~~
-# @buddhhu
 
 
 def _unquote_text(text):
@@ -95,18 +88,12 @@ def json_parser(data, indent=None, ascii=False):
     return parsed
 
 
-# ~~~~~~~~~~~~~~~~Link Checker~~~~~~~~~~~~~~~~~
-
-
 async def is_url_ok(url: str):
     try:
         return await async_searcher(url, head=True)
     except BaseException as er:
         LOGS.debug(er)
         return False
-
-
-# ~~~~~~~~~~~~~~~~ Metadata ~~~~~~~~~~~~~~~~~~~~
 
 
 async def metadata(file):
@@ -139,9 +126,6 @@ async def metadata(file):
     return data
 
 
-# ~~~~~~~~~~~~~~~~ Attributes ~~~~~~~~~~~~~~~~
-
-
 async def set_attributes(file):
     data = await metadata(file)
     if not data:
@@ -163,9 +147,6 @@ async def set_attributes(file):
             performer=data.get("performer"),
         )
     ]
-
-
-# ~~~~~~~~~~~~~~~~ Button stuffs ~~~~~~~~~~~~~~~
 
 
 def get_msg_button(texts: str):
@@ -212,10 +193,6 @@ def format_btn(buttons: list):
     return btn
 
 
-# ~~~~~~~~~~~~~~~Saavn Downloader~~~~~~~~~~~~~~~
-# @techierror
-
-
 async def saavn_search(query: str):
     try:
         data = await async_searcher(
@@ -226,9 +203,6 @@ async def saavn_search(query: str):
         data = None
     return data
 
-
-# --- webupload ------#
-# @buddhhu
 
 _webupload_cache = {}
 
@@ -327,10 +301,6 @@ def text_set(text):
     return lines[:25]
 
 
-# ------------------Logo Gen Helpers----------------
-# @TechiError
-
-
 class LogoHelper:
     @staticmethod
     def get_text_size(text, image, font):
@@ -381,10 +351,6 @@ class LogoHelper:
         return file_name
 
 
-# --------------------------------------
-# @New-Dev0
-
-
 async def get_paste(data: str, extension: str = "txt"):
     try:
         url = "https://spaceb.in/api/"
@@ -433,43 +399,39 @@ async def get_google_images(query):
         LOGS.info("GOOGLE_API_KEY and GOOGLE_CSE_ID are not configured; image search is unavailable.")
         return []
     try:
-        # Construct API URL
         url = (
             "https://www.googleapis.com/customsearch/v1"
             f"?q={quote(query)}"
             f"&cx={GOOGLE_CX}"
             f"&key={GOOGLE_API_KEY}"
             "&searchType=image"
-            "&num=10"  # Number of results
+            "&num=10"
         )
 
-        # Make API request
         response = await async_searcher(url, re_json=True)
         print("response")
         if not response or "items" not in response:
             LOGS.error("No results from Google Custom Search API")
             return []
 
-        # Process results
         google_images = []
         for item in response["items"]:
             try:
                 google_images.append(
                     {
                         "title": item.get("title", ""),
-                        "link": item.get("contextLink", ""),  # Page containing image
+                        "link": item.get("contextLink", ""),
                         "source": item.get("displayLink", ""),
                         "thumbnail": item.get("image", {}).get(
                             "thumbnailLink", item["link"]
                         ),
-                        "original": item["link"],  # Original image URL
+                        "original": item["link"],
                     }
                 )
             except Exception as e:
                 LOGS.warning(f"Failed to process image result: {str(e)}")
                 continue
 
-        # Randomize results order
         random.shuffle(google_images)
 
         LOGS.info(f"Found {len(google_images)} images for query: {query}")
@@ -587,9 +549,6 @@ def check_filename(filroid):
     return filroid
 
 
-# ------ Audio \\ Video tools funcn --------#
-
-
 # https://github.com/1Danish-00/CompressorBot/blob/main/helper/funcn.py#L104
 
 
@@ -621,8 +580,6 @@ def stdr(seconds):
         + ((str(seconds)) if seconds else "")
     )
 
-
-# ------------------- used in pdftools --------------------#
 
 # https://www.pyimagesearch.com/2014/08/25/4-point-opencv-getperspective-transform-example
 
@@ -660,7 +617,6 @@ def four_point_transform(image, pts):
     return cv2.warpPerspective(image, M, (maxWidth, maxHeight))
 
 
-# ------------------------------------- Telegraph ---------------------------------- #
 TELEGRAPH = []
 
 
@@ -808,9 +764,6 @@ def cmd_regex_replace(cmd):
         .replace(")", "")
         .replace("?(\\d+)", "")
     )
-
-
-# ------------------------#
 
 
 class LottieException(Exception): ...
@@ -1034,7 +987,6 @@ class TgConverter:
             return convert_to == exte or exte in allowed_formats
 
         try:
-            # Sticker to Something
             if ext == "tgs":
                 for extn in ["webp", "json", "png", "mp4", "gif"]:
                     if recycle_type(extn):
@@ -1053,7 +1005,6 @@ class TgConverter:
                             gif_file, outname, remove=True
                         )
 
-            # Json -> Tgs
             elif ext == "json":
                 if recycle_type("tgs"):
                     name = outname + ".tgs"
@@ -1061,7 +1012,6 @@ class TgConverter:
                         input_file, name, remove=remove_old
                     )
 
-            # Video to Something
             elif ext in ["webm", "mp4", "gif"]:
                 for exte in ["webm", "mp4", "gif"]:
                     if recycle_type(exte):
@@ -1081,7 +1031,6 @@ class TgConverter:
                         if result:
                             return result
 
-            # Image to Something
             elif ext in ["jpg", "jpeg", "png", "webp"]:
                 for extn in ["png", "webp", "ico"]:
                     if recycle_type(extn):
@@ -1173,4 +1122,3 @@ def get_chat_and_msgid(link):
     return None, None
 
 
-# --------- END --------- #

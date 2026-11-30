@@ -332,9 +332,6 @@ async def autopilot():
             LOGS.exception(er)
 
 
-# customize assistant
-
-
 async def customize():
     from haikx import asst, kvdb, user_client
 
@@ -431,13 +428,12 @@ async def plug(plugin_channels):
             LOGS.exception(er)
 
 
-
 async def ready():
     from haikx import asst, kvdb, user_client
 
     chat_id = kvdb.get_key("LOG_CHANNEL")
     spam_sent = None
-    if not kvdb.get_key("INIT_DEPLOY"):  # Detailed Message at Initial Deploy
+    if not kvdb.get_key("INIT_DEPLOY"):
         MSG = get_string("deploy_first")
         PHOTO = "assets/extras/haikx.jpg"
         BTTS = Button.inline(get_string("deploy_start_button"), "initft_2")

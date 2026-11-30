@@ -1,6 +1,5 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-# -----------------Random Stuff--------------
 
 from haikx.localization import tr
 import math
@@ -8,9 +7,6 @@ import math
 from telethon.tl import functions, types
 
 from haikx import LOGS
-
-# -----------
-# @buddhhu
 
 
 async def get_uinfo(e):
@@ -31,9 +27,6 @@ async def get_uinfo(e):
             await e.eor(str(er))
             return None, None
     return user, data
-
-
-# Random stuffs dk who added
 
 
 async def get_chat_info(chat, event):

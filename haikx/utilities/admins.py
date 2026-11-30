@@ -37,9 +37,6 @@ def ban_time(time_str):
     return to_return
 
 
-# ------------------Admin Check--------------- #
-
-
 async def _callback_check(event):
     id_ = str(uuid.uuid1()).split("-")[0]
     time.time()
@@ -123,9 +120,6 @@ async def admin_check(event, require=None, silent: bool = False):
     return True
 
 
-# ------------------Lock Unlock----------------
-
-
 def lock_unlock(query, lock=True):
     """
     `Used in locks plugin`
@@ -159,4 +153,3 @@ def lock_unlock(query, lock=True):
     return rights
 
 
-# ---------------- END ---------------- #

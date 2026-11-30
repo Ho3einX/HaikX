@@ -40,7 +40,6 @@ from haikx.utilities.info import get_chat_info
 
 from .. import HNDLR, LOGS, Image, ReTrieveFile, Telegraph, asst, async_searcher, bash, check_filename, eod, eor, get_paste, get_string, inline_mention, json_parser, mediainfo, kvdb, haikx_cmd
 
-# =================================================================#
 
 TMP_DOWNLOAD_DIRECTORY = "assets/downloads/"
 

@@ -320,7 +320,6 @@ def _stringify(text=None, *args, **kwargs):
 
 
 async def aexec(code, event):
-    # Create a dedicated namespace for execution
     exec_globals = {
         **globals(),  # asst, kvdb, user_client, ... like before the 3.13 rework
         'print': _stringify,
@@ -335,18 +334,14 @@ async def aexec(code, event):
         '__name__': __name__
     }
     
-    # Format the async function definition
     wrapped_code = (
         'async def __aexec(e, client):\n' +
         '\n'.join(f'    {line}' for line in code.split('\n'))
     )
     
     try:
-        # Execute the wrapped code in our custom namespace
         exec(wrapped_code, exec_globals)
-        # Get the defined async function
         func = exec_globals['__aexec']
-        # Execute it with proper parameters
         return await func(event, event.client)
     except Exception as e:
         raise Exception(f"Failed to execute code: {str(e)}")

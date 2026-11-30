@@ -26,7 +26,7 @@ from haikx.utilities.helper import inline_mention
 from haikx.utilities.tools import async_searcher
 from telethon.errors import ChatSendStickersForbiddenError
 
-from haikx.services.assistant import *  # Ensure this import matches your project structure
+from haikx.services.assistant import *
 
 games = {}
 aki_photo = "https://graph.org/file/3cc8825c029fd0cab9edc.jpg"
@@ -86,7 +86,6 @@ async def doai(e):
 async def okah(e):
     try:
         mk = e.pattern_match.group(1).decode("utf-8").split("_")
-        #akipyLOGS.info(f"Parsed values: {mk}")
 
         if len(mk) < 3:
             akipyLOGS.error("Pattern match did not return enough parts.")
@@ -99,13 +98,11 @@ async def okah(e):
         gm = games[ch][mid]
         await gm.answer(ans)
 
-        # Check for the final guess in the API response
         if gm.name_proposition and gm.description_proposition:
             gm.win = True
             text = f"It's {gm.name_proposition}\n{gm.description_proposition}"
             await e.edit(text, file=gm.photo)
         else:
-            # Game is not won yet, continue asking questions
             buttons = [
                 [Button.inline(tr(_AKI_LABELS[o]), f"aka_{ch}_{mid}_{o}") for o in ["Yes", "No", "Idk"]],
                 [Button.inline(tr(_AKI_LABELS[o]), f"aka_{ch}_{mid}_{o}") for o in ["Probably", "Probably Not"]],
@@ -136,8 +133,6 @@ async def eiagx(e):
     await e.answer(ans)
 
 
-# ----------------------- Main Command ------------------- #
-
 GIMAGE = "https://graph.org/file/1c51015bae5205a65fd69.jpg"
 
 @asst_cmd(pattern="startgame", owner=True)
@@ -152,8 +147,6 @@ async def magic(event):
         buttons=buttons,
     )
 
-
-# -------------------------- Trivia ----------------------- #
 
 TR_BTS = {}
 DIFI_KEYS = ["Easy", "Medium", "Hard"]

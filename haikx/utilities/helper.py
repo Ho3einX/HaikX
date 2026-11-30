@@ -72,9 +72,6 @@ def run_async(function):
     return wrapper
 
 
-# ~~~~~~~~~~~~~~~~~~~~ small funcs ~~~~~~~~~~~~~~~~~~~~ #
-
-
 class KEEP_SAFE:
     """Patterns to scan for in plugins before allowing installation."""
 
@@ -110,9 +107,6 @@ def inline_mention(user, custom=None, html=False):
             return tr("s_helper_22", p0=user.username, p1=mention_text)
         return f"[{mention_text}](https://t.me/{user.username})"
     return mention_text
-
-
-# ----------------- Load \\ Unloader ---------------- #
 
 
 def un_plug(shortname):
@@ -175,7 +169,7 @@ if runtime_ready():
                         tr("s_helper_5", p0=dan, p1=reply.file.name, p2=HNDLR),
                     )
         try:
-            load_addons(dl)  # dl.split("/")[-1].replace(".py", ""))
+            load_addons(dl)
         except BaseException:
             os.remove(dl)
             return await eor(ok, tr("s_helper_6", p0=format_exc()), time=30)
@@ -262,9 +256,6 @@ if runtime_ready():
         return ch_log, tldr_log
 
 
-# --------------------------------------------------------------------- #
-
-
 async def bash(cmd, run_code=0):
     """
     run any command in subprocess and get output or error."""
@@ -280,10 +271,6 @@ async def bash(cmd, run_code=0):
         if match := re.match(r"\/bin\/sh: (.*): ?(\w+): not found", err):
             return out, f"{match.group(2).upper()}_NOT_FOUND"
     return out, err
-
-
-# ---------------------------UPDATER-------------------------------- #
-# Will add in class
 
 
 async def updater():
@@ -326,10 +313,6 @@ async def updater():
     return bool(changelog)
 
 
-# ----------------Fast Upload/Download----------------
-# @1danish_00 @new-dev0 @buddhhu
-
-
 async def uploader(file, name, taime, event, msg):
     with open(file, "rb") as f:
         result = await uploadable(
@@ -368,10 +351,6 @@ async def downloader(filename, file, event, taime, msg):
     return result
 
 
-# ~~~~~~~~~~~~~~~Async Searcher~~~~~~~~~~~~~~~
-# @buddhhu
-
-
 async def async_searcher(
     url: str,
     post: bool = False,
@@ -397,22 +376,8 @@ async def async_searcher(
             if head or object:
                 return data
             return await data.text()
-    # elif requests:
-    #     method = requests.head if head else (requests.post if post else requests.get)
-    #     data = method(url, headers=headers, *args, **kwargs)
-    #     if re_json:
-    #         return data.json()
-    #     if re_content:
-    #         return data.content
-    #     if head or object:
-    #         return data
-    #     return data.text
     else:
         raise DependencyMissingError("install 'aiohttp' to use this.")
-
-
-# ~~~~~~~~~~~~~~~~~~~~DDL Downloader~~~~~~~~~~~~~~~~~~~~
-# @buddhhu @new-dev0
 
 
 async def download_file(link, name, validate=False):
@@ -451,9 +416,6 @@ async def fast_download(download_url, filename=None, progress_callback=None):
             return filename, time.time() - start_time
 
 
-# --------------------------Media Funcs-------------------------------- #
-
-
 def mediainfo(media):
     xx = str((str(media)).split("(", maxsplit=1)[0])
     m = ""
@@ -488,9 +450,6 @@ def mediainfo(media):
     elif xx == "MessageMediaWebPage":
         m = "web"
     return m
-
-
-# ------------------Some Small Funcs----------------
 
 
 def time_formatter(milliseconds):
@@ -581,10 +540,6 @@ async def progress(current, total, event, start, type_of_ps, file_name=None):
             )
         else:
             await event.edit("`✦ {}`\n\n{}".format(type_of_ps, tmp))
-
-
-# ------------------System\\Heroku stuff----------------
-# @xditya @sppidy @techierror
 
 
 async def restart(ult=None):

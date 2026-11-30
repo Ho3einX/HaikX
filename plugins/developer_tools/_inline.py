@@ -19,7 +19,6 @@ from haikx.utilities.misc import split_list
 from .. import HNDLR, LOGS, OWNER_NAME, InlinePlugin, asst, get_string, inline_pic, split_list, start_time, kvdb
 from plugins.developer_tools._help import _main_help_menu
 
-# ================================================#
 
 helps = get_string("inline_1")
 
@@ -29,9 +28,7 @@ zhelps = get_string("inline_3") if add_ons is False else get_string("inline_2")
 PLUGINS = HELP.get("Official", [])
 ADDONS = HELP.get("Addons", [])
 upage = 0
-# ============================================#
 
-# --------------------BUTTONS--------------------#
 
 SUP_BUTTONS = [
     [
@@ -39,8 +36,6 @@ SUP_BUTTONS = [
         Button.url(tr("s_inline_2"), url="https://github.com/Ho3einX/HaikX/issues"),
     ],
 ]
-
-# --------------------BUTTONS--------------------#
 
 
 @in_pattern(owner=True, func=lambda x: not x.text)
@@ -339,9 +334,6 @@ def page_num(index, key):
             ]
         )
     return new_
-
-
-# --------------------------------------------------------------------------------- #
 
 
 STUFF = {}

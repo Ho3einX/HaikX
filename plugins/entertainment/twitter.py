@@ -24,10 +24,8 @@ if _current_loop is not None:
 
 from .. import LOGS, eor, get_string, kvdb, haikx_cmd
 
-# Store client globally
 twitter_client = None
 
-# Get path to cookies file
 COOKIES_FILE = "assets/auth/twitter_cookies.json"
 
 async def get_client():
@@ -38,7 +36,6 @@ async def get_client():
     if not all(kvdb.get_key(key) for key in ["TWITTER_USERNAME", "TWITTER_EMAIL", "TWITTER_PASSWORD"]):
         raise Exception("Set TWITTER_USERNAME, TWITTER_EMAIL and TWITTER_PASSWORD in vars first!")
     
-    # Create auth directory if it doesn't exist
     os.makedirs(os.path.dirname(COOKIES_FILE), exist_ok=True)
         
     client = Client()
@@ -50,7 +47,6 @@ async def get_client():
     )
     twitter_client = client
     return client
-
 
 
 @haikx_cmd(pattern="tw( (.*)|$)")
@@ -157,7 +153,6 @@ async def twitter_media(event):
         if not hasattr(tweet, "media"):
             return await msg.edit(tr("s_twitter_3"))
 
-        # Prepare caption with tweet text
         caption = tr("s_twitter_17", p0=tweet.user.screen_name)
         caption += f"{tweet.text}\n\n"
         if hasattr(tweet, "metrics"):

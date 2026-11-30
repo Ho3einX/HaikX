@@ -26,7 +26,6 @@ async def get_google_images(query: str):
     
     search_url = f"https://www.google.com/search?q={query}&tbm=isch"
     
-    # Domains to exclude
     excluded_domains = [
         'gstatic.com',
         'google.com',

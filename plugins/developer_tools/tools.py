@@ -294,7 +294,6 @@ async def _(e):
         await e.delete()
 
 
-
 def sanga_seperator(sanga_list):
     string = "".join(info[info.find("\n") + 1 :] for info in sanga_list)
     string = re.sub(r"^$\n", "", string, flags=re.MULTILINE)
@@ -347,7 +346,6 @@ async def sangmata(event):
             await conv.send_message(f"{userinfo.id}")
         except YouBlockedUserError:
             return await event.edit(tr("s_tools_7"))
-            # await conv.send_message(f"{userinfo.id}")
         responses = []
         while True:
             try:

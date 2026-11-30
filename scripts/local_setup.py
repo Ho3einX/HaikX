@@ -1,6 +1,5 @@
 # HaikX, a Telegram userbot. Licensed under AGPL-3.0; see LICENSE and NOTICE.
 
-# Standalone file for facilitating local deploys.
 
 import os
 
@@ -30,7 +29,6 @@ def start():
     print(a)
     print("\n\nLet's start!\n")
 
-    # generate session if needed.
     sessionisneeded = input(
         "Do you want to generate a new session, or have an old session string? [generate/skip]",
     )
@@ -42,7 +40,6 @@ def start():
         )
         exit(0)
 
-    # start bleck megik
     print("\n\nLets start entering the variables.\n\n")
     varrs = [
         "API_ID",
@@ -93,7 +90,6 @@ def do_input(var):
 
 
 def clear_screen():
-    # clear screen
     _ = os.system("clear") if os.name == "posix" else os.system("cls")
 
 

@@ -33,7 +33,6 @@ async def Function(event):
 
 
 async def DummyHandler(ult):
-    # clean chat actions
     key = kvdb.get_key("CLEANCHAT") or []
     if ult.chat_id in key:
         try:
@@ -41,14 +40,12 @@ async def DummyHandler(ult):
         except BaseException:
             pass
 
-    # thank members
     if must_thank(ult.chat_id):
         chat_count = (await ult.client.get_participants(ult.chat_id, limit=0)).total
         if chat_count % 100 == 0:
             stik_id = chat_count / 100 - 1
             sticker = stickers[stik_id]
             await ult.respond(file=sticker)
-    # force subscribe
     if (
         kvdb.get_key("FORCESUB")
         and ((ult.user_joined or ult.user_added))
@@ -105,7 +102,6 @@ async def DummyHandler(ult):
             except Exception as er:
                 LOGS.exception(er)
 
-        # greetings
         elif get_welcome(ult.chat_id):
             user = await ult.get_user()
             chat = await ult.get_chat()
@@ -226,7 +222,6 @@ async def uname_stuff(id, uname, name):
     if kvdb.get_key("USERNAME_LOG"):
         old_ = kvdb.get_key("USERNAME_DB") or {}
         old = old_.get(id)
-        # Ignore Name Logs
         if old and old == uname:
             return
         if old and uname:

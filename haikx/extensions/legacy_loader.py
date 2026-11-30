@@ -3,7 +3,6 @@
 from importlib import util
 from sys import modules
 
-# for addons
 
 configPaths = [
     "ub",

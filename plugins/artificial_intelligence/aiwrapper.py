@@ -211,7 +211,7 @@ async def get_ai_response(provider, prompt, api_key, stream=False):
                             if line:
                                 text = line.decode('utf-8').strip()
                                 if text.startswith('data: '):
-                                    data = text[6:]  # Remove 'data: ' prefix
+                                    data = text[6:]
                                     if data == '[DONE]':
                                         break
                                     try:

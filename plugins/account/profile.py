@@ -13,8 +13,6 @@ from .. import HNDLR, eod, eor, get_string, mediainfo, haikx_cmd
 
 TMP_DOWNLOAD_DIRECTORY = "assets/downloads/"
 
-# bio changer
-
 
 @haikx_cmd(pattern="setbio( (.*)|$)", fullsudo=True)
 async def _(ult):
@@ -25,9 +23,6 @@ async def _(ult):
         await eod(ok, tr("s_profile_1", p0=set))
     except Exception as ex:
         await eod(ok, tr("s_profile_2", p0=str(ex)))
-
-
-# name changer
 
 
 @haikx_cmd(pattern="setname ?((.|//)*)", fullsudo=True)
@@ -49,9 +44,6 @@ async def _(ult):
         await eod(ok, tr("s_profile_2", p0=str(ex)))
 
 
-# profile pic
-
-
 @haikx_cmd(pattern="setpic$", fullsudo=True)
 async def _(ult):
     if not ult.is_reply:
@@ -69,9 +61,6 @@ async def _(ult):
     except Exception as ex:
         await eod(ok, tr("s_profile_2", p0=str(ex)))
     os.remove(replfile)
-
-
-# delete profile pic(s)
 
 
 @haikx_cmd(pattern="delpfp( (.*)|$)", fullsudo=True)

@@ -2,7 +2,6 @@
 
 # https://github.com/xditya/TeleBot/blob/master/telebot/plugins/mybot/pmbot/incoming.py
 
-# --------------------------------------- Imports -------------------------------------------- #
 
 from haikx.localization import tr
 import os
@@ -23,7 +22,6 @@ from haikx.services.assistant import *
 botb = KeyManager("BOTBLS", cast=list)
 FSUB = kvdb.get_key("PMBOT_FSUB")
 CACHE = {}
-# --------------------------------------- Incoming -------------------------------------------- #
 
 
 @asst_cmd(
@@ -73,9 +71,6 @@ async def on_new_mssg(event):
     add_stuff(xx.id, who)
 
 
-# --------------------------------------- Outgoing -------------------------------------------- #
-
-
 @asst_cmd(
     load=AST_PLUGINS,
     from_users=[OWNER_ID],
@@ -102,9 +97,6 @@ async def on_out_mssg(event):
         return
     if to_user:
         await asst.send_message(to_user, event.message)
-
-
-# --------------------------------------- Ban/Unban -------------------------------------------- #
 
 
 @asst_cmd(
@@ -143,4 +135,3 @@ async def unbanhammer(event):
     await asst.send_message(target, get_string("pmbot_7"))
 
 
-# --------------------------------------- END -------------------------------------------- #

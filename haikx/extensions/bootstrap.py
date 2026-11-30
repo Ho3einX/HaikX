@@ -77,7 +77,6 @@ def load_other_plugins(addons=None, pmbot=None, manager=None, vcbot=None):
             log=False, exclude=_ast_exc, after_load=_after_load
         )
 
-    # for addons
     if addons:
         if url := kvdb.get_key("ADDONS_URL"):
             subprocess.run(f"git clone -q {url} addons", shell=True)
@@ -102,9 +101,6 @@ def load_other_plugins(addons=None, pmbot=None, manager=None, vcbot=None):
             )
         if os.path.exists("addons/addons.txt"):
             # generally addons req already there so it won't take much time
-            # subprocess.run(
-            #        "rm -rf /usr/local/lib/python3.*/site-packages/pip/_vendor/.wh*"
-            #    )
             subprocess.run(
                 f"{sys.executable} -m pip install --no-cache-dir -q -r ./addons/addons.txt",
                 shell=True,
@@ -124,15 +120,12 @@ def load_other_plugins(addons=None, pmbot=None, manager=None, vcbot=None):
         )
 
     if not USER_MODE:
-        # group manager
         if manager:
             Loader(path=f"{ASSISTANT_DIR}/manager", key="Group Manager").load()
 
-        # chat via assistant
         if pmbot:
             Loader(path=f"{ASSISTANT_DIR}/pmbot.py").load(log=False)
 
-    # vc bot
     if vcbot and (vcClient and not vcClient.me.bot):
         try:
             import pytgcalls  # noqa: F401

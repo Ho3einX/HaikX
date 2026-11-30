@@ -67,14 +67,11 @@ class HaikXClient(TelegramClient):
             self.logger.critical(tr("s_client_4"))
             raise
         except (AccessTokenExpiredError, AccessTokenInvalidError):
-            # AccessTokenError can only occur for Bot account
-            # And at Early Process, Its saved in DB.
             self.kvdb.del_key("BOT_TOKEN")
             self.logger.critical(
                 tr("s_client_5")
             )
             sys.exit()
-        # Save some stuff for later use...
         self.me = await self.get_me()
         if self.me.bot:
             me = f"@{self.me.username}"
@@ -173,7 +170,6 @@ class HaikXClient(TelegramClient):
         from haikx.utilities.helper import progress
 
         start_time = time.time()
-        # Auto-generate Filename
         if not filename:
             try:
                 if isinstance(file.attributes[-1], DocumentAttributeFilename):
